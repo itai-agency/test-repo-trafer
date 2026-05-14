@@ -1,0 +1,235 @@
+{
+  "id": "22aba660-7c94-4433-ade8-1e9c8172b0b7",
+  "initialPrompt": "Create a website inspired by https://gee-goals.vercel.app/",
+  "siteName": "gee-goals.vercel.app",
+  "brandBook": {
+    "tones": [
+      "empowering",
+      "sophisticated",
+      "futuristic",
+      "precise",
+      "encouraging"
+    ],
+    "designStyle": {
+      "primaryStyle": [
+        "Glassmorphism",
+        "Dark Mode",
+        "SaaS High-End"
+      ],
+      "supportingStyles": [
+        "Bento Grid",
+        "Neon Accents",
+        "Minimalist"
+      ]
+    },
+    "toneOfVoice": "Empowering, sophisticated, futuristic, precise, encouraging.",
+    "graphicElements": {
+      "icons": "Utilize Lucide-React library. Icons should be clean, line-based, and colored with primary or neon accent colors where appropriate. Ensure consistent stroke width.",
+      "stickers": "",
+      "illustrations": "Minimalist, abstract geometric shapes or subtle particle effects to complement glassmorphism and dark mode. Avoid overly detailed or skeuomorphic illustrations."
+    },
+    "designSummary": "**The Quantum Dashboard: A Fusion of Glassmorphism and Bento Precision**\n\nThe Vision: GeeGoals is envisioned as a high-end SaaS application, a personal command center for ambition. We are crafting an interface that feels both futuristic and deeply personal, leveraging the ethereal quality of glassmorphism and the organized density of a bento grid. The experience will be dark, sleek, and punctuated by vibrant neon accents, guiding users through their goals with intuitive clarity and subtle, rewarding interactions.\n\n**Execution Blueprint:**\n1. Glassmorphism Foundation: All primary containers and cards will feature a subtle backdrop-blur effect, creating a sense of depth and layering against a dark, gradient background. This evokes a high-tech, premium feel.\n2. Bento Grid for Clarity: The dashboard will adopt a bento grid layout, segmenting key metrics (Total Goals, In Progress, Completed, Global Progress) into distinct, visually appealing modules. This ensures scannability and immediate comprehension.\n3. Neon Category Accents: Categories (Health, Work, Finance, Personal) will be visually distinguished using distinct neon colors. These accents will appear on goal cards, progress indicators, and potentially within task breakdowns, providing quick visual cues.\n4. Staggered Entry & Micro-interactions: Elements like goal cards and dashboard modules will animate into view with a subtle staggered effect using Framer Motion, enhancing perceived performance and user delight. Micro-interactions, such as progress bar updates and completion celebrations, will be smooth and rewarding.\n5. Responsive Adaptability: The navigation will fluidly transition from a desktop sidebar to a mobile tab bar, ensuring a consistent and optimized experience across all devices.",
+    "layout": {
+      "grid": {
+        "margins": "Generous margins around sections and bento modules to support glassmorphism and negative space.",
+        "padding": "Consistent padding within cards and containers, typically 24px or 32px.",
+        "compositionApproach": "Hybrid: 12-column grid for overall page structure, with a distinct Bento Grid layout for the dashboard modules. Elements will utilize full-bleed width.",
+        "spacing": {
+          "gaps": "Base unit: 8px. Grid gaps are multiples of 8px (e.g., 16px, 24px, 32px) for bento modules and general spacing.",
+          "rows": "Flexible row system",
+          "columns": "12-column grid system",
+          "compositionApproach": "Not specified"
+        }
+      },
+      "layoutDna": {
+        "contrastSpectrum": "High contrast between dark backgrounds and neon/primary accents. Moderate contrast for text readability.",
+        "densitySpectrum": "Medium density on dashboard (Bento Grid), potentially sparser on detail pages.",
+        "textVsImageEmphasis": "Emphasis on typography and data visualization. Images (icons, potentially user-uploaded assets) will be secondary to textual and graphical data representation.",
+        "complexitySpectrum": "Visually complex due to glassmorphism and neon accents, but functionally simple and organized via the bento grid and clear hierarchy.",
+        "gridAlignmentSpectrum": "Strict adherence to a 12-column grid for overall structure, but with intentional breaking and overlapping for glassmorphism and visual interest. Bento grid modules will align within this structure.",
+        "negativeSpaceUsage": "Generous use of negative space around bento modules and within cards to enhance the glassmorphism effect and prevent visual clutter."
+      },
+      "heroSectionLayout": "**The Ethereal Gateway**\nComposition (Tailwind Spec): Main container (`h-screen grid place-items-center`). A subtle, animated background gradient (cobalt blue to deep violet). Headline 'Define Your Narrative' (`text-7xl font-bold text-white`) with each letter in a `span`.\nSignature Hook (Framer Motion Spec): Parent `motion.h1` uses `variants` with `transition: { staggerChildren: 0.04 }`. Each `motion.span` has a variant with `initial={{ opacity: 0, y: 20 }}` and `animate={{ opacity: 1, y: 0 }}`. A subtle `backdrop-filter: blur(10px)` is applied to the main content overlay to enhance glassmorphism."
+    },
+    "components": {
+      "images": "Layout Role: Integrated as icons or background elements. | Gallery Type: N/A (Focus on icons and data visualization).",
+      "buttons": "Primary: `background-image: linear-gradient(to right, #7C3AED, #8B5CF6); color: #FFFFFF; border-radius: 12px; padding: 12px 24px; font-weight: 600; transition: all 0.3s ease;`. Secondary: `background-color: transparent; color: #7C3AED; border: 1px solid #7C3AED; border-radius: 12px; padding: 12px 24px; font-weight: 500; transition: all 0.3s ease;`. Hover states should subtly increase glow or scale.",
+      "containers": "Method: Backdrop-blur with subtle gradient background. Style: `background-color: rgba(31, 41, 55, 0.7); backdrop-filter: blur(12px); border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);`"
+    },
+    "palette": {
+      "colors": {
+        "customColors": [
+          {
+            "name": "destructive",
+            "value": "#EF4444"
+          },
+          {
+            "name": "destructiveForeground",
+            "value": "#FFFFFF"
+          },
+          {
+            "name": "neonHealth",
+            "value": "#10B981"
+          },
+          {
+            "name": "neonWork",
+            "value": "#3B82F6"
+          },
+          {
+            "name": "neonFinance",
+            "value": "#F59E0B"
+          },
+          {
+            "name": "neonPersonal",
+            "value": "#8B5CF6"
+          },
+          {
+            "name": "glassBackground",
+            "value": "#1F2937"
+          },
+          {
+            "name": "glassForeground",
+            "value": "#9CA3AF"
+          }
+        ],
+        "background": "#111827",
+        "secondary": "#1F2937",
+        "foreground": "#E5E7EB",
+        "secondaryForeground": "#FFFFFF",
+        "primaryForeground": "#FFFFFF",
+        "primary": "#7C3AED"
+      },
+      "paletteUsageGuide": "The primary color (#7C3AED) is for key interactive elements and branding. The secondary color (#1F2937) serves as a dark background for cards and containers, enhanced by backdrop-blur. The background (#111827) is the deep, dark canvas. The foreground (#E5E7EB) is for general text. Neon colors (Health: #10B981, Work: #3B82F6, Finance: #F59E0B, Personal: #8B5CF6) are used for category identification and highlighting progress within those categories. Destructive color (#EF4444) is for error states.",
+      "paletteAccessibilityNotes": "Ensure sufficient contrast between text and background colors. Neon accent colors should be used judiciously to avoid overwhelming the user and should not be the sole means of conveying critical information. Primary and secondary foreground colors are designed for high contrast against their respective backgrounds."
+    },
+    "typography": {
+      "headings": {
+        "font": {
+          "fontFamily": "syne",
+          "role": "headings",
+          "fontJustification": ""
+        },
+        "headingsAccessibilityNotes": "Maintain consistent font weights and sizes for headings to aid screen reader navigation. Ensure adequate line height for readability.",
+        "headingsSimilarFonts": [],
+        "headingsUsageGuide": "Use for all major headings, titles, and prominent text elements. Ensure a clear hierarchy between H1, H2, H3, etc."
+      },
+      "paragraphs": {
+        "font": {
+          "fontFamily": "space grotesk",
+          "role": "paragraphs",
+          "fontJustification": ""
+        },
+        "paragraphsUsageGuide": "Use for all body text, descriptions, and longer content blocks. Maintain consistent line height and spacing.",
+        "paragraphsSimilarFonts": [],
+        "paragraphsAccessibilityNotes": "Ensure body text is legible at a minimum size of 16px. Use sufficient line height (1.5x font size) and letter spacing for comfortable reading."
+      },
+      "customFontFamilies": {},
+      "fontSizes": [
+        {
+          "name": "xs",
+          "size": "0.75rem",
+          "lineHeight": "1",
+          "letterSpacing": "0.05em",
+          "fontWeight": "400"
+        },
+        {
+          "name": "sm",
+          "size": "0.875rem",
+          "lineHeight": "1.25",
+          "letterSpacing": "0.05em",
+          "fontWeight": "400"
+        },
+        {
+          "name": "base",
+          "size": "1rem",
+          "lineHeight": "1.5",
+          "letterSpacing": "0.05em",
+          "fontWeight": "400"
+        },
+        {
+          "name": "lg",
+          "size": "1.125rem",
+          "lineHeight": "1.5",
+          "letterSpacing": "0.05em",
+          "fontWeight": "500"
+        },
+        {
+          "name": "xl",
+          "size": "1.25rem",
+          "lineHeight": "1.5",
+          "letterSpacing": "0.05em",
+          "fontWeight": "500"
+        },
+        {
+          "name": "2xl",
+          "size": "1.5rem",
+          "lineHeight": "1.5",
+          "letterSpacing": "0.05em",
+          "fontWeight": "600"
+        },
+        {
+          "name": "3xl",
+          "size": "1.875rem",
+          "lineHeight": "1.2",
+          "letterSpacing": "0.05em",
+          "fontWeight": "600"
+        },
+        {
+          "name": "4xl",
+          "size": "2.25rem",
+          "lineHeight": "1.1",
+          "letterSpacing": "0.05em",
+          "fontWeight": "700"
+        },
+        {
+          "name": "5xl",
+          "size": "3rem",
+          "lineHeight": "1.1",
+          "letterSpacing": "0.05em",
+          "fontWeight": "700"
+        },
+        {
+          "name": "6xl",
+          "size": "3.75rem",
+          "lineHeight": "1.1",
+          "letterSpacing": "0.05em",
+          "fontWeight": "700"
+        },
+        {
+          "name": "7xl",
+          "size": "4.5rem",
+          "lineHeight": "1.05",
+          "letterSpacing": "0.05em",
+          "fontWeight": "700"
+        },
+        {
+          "name": "8xl",
+          "size": "6rem",
+          "lineHeight": "1.05",
+          "letterSpacing": "0.05em",
+          "fontWeight": "700"
+        },
+        {
+          "name": "9xl",
+          "size": "8rem",
+          "lineHeight": "1.05",
+          "letterSpacing": "0.05em",
+          "fontWeight": "700"
+        }
+      ],
+      "welcomeSectionTypography": {
+        "placement": "Centered on hero section, overlaying background gradient.",
+        "implementation": "Large, bold Syne font for headline, with subtle letter spacing. Sub-headline in Space Grotesk, smaller size, regular weight."
+      }
+    },
+    "originImagesUrls": []
+  },
+  "attachments": {
+    "contentImagesUrls": [],
+    "inspirationImagesUrls": [
+      "https://wixmp-c562ea68f10846b458285ce5.wixmp.com/scraped-screenshots/screenshot-1778786704596.webp"
+    ]
+  },
+  "status": "READY",
+  "plan": "\n\n```json\n{\n  \"sections\": [\n    {\n      \"id\": \"overview\",\n      \"title\": \"## Descripción General\",\n      \"content\": \"Una aplicación web moderna de seguimiento de metas personales con diseño glassmorphism, que permite a los usuarios crear, gestionar y monitorear el progreso de sus objetivos mediante un tablero de control interactivo y tarjetas de metas con tareas desglosadas.\"\n    },\n    {\n      \"id\": \"key-features\",\n      \"title\": \"## Funcionalidades Clave\",\n      \"content\": \"- **Ver Listado de Metas**: Muestra todas las metas personales en tarjetas interactivas con título, categoría, fecha límite y prioridad.\\n- **Ver Detalles de Meta**: Permite visualizar información completa de una meta individual incluyendo sus pasos y progreso.\\n- **Ver Tablero de Control**: Presenta estadísticas generales con metas totales, en progreso, completadas y barra de progreso global.\\n- **Filtrar Metas**: Permite filtrar metas por categoría (Salud, Trabajo, Finanzas, Personal) y estado.\",\n      \"metadata\": [\n        { \"id\": \"view-goals-listing\", \"name\": \"Ver Listado de Metas\" },\n        { \"id\": \"view-goal-details\", \"name\": \"Ver Detalles de Meta\" },\n        { \"id\": \"view-dashboard\", \"name\": \"Ver Tablero de Control\" },\n        { \"id\": \"filter-goals\", \"name\": \"Filtrar Metas\" }\n      ]\n    },\n    {\n      \"id\": \"structure\",\n      \"title\": \"## Estructura\",\n      \"content\": \"- **Encabezado (Reutilizable)**: Contiene el logo de GeeGoals y navegación principal.\\n- **Página de Inicio/Dashboard**: Tablero de control con estadísticas rápidas y vista general de metas.\\n- **Página de Metas**: Lista completa de metas con filtros y vista detallada de cada meta con sus pasos.\\n- **Pie de Página (Reutilizable)**: Información de contacto y enlaces adicionales.\"\n    }\n  ],\n  \"apps\": [\n    {\n      \"id\": \"wix-cms\",\n      \"keyFeatures\": [\n        { \"id\": \"view-goals-listing\", \"name\": \"Ver Listado de Metas\" },\n        { \"id\": \"view-goal-details\", \"name\": \"Ver Detalles de Meta\" },\n        { \"id\": \"view-dashboard\", \"name\": \"Ver Tablero de Control\" },\n        { \"id\": \"filter-goals\", \"name\": \"Filtrar Metas\" }\n      ]\n    }\n  ],\n  \"version\": \"4.0.1\"\n}\n```"
+}
