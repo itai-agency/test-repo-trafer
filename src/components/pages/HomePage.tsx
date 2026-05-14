@@ -153,7 +153,7 @@ export default function HomePage() {
           <div className="max-w-4xl mx-auto text-center">
             <AnimatedElement>
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-heading font-bold text-white mb-6 leading-[1.1] tracking-tight">
-                Be Where Small Businesses Start Their Banking Journeyyy
+                Be Where Small Businesses Start Their Banking Journey
               </h1>
             </AnimatedElement>
 
