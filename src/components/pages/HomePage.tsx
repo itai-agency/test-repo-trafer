@@ -1,49 +1,47 @@
 // WI-HPI
-import React, { useState, useEffect, useRef } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import Header from '@/components/Header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { Image } from '@/components/ui/image';
 import { Input } from '@/components/ui/input';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
-import { Image } from '@/components/ui/image';
+import { GoalCategories, Goals } from '@/entities';
 import { BaseCrudService } from '@/integrations';
-import { Goals, GoalCategories } from '@/entities';
-import { 
-  Target, 
-  TrendingUp, 
-  Users, 
-  Award, 
-  CheckCircle2, 
-  Clock, 
-  Star,
+import {
   ArrowRight,
-  Play,
+  Building,
+  CheckCircle2,
   ChevronDown,
   ChevronUp,
-  Building,
-  Shield,
-  MessageSquare,
-  FileText,
+  Clock,
   DollarSign,
-  Landmark
+  FileText,
+  Landmark,
+  MessageSquare,
+  Play,
+  Shield,
+  Star,
+  Target,
+  Users
 } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 
 // Robust Animated Element - Guaranteed not to crash
-const AnimatedElement: React.FC<{children: React.ReactNode; className?: string; delay?: number; direction?: 'up' | 'left' | 'right'}> = ({ 
-  children, 
-  className = '', 
+const AnimatedElement: React.FC<{children: React.ReactNode; className?: string; delay?: number; direction?: 'up' | 'left' | 'right'}> = ({
+  children,
+  className = '',
   delay = 0,
   direction = 'up'
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
-  
+
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -55,11 +53,11 @@ const AnimatedElement: React.FC<{children: React.ReactNode; className?: string; 
       },
       { threshold: 0.1, rootMargin: '50px' }
     );
-    
+
     observer.observe(el);
     return () => observer.disconnect();
   }, [delay]);
-  
+
   const baseClasses = "transition-all duration-1000 ease-out will-change-transform";
   const hiddenClasses = {
     up: "opacity-0 translate-y-12",
@@ -69,8 +67,8 @@ const AnimatedElement: React.FC<{children: React.ReactNode; className?: string; 
   const visibleClasses = "opacity-100 translate-y-0 translate-x-0";
 
   return (
-    <div 
-      ref={ref} 
+    <div
+      ref={ref}
       className={`${baseClasses} ${isVisible ? visibleClasses : hiddenClasses} ${className}`}
     >
       {children}
@@ -137,38 +135,38 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-background font-paragraph overflow-x-hidden selection:bg-primary/20 selection:text-primary">
       <Header />
-      
+
       {/* HERO SECTION */}
       <section className="relative min-h-[85vh] flex items-center justify-center pt-20 pb-12 overflow-hidden">
         {/* Background Image with Overlay */}
         <div className="absolute inset-0 z-0">
-          <Image 
-            src="https://static.wixstatic.com/media/7df2c0_3ea0a084bafc4a5a912ac7a91174d210~mv2.png?originWidth=1280&originHeight=704" 
-            alt="Cityscape background" 
+          <Image
+            src="https://static.wixstatic.com/media/7df2c0_3ea0a084bafc4a5a912ac7a91174d210~mv2.png?originWidth=1280&originHeight=704"
+            alt="Cityscape background"
             className="w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-secondary/80 backdrop-blur-[2px]" />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-secondary/50 to-background" />
         </div>
-        
+
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
             <AnimatedElement>
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-heading font-bold text-white mb-6 leading-[1.1] tracking-tight">
-                Be Where Small Businesses Start Their Banking Journey
+                Be Where Small Businesses Start Their Banking Journeyyy
               </h1>
             </AnimatedElement>
-            
+
             <AnimatedElement delay={150}>
               <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
-                We are your digital center of influence, increasing revenue, building trust, 
+                We are your digital center of influence, increasing revenue, building trust,
                 and growing your visibility with zero tech overhead.
               </p>
             </AnimatedElement>
-            
+
             <AnimatedElement delay={300}>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <Button 
+                <Button
                   onClick={handleGetStarted}
                   size="lg"
                   className="bg-primary hover:bg-primary/90 text-white font-bold px-8 py-6 text-lg rounded-full shadow-[0_0_40px_-10px_rgba(220,38,38,0.5)] hover:shadow-[0_0_60px_-15px_rgba(220,38,38,0.7)] transition-all duration-300 hover:-translate-y-1"
@@ -176,7 +174,7 @@ export default function HomePage() {
                   Sign up Now!
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
-                <Button 
+                <Button
                   onClick={handleGetStarted}
                   variant="outline"
                   size="lg"
@@ -194,7 +192,7 @@ export default function HomePage() {
       <section className="py-24 bg-background relative">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16 items-center max-w-7xl mx-auto">
-            
+
             {/* Left Content */}
             <div className="space-y-8">
               <AnimatedElement direction="left">
@@ -202,16 +200,16 @@ export default function HomePage() {
                   Connect Your Business with <span className="text-primary">Top-Tier Financial Providers</span>
                 </h2>
               </AnimatedElement>
-              
+
               <AnimatedElement delay={100} direction="left">
                 <p className="text-lg text-secondary/70 leading-relaxed max-w-md">
-                  We connect small businesses with the financial providers who understand your industry 
+                  We connect small businesses with the financial providers who understand your industry
                   and want to see you thrive.
                 </p>
               </AnimatedElement>
-              
+
               <AnimatedElement delay={200} direction="left">
-                <Button 
+                <Button
                   onClick={handleGetStarted}
                   className="bg-secondary hover:bg-secondary/90 text-white rounded-full px-8 py-6 font-bold group transition-all duration-300 hover:shadow-xl"
                 >
@@ -225,9 +223,9 @@ export default function HomePage() {
             <div className="relative">
               <AnimatedElement direction="right">
                 <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3]">
-                  <Image 
-                    src="https://static.wixstatic.com/media/7df2c0_36b58b6ac97345628ea7853ae49bfe4b~mv2.png?originWidth=1280&originHeight=960" 
-                    alt="Business handshake" 
+                  <Image
+                    src="https://static.wixstatic.com/media/7df2c0_36b58b6ac97345628ea7853ae49bfe4b~mv2.png?originWidth=1280&originHeight=960"
+                    alt="Business handshake"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-secondary/40 to-transparent" />
@@ -289,7 +287,7 @@ export default function HomePage() {
                 Performance: Lendable Growth Rate
               </h3>
             </AnimatedElement>
-            
+
             <AnimatedElement delay={150} className="flex items-center gap-6">
               <div className="text-center">
                 <div className="text-5xl font-heading font-bold text-primary mb-1">
@@ -552,8 +550,8 @@ export default function HomePage() {
                     </p>
                     <div className="flex items-center gap-4 pt-6 border-t border-secondary/10">
                       <div className="w-12 h-12 rounded-full bg-secondary/10 overflow-hidden">
-                        <Image 
-                          src="https://static.wixstatic.com/media/7df2c0_81dd28b8957a4ff1af937b6e7aa7d0f5~mv2.png?originWidth=128&originHeight=128" 
+                        <Image
+                          src="https://static.wixstatic.com/media/7df2c0_81dd28b8957a4ff1af937b6e7aa7d0f5~mv2.png?originWidth=128&originHeight=128"
                           alt={testimonial.name}
                           className="w-full h-full object-cover"
                         />
@@ -587,7 +585,7 @@ export default function HomePage() {
             <div className="space-y-4">
               {faqs.map((faq, index) => (
                 <AnimatedElement key={index} delay={index * 100}>
-                  <Card 
+                  <Card
                     className={`border-0 shadow-md rounded-2xl overflow-hidden transition-all duration-300 cursor-pointer ${openFaq === index ? 'bg-white ring-2 ring-primary/20' : 'bg-white hover:bg-secondary/5'}`}
                     onClick={() => toggleFaq(index)}
                   >
@@ -597,7 +595,7 @@ export default function HomePage() {
                         {openFaq === index ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
                       </div>
                     </div>
-                    <div 
+                    <div
                       className={`px-6 overflow-hidden transition-all duration-300 ease-in-out ${openFaq === index ? 'max-h-40 pb-6 opacity-100' : 'max-h-0 opacity-0'}`}
                     >
                       <p className="text-secondary/70 leading-relaxed">{faq.a}</p>
@@ -678,7 +676,7 @@ export default function HomePage() {
                         required
                       />
                     </div>
-                    <Button 
+                    <Button
                       type="submit"
                       size="lg"
                       className="w-full bg-primary hover:bg-primary/90 text-white font-bold rounded-xl h-14 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 mt-4"
