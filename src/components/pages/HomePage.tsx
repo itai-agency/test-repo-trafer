@@ -78,9 +78,69 @@ const AnimatedElement: React.FC<{children: React.ReactNode; className?: string; 
   );
 };
 
+// Custom robust TypeAnimation component to avoid external dependency/registry issues
+const TypeAnimation: React.FC<{
+  sequence: (number | string)[];
+  wrapper?: string;
+  cursor?: boolean;
+  speed?: number;
+  className?: string;
+}> = ({ sequence, wrapper: Wrapper = 'span', cursor = true, speed = 50, className = '' }) => {
+  const [displayedText, setDisplayedText] = useState('');
+  
+  useEffect(() => {
+    let isMounted = true;
+    
+    const runSequence = async () => {
+      // Find the string and delay in the sequence
+      const textToType = sequence.find((step): step is string => typeof step === 'string') || '';
+      const initialDelay = sequence.find((step): step is number => typeof step === 'number') || 0;
+      
+      if (initialDelay > 0) {
+        await new Promise((resolve) => setTimeout(resolve, initialDelay));
+      }
+      
+      if (!isMounted) return;
+
+      // Type the string character by character
+      const charDelay = speed ? Math.max(10, 150 - speed) : 70;
+      
+      for (let i = 0; i <= textToType.length; i++) {
+        if (!isMounted) break;
+        setDisplayedText(textToType.slice(0, i));
+        await new Promise((resolve) => setTimeout(resolve, charDelay));
+      }
+    };
+    
+    runSequence();
+    
+    return () => {
+      isMounted = false;
+    };
+  }, [sequence, speed]);
+
+  const CustomTag = Wrapper as any;
+
+  return (
+    <CustomTag className={className}>
+      {displayedText}
+      {cursor && (
+        <span className="animate-[pulse_1s_infinite] ml-1 font-light" style={{ opacity: 0.8 }}>
+          |
+        </span>
+      )}
+    </CustomTag>
+  );
+};
+
 export default function HomePage() {
   const navigate = useNavigate();
   const [goals, setGoals] = useState<Goals[]>([]);
+  const [isHeroVisible, setIsHeroVisible] = useState(false);
+
+  useEffect(() => {
+    setIsHeroVisible(true);
+  }, []);
   const [categories, setCategories] = useState<GoalCategories[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [fullName, setFullName] = useState('');
@@ -151,42 +211,45 @@ export default function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-secondary/50 to-background" />
         </div>
         
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <AnimatedElement>
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-heading font-bold text-white mb-6 leading-[1.1] tracking-tight">
-                Be Where Small Businesses Start Their Banking Journey!
+        {/* Overlay Content */}
+        <div className="relative z-10 w-full max-w-7xl flex flex-col items-center justify-center text-center px-6 mx-auto">
+          <div
+              className={`transition-all duration-1000 ease-out transform ${
+                isHeroVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+              }`}
+              style={{ transitionDelay: '200ms' }}
+            >
+              <h1 className="text-white text-5xl md:text-8xl font-bold tracking-tight mb-6 drop-shadow-lg" style={{ whiteSpace: 'pre-line' }}>
+                <TypeAnimation
+                  sequence={[
+                    800,
+                    'Be Where Small Businesses\nStart Their Banking Journey',
+                  ]}
+                  wrapper="span"
+                  cursor={true}
+                  speed={50}
+                  className="inline-block"
+                />
               </h1>
-            </AnimatedElement>
-            
-            <AnimatedElement delay={150}>
-              <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
-                We are your digital center of influence, increasing revenue, building trust, 
-                and growing your visibility with zero tech overhead.
+              <p className="text-white/90 text-lg md:text-2xl max-w-2xl mx-auto mb-10 font-light leading-relaxed drop-shadow-md">
+                We are your digital center of influence, increasing revenue, building trust, and growing your visibility with zero tech overhead. 
               </p>
-            </AnimatedElement>
-            
-            <AnimatedElement delay={300}>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <Button 
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button 
                   onClick={handleGetStarted}
-                  size="lg"
-                  className="bg-primary hover:bg-primary/90 text-white font-bold px-8 py-6 text-lg rounded-full shadow-[0_0_40px_-10px_rgba(220,38,38,0.5)] hover:shadow-[0_0_60px_-15px_rgba(220,38,38,0.7)] transition-all duration-300 hover:-translate-y-1"
+                  className="bg-red-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-red-700 transition-all hover:scale-105 flex items-center gap-2 group shadow-xl shadow-red-600/30 cursor-pointer"
                 >
                   Sign up Now!
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-                <Button 
-                  onClick={handleGetStarted}
-                  variant="outline"
-                  size="lg"
-                  className="border-2 border-white/20 text-white hover:bg-white hover:text-secondary font-bold px-8 py-6 text-lg rounded-full backdrop-blur-sm transition-all duration-300 hover:-translate-y-1"
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </button>
+                <button 
+                  onClick={() => document.getElementById('our-application')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="bg-white/10 backdrop-blur-md text-white border border-white/20 px-8 py-4 rounded-full text-lg font-semibold hover:bg-white/20 transition-all hover:scale-105 cursor-pointer"
                 >
                   Learn More
-                </Button>
+                </button>
               </div>
-            </AnimatedElement>
-          </div>
+            </div>
         </div>
       </section>
 
@@ -309,7 +372,7 @@ export default function HomePage() {
       </section>
 
       {/* APPLICATION PROCESS */}
-      <section className="py-24 bg-background">
+      <section id="our-application" className="py-24 bg-background">
         <div className="container mx-auto px-4">
           <AnimatedElement className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-heading font-bold text-secondary mb-4">
