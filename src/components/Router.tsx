@@ -15,7 +15,7 @@ function Layout() {
   );
 }
 
-const router = createBrowserRouter([
+const routes: any[] = [
   {
     path: "/",
     element: <Layout />,
@@ -27,21 +27,23 @@ const router = createBrowserRouter([
         routeMetadata: {
           pageIdentifier: 'home',
         },
-      } as any,
+      },
       {
         path: "goals",
         element: <GoalsPage />,
         routeMetadata: {
           pageIdentifier: 'goals',
         },
-      } as any,
+      },
       {
         path: "*",
         element: <Navigate to="/" replace />,
       },
     ],
   },
-], {
+];
+
+const router = createBrowserRouter(routes, {
   basename: import.meta.env.BASE_NAME,
 });
 
