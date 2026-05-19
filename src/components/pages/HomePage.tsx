@@ -6,7 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Image } from '@/components/ui/image';
 import { Input } from '@/components/ui/input';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
-import { GoalCategories, Goals } from '@/entities';
+import { Goals } from '@/entities';
 import { BaseCrudService } from '@/integrations';
 import {
   ArrowRight,
@@ -27,6 +27,10 @@ import {
 } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { TypeAnimation } from 'react-type-animation';
+
+const backgroundVideo = '/videos/coverr-city-boulevard-8888-1080p.mp4';
 
 // Robust Animated Element - Guaranteed not to crash
 const AnimatedElement: React.FC<{children: React.ReactNode; className?: string; delay?: number; direction?: 'up' | 'left' | 'right'}> = ({
@@ -76,70 +80,9 @@ const AnimatedElement: React.FC<{children: React.ReactNode; className?: string; 
   );
 };
 
-// Custom robust TypeAnimation component to avoid external dependency/registry issues
-const TypeAnimation: React.FC<{
-  sequence: (number | string)[];
-  wrapper?: string;
-  cursor?: boolean;
-  speed?: number;
-  className?: string;
-}> = ({ sequence, wrapper: Wrapper = 'span', cursor = true, speed = 50, className = '' }) => {
-  const [displayedText, setDisplayedText] = useState('');
-  
-  useEffect(() => {
-    let isMounted = true;
-    
-    const runSequence = async () => {
-      // Find the string and delay in the sequence
-      const textToType = sequence.find((step): step is string => typeof step === 'string') || '';
-      const initialDelay = sequence.find((step): step is number => typeof step === 'number') || 0;
-      
-      if (initialDelay > 0) {
-        await new Promise((resolve) => setTimeout(resolve, initialDelay));
-      }
-      
-      if (!isMounted) return;
-
-      // Type the string character by character
-      const charDelay = speed ? Math.max(10, 150 - speed) : 70;
-      
-      for (let i = 0; i <= textToType.length; i++) {
-        if (!isMounted) break;
-        setDisplayedText(textToType.slice(0, i));
-        await new Promise((resolve) => setTimeout(resolve, charDelay));
-      }
-    };
-    
-    runSequence();
-    
-    return () => {
-      isMounted = false;
-    };
-  }, [sequence, speed]);
-
-  const CustomTag = Wrapper as any;
-
-  return (
-    <CustomTag className={className}>
-      {displayedText}
-      {cursor && (
-        <span className="animate-[pulse_1s_infinite] ml-1 font-light" style={{ opacity: 0.8 }}>
-          |
-        </span>
-      )}
-    </CustomTag>
-  );
-};
-
 export default function HomePage() {
   const navigate = useNavigate();
   const [goals, setGoals] = useState<Goals[]>([]);
-  const [isHeroVisible, setIsHeroVisible] = useState(false);
-
-  useEffect(() => {
-    setIsHeroVisible(true);
-  }, []);
-  const [categories, setCategories] = useState<GoalCategories[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -154,12 +97,10 @@ export default function HomePage() {
   const loadData = async () => {
     try {
       setIsLoading(true);
-      const [goalsResult, categoriesResult] = await Promise.all([
-        BaseCrudService.getAll<Goals>('goals').catch(() => ({ items: [] })),
-        BaseCrudService.getAll<GoalCategories>('categories').catch(() => ({ items: [] }))
+      const [goalsResult] = await Promise.all([
+        BaseCrudService.getAll<Goals>('goals').catch(() => ({ items: [] }))
       ]);
       setGoals(goalsResult.items || []);
-      setCategories(categoriesResult.items || []);
     } catch (error) {
       console.error('Error loading data:', error);
     } finally {
@@ -196,27 +137,25 @@ export default function HomePage() {
     <div className="min-h-screen bg-background font-paragraph overflow-x-hidden selection:bg-primary/20 selection:text-primary">
       <Header />
 
-      {/* HERO SECTION */}
-      <section className="relative min-h-[85vh] flex items-center justify-center pt-20 pb-12 overflow-hidden">
-        {/* Background Image with Overlay */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="https://static.wixstatic.com/media/7df2c0_3ea0a084bafc4a5a912ac7a91174d210~mv2.png?originWidth=1280&originHeight=704"
-            alt="Cityscape background"
-            className="w-full h-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-secondary/80 backdrop-blur-[2px]" />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-secondary/50 to-background" />
-        </div>
-<<<<<<< HEAD
-        
+      {/* Hero Section */}
+      <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        {/* Background Video */}
+        <video 
+          autoPlay 
+          muted 
+          loop 
+          playsInline 
+          className="absolute inset-0 w-full h-full object-cover brightness-[0.7]"
+        >
+          <source src={backgroundVideo} type="video/mp4" />
+        </video>
+
         {/* Overlay Content */}
-        <div className="relative z-10 w-full max-w-7xl flex flex-col items-center justify-center text-center px-6 mx-auto">
-          <div
-              className={`transition-all duration-1000 ease-out transform ${
-                isHeroVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-              }`}
-              style={{ transitionDelay: '200ms' }}
+        <div className="relative z-10 w-full max-w-7xl flex flex-col items-center justify-center text-center px-6">
+          <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
             >
               <h1 className="text-white text-5xl md:text-8xl font-bold tracking-tight mb-6 drop-shadow-lg" style={{ whiteSpace: 'pre-line' }}>
                 <TypeAnimation
@@ -235,51 +174,20 @@ export default function HomePage() {
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <button 
-=======
-
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <AnimatedElement>
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-heading font-bold text-white mb-6 leading-[1.1] tracking-tight">
-                Be Where Small Businesses Start Their Banking Journey!
-              </h1>
-            </AnimatedElement>
-
-            <AnimatedElement delay={150}>
-              <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
-                We are your digital center of influence, increasing revenue, building trust,
-                and growing your visibility with zero tech overhead.
-              </p>
-            </AnimatedElement>
-
-            <AnimatedElement delay={300}>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <Button
->>>>>>> 3ae676c0198a78178f2754ad8a45a118741706d1
                   onClick={handleGetStarted}
-                  className="bg-red-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-red-700 transition-all hover:scale-105 flex items-center gap-2 group shadow-xl shadow-red-600/30 cursor-pointer"
+                  className="bg-red-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-red-700 transition-all hover:scale-105 flex items-center gap-2 group shadow-xl shadow-red-600/30"
                 >
                   Sign up Now!
-<<<<<<< HEAD
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </button>
                 <button 
                   onClick={() => document.getElementById('our-application')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="bg-white/10 backdrop-blur-md text-white border border-white/20 px-8 py-4 rounded-full text-lg font-semibold hover:bg-white/20 transition-all hover:scale-105 cursor-pointer"
-=======
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-                <Button
-                  onClick={handleGetStarted}
-                  variant="outline"
-                  size="lg"
-                  className="border-2 border-white/20 text-white hover:bg-white hover:text-secondary font-bold px-8 py-6 text-lg rounded-full backdrop-blur-sm transition-all duration-300 hover:-translate-y-1"
->>>>>>> 3ae676c0198a78178f2754ad8a45a118741706d1
+                  className="bg-white/10 backdrop-blur-md text-white border border-white/20 px-8 py-4 rounded-full text-lg font-semibold hover:bg-white/20 transition-all hover:scale-105"
                 >
                   Learn More
                 </button>
               </div>
-            </div>
+            </motion.div>
         </div>
       </section>
 
@@ -402,7 +310,7 @@ export default function HomePage() {
       </section>
 
       {/* APPLICATION PROCESS */}
-      <section id="our-application" className="py-24 bg-background">
+      <section className="py-24 bg-background">
         <div className="container mx-auto px-4">
           <AnimatedElement className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-heading font-bold text-secondary mb-4">

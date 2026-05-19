@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
@@ -62,7 +61,6 @@ const AnimatedElement: React.FC<{children: React.ReactNode; className?: string; 
 };
 
 export default function GoalsPage() {
-  const navigate = useNavigate();
   const [goals, setGoals] = useState<Goals[]>([]);
   const [categories, setCategories] = useState<GoalCategories[]>([]);
   const [isLoading, setIsLoading] = useState(true);

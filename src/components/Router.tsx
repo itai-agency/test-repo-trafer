@@ -27,14 +27,14 @@ const router = createBrowserRouter([
         routeMetadata: {
           pageIdentifier: 'home',
         },
-      },
+      } as any,
       {
         path: "goals",
         element: <GoalsPage />,
         routeMetadata: {
           pageIdentifier: 'goals',
         },
-      },
+      } as any,
       {
         path: "*",
         element: <Navigate to="/" replace />,
