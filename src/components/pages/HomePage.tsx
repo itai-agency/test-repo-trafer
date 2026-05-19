@@ -27,10 +27,68 @@ import {
 } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { TypeAnimation } from 'react-type-animation';
 
 const backgroundVideo = '/videos/coverr-city-boulevard-8888-1080p.mp4';
+
+interface TypeAnimationProps {
+  sequence: (string | number)[];
+  wrapper?: keyof JSX.IntrinsicElements;
+  speed?: number;
+  cursor?: boolean;
+  className?: string;
+}
+
+const TypeAnimation: React.FC<TypeAnimationProps> = ({
+  sequence,
+  wrapper: Wrapper = 'span',
+  speed = 50,
+  cursor = true,
+  className = '',
+}) => {
+  const [displayText, setDisplayText] = useState('');
+
+  useEffect(() => {
+    let active = true;
+
+    const run = async () => {
+      let currentText = '';
+      
+      for (const step of sequence) {
+        if (!active) break;
+
+        if (typeof step === 'number') {
+          await new Promise((r) => setTimeout(r, step));
+        } else if (typeof step === 'string') {
+          for (let i = 0; i < step.length; i++) {
+            if (!active) break;
+            currentText += step[i];
+            setDisplayText(currentText);
+            await new Promise((r) => setTimeout(r, speed));
+          }
+        }
+      }
+    };
+
+    run();
+
+    return () => {
+      active = false;
+    };
+  }, [sequence, speed]);
+
+  const Component = Wrapper as any;
+
+  return (
+    <Component className={className} style={{ whiteSpace: 'pre-line' }}>
+      {displayText}
+      {cursor && (
+        <span className="animate-[pulse_1s_infinite] ml-1 font-light opacity-80 select-none">
+          |
+        </span>
+      )}
+    </Component>
+  );
+};
 
 // Robust Animated Element - Guaranteed not to crash
 const AnimatedElement: React.FC<{children: React.ReactNode; className?: string; delay?: number; direction?: 'up' | 'left' | 'right'}> = ({
@@ -88,10 +146,12 @@ export default function HomePage() {
   const [email, setEmail] = useState('');
   const [businessType, setBusinessType] = useState('');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [isHeroLoaded, setIsHeroLoaded] = useState(false);
 
   // Preserve existing data fetching
   useEffect(() => {
     loadData();
+    setIsHeroLoaded(true);
   }, []);
 
   const loadData = async () => {
@@ -152,42 +212,43 @@ export default function HomePage() {
 
         {/* Overlay Content */}
         <div className="relative z-10 w-full max-w-7xl flex flex-col items-center justify-center text-center px-6">
-          <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            >
-              <h1 className="text-white text-5xl md:text-8xl font-bold tracking-tight mb-6 drop-shadow-lg" style={{ whiteSpace: 'pre-line' }}>
-                <TypeAnimation
-                  sequence={[
-                    800,
-                    'Be Where Small Businesses\nStart Their Banking Journey',
-                  ]}
-                  wrapper="span"
-                  cursor={true}
-                  speed={50}
-                  className="inline-block"
-                />
-              </h1>
-              <p className="text-white/90 text-lg md:text-2xl max-w-2xl mx-auto mb-10 font-light leading-relaxed drop-shadow-md">
-                We are your digital center of influence, increasing revenue, building trust, and growing your visibility with zero tech overhead. 
-              </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <button 
-                  onClick={handleGetStarted}
-                  className="bg-red-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-red-700 transition-all hover:scale-105 flex items-center gap-2 group shadow-xl shadow-red-600/30"
-                >
-                  Sign up Now!
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </button>
-                <button 
-                  onClick={() => document.getElementById('our-application')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="bg-white/10 backdrop-blur-md text-white border border-white/20 px-8 py-4 rounded-full text-lg font-semibold hover:bg-white/20 transition-all hover:scale-105"
-                >
-                  Learn More
-                </button>
-              </div>
-            </motion.div>
+          <div
+            className={`transition-all duration-1000 ease-out transform ${
+              isHeroLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+            }`}
+            style={{ transitionDelay: '200ms' }}
+          >
+            <h1 className="text-white text-5xl md:text-8xl font-bold tracking-tight mb-6 drop-shadow-lg" style={{ whiteSpace: 'pre-line' }}>
+              <TypeAnimation
+                sequence={[
+                  800,
+                  'Be Where Small Businesses\nStart Their Banking Journey',
+                ]}
+                wrapper="span"
+                cursor={true}
+                speed={50}
+                className="inline-block"
+              />
+            </h1>
+            <p className="text-white/90 text-lg md:text-2xl max-w-2xl mx-auto mb-10 font-light leading-relaxed drop-shadow-md">
+              We are your digital center of influence, increasing revenue, building trust, and growing your visibility with zero tech overhead. 
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <button 
+                onClick={handleGetStarted}
+                className="bg-red-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-red-700 transition-all hover:scale-105 flex items-center gap-2 group shadow-xl shadow-red-600/30"
+              >
+                Sign up Now!
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </button>
+              <button 
+                onClick={() => document.getElementById('our-application')?.scrollIntoView({ behavior: 'smooth' })}
+                className="bg-white/10 backdrop-blur-md text-white border border-white/20 px-8 py-4 rounded-full text-lg font-semibold hover:bg-white/20 transition-all hover:scale-105"
+              >
+                Learn More
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
