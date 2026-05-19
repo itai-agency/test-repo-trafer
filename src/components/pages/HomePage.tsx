@@ -15,14 +15,11 @@ import {
   ChevronDown,
   ChevronUp,
   Clock,
-  DollarSign,
-  FileText,
   Landmark,
   Play,
   Shield,
   Star,
-  Target,
-  Users
+  Target
 } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -409,69 +406,74 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* APPLICATION PROCESS */}
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <AnimatedElement className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-heading font-bold text-secondary mb-4">
+      {/* How it Works Section */}
+      <section id="our-application" className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+
+          {/* Header */}
+          <AnimatedElement className="mb-16 text-center flex flex-col items-center">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight mb-3">
               Our Application Process
             </h2>
-            <p className="text-lg text-secondary/60 font-medium">
+            <p className="text-gray-500 text-lg">
               Unlock Lendable Growth Now!
             </p>
           </AnimatedElement>
 
-          <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-8 relative">
-            {/* Connecting Line */}
-            <div className="absolute top-1/2 left-0 w-full h-0.5 bg-secondary/10 -translate-y-1/2 hidden md:block z-0" />
+          {/* Cards Grid — 3 Steps Flex Layout */}
+          <div className="flex flex-col lg:flex-row gap-6">
 
             {/* Step 1 */}
-            <AnimatedElement delay={0} className="relative z-10">
-              <Card className="bg-white border-0 shadow-xl rounded-3xl h-full transition-transform duration-300 hover:-translate-y-2">
-                <CardContent className="p-8 text-center">
-                  <div className="text-sm font-bold text-secondary/40 mb-6">Step 01</div>
-                  <div className="mx-auto w-20 h-20 bg-secondary/5 rounded-2xl flex items-center justify-center mb-6 transform rotate-3 transition-transform hover:rotate-0">
-                    <FileText className="h-10 w-10 text-secondary" />
-                  </div>
-                  <h3 className="text-xl font-bold text-secondary mb-4">Apply Online</h3>
-                  <p className="text-secondary/60 text-sm leading-relaxed">
-                    Complete a quick application with 12 questions about your business, either for deposits or funding needs.
-                  </p>
-                </CardContent>
-              </Card>
+            <AnimatedElement direction="up" delay={0} className="flex-1 bg-white rounded-[2rem] p-8 flex flex-col justify-between min-h-[340px] shadow-sm border border-gray-100">
+              <div className="flex justify-between items-start">
+                <span className="text-2xl font-bold text-gray-900">Step <span className="text-gray-400">01</span></span>
+                <div className="w-40 h-40 -mt-6 -mr-4 flex items-center justify-center opacity-90">
+                  {/* file-pen icon */}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-24 h-24 text-gray-900" fill="currentColor">
+                    <path d="M0 64C0 28.7 28.7 0 64 0L224 0l0 128c0 17.7 14.3 32 32 32l128 0 0 125.7-86.8 86.8c-10.3 10.3-17.5 23.1-21 37.2l-18.7 74.9c-2.3 9.2-1.8 18.8 1.3 27.5L64 512c-35.3 0-64-28.7-64-64L0 64zm384 64l-128 0L256 0 384 128zM549.8 235.7l14.4 14.4c15.6 15.6 15.6 40.9 0 56.6l-29.4 29.4-71-71 29.4-29.4c15.6-15.6 40.9-15.6 56.6 0zM311.9 417L441.1 287.8l71 71L382.9 487.9c-4.1 4.1-9.2 7-14.9 8.4l-60.1 15c-5.5 1.4-11.2-.2-15.2-4.2s-5.6-9.7-4.2-15.2l15-60.1c1.4-5.6 4.3-10.8 8.4-14.9z"/>
+                  </svg>
+                </div>
+              </div>
+              <div className="mt-8">
+                <h3 className="text-2xl font-bold text-gray-900 mb-3">Apply Online</h3>
+                <p className="text-sm text-gray-500 leading-relaxed">Complete a quick application with 12 questions about your business, either for deposits or funding needs.</p>
+              </div>
             </AnimatedElement>
 
             {/* Step 2 (Highlighted) */}
-            <AnimatedElement delay={150} className="relative z-10">
-              <Card className="bg-primary text-white border-0 shadow-2xl rounded-3xl h-full transform md:scale-110 transition-transform duration-300 hover:-translate-y-2">
-                <CardContent className="p-8 text-center">
-                  <div className="text-sm font-bold text-white/60 mb-6">Step 02</div>
-                  <div className="mx-auto w-20 h-20 bg-white/10 rounded-2xl flex items-center justify-center mb-6 transform -rotate-3 transition-transform hover:rotate-0">
-                    <Users className="h-10 w-10 text-white" />
-                  </div>
-                  <h3 className="text-xl font-bold mb-4">Get Pre-Approved</h3>
-                  <p className="text-white/80 text-sm leading-relaxed">
-                    Connect directly with the bankers and other capital sources for your unique situation.
-                  </p>
-                </CardContent>
-              </Card>
+            <AnimatedElement direction="up" delay={150} className="flex-[1.1] bg-[#DC2626] rounded-[2rem] p-8 flex flex-col justify-between min-h-[340px] shadow-2xl shadow-red-600/30 lg:-translate-y-4">
+              <div className="flex justify-between items-start">
+                <span className="text-2xl font-bold text-white">Step <span className="text-red-200">02</span></span>
+                <div className="w-40 h-40 -mt-6 -mr-4 flex items-center justify-center opacity-90">
+                  {/* handshake-angle icon */}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" className="w-24 h-24 text-white" fill="currentColor">
+                    <path d="M323.4 85.2l-96.8 78.4c-16.1 13-19.2 36.4-7 53.1c12.9 17.8 38 21.3 55.3 7.8l99.3-77.2c7-5.4 17-4.2 22.5 2.8s4.2 17-2.8 22.5l-20.9 16.2L512 316.8 512 128l-64.5 0-85.9-43.6c-5.5-2.8-11.6-4.3-17.8-4.3c-7 0-13.9 1.9-19.9 5.5c0 0 0 0-.1 0l-.6 .3zM64 128l0 188.8 149.3 82.7 52.1-69.7-24.2-18.7c-38.1 29.6-91.6 23-121.6-14.7c-30.7-38.7-24.6-95.1 13.5-126.4l97-78.6L64 128zm432 8.8l0 219.5-24 6.6L320 217.3l-9.4 7.3 22.5 17.4 11.3 8.7-8.7 11.3-71.4 92.9L309.1 384l207.6-57.1L464 209.8c-8.7 16.3-11.2 35.7-5.8 54.1c7.8 26.3 31.1 44.9 58.2 46.8L640 310.8 640 128l-144 8.8zM624 384l-171.2 0c-20.5-1.4-38.5-13.7-46.6-32.8L384 384l-95.4 0 31.4-40.8L224 280.4l-50.7 67.8L48 275.5 48 384l0 0c0 35.3 28.7 64 64 64l416 0c35.3 0 64-28.7 64-64l0-32 0 32-16 0 16 0z"/>
+                  </svg>
+                </div>
+              </div>
+              <div className="mt-8">
+                <h3 className="text-2xl font-bold text-white mb-3">Get Pre-Approved</h3>
+                <p className="text-sm text-red-100 leading-relaxed max-w-sm">Connect directly with the bankers and other capital sources for your unique situation.</p>
+              </div>
             </AnimatedElement>
 
             {/* Step 3 */}
-            <AnimatedElement delay={300} className="relative z-10">
-              <Card className="bg-white border-0 shadow-xl rounded-3xl h-full transition-transform duration-300 hover:-translate-y-2">
-                <CardContent className="p-8 text-center">
-                  <div className="text-sm font-bold text-secondary/40 mb-6">Step 03</div>
-                  <div className="mx-auto w-20 h-20 bg-secondary/5 rounded-2xl flex items-center justify-center mb-6 transform rotate-3 transition-transform hover:rotate-0">
-                    <DollarSign className="h-10 w-10 text-secondary" />
-                  </div>
-                  <h3 className="text-xl font-bold text-secondary mb-4">Receive Funds</h3>
-                  <p className="text-secondary/60 text-sm leading-relaxed">
-                    Receive funds, open a checking account, or establish a new banking relationship—faster and easier than ever before.
-                  </p>
-                </CardContent>
-              </Card>
+            <AnimatedElement direction="up" delay={300} className="flex-1 bg-white rounded-[2rem] p-8 flex flex-col justify-between min-h-[340px] shadow-sm border border-gray-100">
+              <div className="flex justify-between items-start">
+                <span className="text-2xl font-bold text-gray-900">Step <span className="text-gray-400">03</span></span>
+                <div className="w-40 h-40 -mt-6 -mr-4 flex items-center justify-center opacity-90">
+                  {/* hand-holding-dollar icon */}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-24 h-24 text-gray-900" fill="currentColor">
+                    <path d="M312 24V34.5c6.4 1.2 12.6 2.7 18.2 4.2c12.8 3.4 20.4 16.6 17 29.4s-16.6 20.4-29.4 17c-10.3-2.8-21.2-4.3-32.2-4.3c-12.9 0-24.8 2.6-33.8 7.5c-8.7 4.7-12.8 10.8-12.8 17.7c0 4.1 1.3 7.1 4.4 9.9c3.5 3.2 10.1 6.4 20.8 9.3l58.2 16.2c20.7 5.8 42.9 14.5 58.2 30.2c16.2 16.5 22.4 38.1 19.3 59.9C416.1 321.1 421.8 345.4 432 361.5V512H320V448.7c-15.4 1.6-30.6 1.6-44.9 .1L275.1 512H160l0-148.5c-23.4-16.4-38.3-43.3-37.9-73.9l.4-31.7 11.3-2.7 60-14.4c20-4.8 39.4-.8 53.6 11.8c9.1 7.9 14.5 17.5 16.7 27.7l1.6 7.3c8.2-.2 17.2 1.2 26.1 4.5c4.4 1.6 8.4 3.6 12 6l5.9-2.5c6-2.5 12.8-1.9 18.2 1.7c10.2 6.7 12.7 20.3 5.6 30.3L309.8 345.7c-1.7 2.4-4.6 3.6-7.5 3.2L277 345c-2.4-.3-4.6-1.6-5.9-3.6c-3.5-5-3.5-11.8 1.1-16.5c5.1-5.2 11.7-8.3 18.9-8.7c-2.5-4.3-6.3-7.7-11.2-9.5c-7.3-2.7-15.3-2.3-21.2 1.2c-4.9 2.9-8 7.5-8 15.3c0 4.6 1.6 9.1 5.4 13.3c5.3 5.9 14 9.8 24.5 11.4l24.4 3.7L335 309.7c16.8-23.6 44.9-30.8 66.7-20.1c14.2 6.9 24.2 19.9 27.5 35.3c1.5 6.9 1.5 14 .3 20.9c0 0 0 0 0 .1l-13.1 71.6c-1.2 6.6-7.1 11.4-13.8 11.4L320 428.9l0 19.1 48 0 16 0 16 0 0-56.5c-6.4-14.6-10.8-30.8-12.7-48.2c-1-9.1-1.3-18.4-.7-27.7C380.5 301.7 368 274.3 368 244c0-9.7 1.7-19 4.7-27.7L320 200.1l0 6.6c0 3.5-1.8 6.7-4.8 8.5s-6.7 1.9-9.7 .3l-16-8.5c-4-2.1-5.9-6.7-4.5-11l12.3-41.4c3.3-11.1 9.5-21.1 17.9-29.3c12.9-12.5 30.8-18.7 46.8-18.7c8 0 15.6 1.8 22 5.2c6.4-3.4 13.9-5.2 22-5.2C423.4 106 448 130.7 448 161.1s-24.7 55.1-55.3 55.1c-3.4 0-6.8-.3-10.1-.9L390 224H416c14 0 27.4 3.8 38.9 10.4l.1-.1 11.8-12.9c7.3-8 19.2-9.7 28.2-3.8L507.8 231.5c9.8 6.6 12.4 19.9 5.8 29.7l-40.2 59.5c3.6 7.4 5.6 15.7 5.6 24.2c0 14-5.1 26.8-13.6 36.8c1.4 5 2.6 10.1 3.5 15.3c4.3 24.7 2.1 50.4-7.8 74c0 0 0 0 0 .1L448 512H320v-83.1L304 428.9l0-32L288 424v88H160l0-96H96c-17.7 0-32-14.3-32-32l0-192c0-17.7 14.3-32 32-32h26.7c8.3-20.7 20.4-39.4 35.3-55.3c-20.8-11.2-35-33.2-35-58.4C122.9 5.8 166.9-14 208.2 9.7c9.5 5.4 17.6 13 23.6 22.2c6-9.2 14.1-16.8 23.6-22.2C288.1-14 332 5.8 332 44.3c0 .7 0 1.3 0 2L312 24z"/>
+                  </svg>
+                </div>
+              </div>
+              <div className="mt-8">
+                <h3 className="text-2xl font-bold text-gray-900 mb-3">Receive Funds</h3>
+                <p className="text-sm text-gray-500 leading-relaxed">Receive funds, open a checking account, or establish a new banking relationship—faster and easier than ever before.</p>
+              </div>
             </AnimatedElement>
+
           </div>
         </div>
       </section>
