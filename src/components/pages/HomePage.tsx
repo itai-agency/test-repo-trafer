@@ -15,15 +15,14 @@ import {
   ChevronDown,
   ChevronUp,
   Clock,
-  FilePen,
-  HandCoins,
-  Handshake,
   Landmark,
   Play,
   Shield,
   Star,
   Target
 } from 'lucide-react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faFilePen, faHandshakeAngle, faHandHoldingDollar } from '@fortawesome/free-solid-svg-icons';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
@@ -431,7 +430,7 @@ export default function HomePage() {
               <div className="flex justify-between items-start">
                 <span className="text-2xl font-bold text-gray-900">Step <span className="text-gray-400">01</span></span>
                 <div className="w-40 h-40 -mt-6 -mr-4 flex items-center justify-center">
-                  <FilePen className="w-24 h-24 text-gray-900" strokeWidth={1.25} />
+                  <FontAwesomeIcon icon={faFilePen} className="w-24 h-24 text-gray-900" />
                 </div>
               </div>
               <div className="mt-8">
@@ -445,7 +444,7 @@ export default function HomePage() {
               <div className="flex justify-between items-start">
                 <span className="text-2xl font-bold text-white">Step <span className="text-red-200">02</span></span>
                 <div className="w-40 h-40 -mt-6 -mr-4 flex items-center justify-center">
-                  <Handshake className="w-24 h-24 text-white" strokeWidth={1.25} />
+                  <FontAwesomeIcon icon={faHandshakeAngle} className="w-24 h-24 text-white" />
                 </div>
               </div>
               <div className="mt-8">
@@ -459,7 +458,7 @@ export default function HomePage() {
               <div className="flex justify-between items-start">
                 <span className="text-2xl font-bold text-gray-900">Step <span className="text-gray-400">03</span></span>
                 <div className="w-40 h-40 -mt-6 -mr-4 flex items-center justify-center">
-                  <HandCoins className="w-24 h-24 text-gray-900" strokeWidth={1.25} />
+                  <FontAwesomeIcon icon={faHandHoldingDollar} className="w-24 h-24 text-gray-900" />
                 </div>
               </div>
               <div className="mt-8">
