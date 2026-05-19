@@ -21,8 +21,7 @@ import {
   Star,
   Target
 } from 'lucide-react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faFilePen, faHandshakeAngle, faHandHoldingDollar } from '@fortawesome/free-solid-svg-icons';
+
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
@@ -430,7 +429,10 @@ export default function HomePage() {
               <div className="flex justify-between items-start">
                 <span className="text-2xl font-bold text-gray-900">Step <span className="text-gray-400">01</span></span>
                 <div className="w-40 h-40 -mt-6 -mr-4 flex items-center justify-center">
-                  <FontAwesomeIcon icon={faFilePen} className="w-24 h-24 text-gray-900" />
+                  {/* fa-file-pen */}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" className="w-24 h-24 text-gray-900" fill="currentColor" aria-hidden="true">
+                    <path d="M128.1 0c-35.3 0-64 28.7-64 64l0 384c0 35.3 28.7 64 64 64l146.2 0 10.9-54.5c4.3-21.7 15-41.6 30.6-57.2l132.2-132.2 0-97.5c0-17-6.7-33.3-18.7-45.3L322.8 18.7C310.8 6.7 294.5 0 277.6 0L128.1 0zM389.6 176l-93.5 0c-13.3 0-24-10.7-24-24l0-93.5 117.5 117.5zM332.3 466.9l-11.9 59.6c-.2 .9-.3 1.9-.3 2.9 0 8 6.5 14.6 14.6 14.6 1 0 1.9-.1 2.9-.3l59.6-11.9c12.4-2.5 23.8-8.6 32.7-17.5l118.9-118.9-80-80-118.9 118.9c-8.9 8.9-15 20.3-17.5 32.7zm267.8-123c22.1-22.1 22.1-57.9 0-80s-57.9-22.1-80 0l-28.8 28.8 80 80 28.8-28.8z" />
+                  </svg>
                 </div>
               </div>
               <div className="mt-8">
@@ -444,7 +446,10 @@ export default function HomePage() {
               <div className="flex justify-between items-start">
                 <span className="text-2xl font-bold text-white">Step <span className="text-red-200">02</span></span>
                 <div className="w-40 h-40 -mt-6 -mr-4 flex items-center justify-center">
-                  <FontAwesomeIcon icon={faHandshakeAngle} className="w-24 h-24 text-white" />
+                  {/* fa-handshake-angle */}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-24 h-24 text-white" fill="currentColor" aria-hidden="true">
+                    <path d="M268.9 53.2L152.3 182.8c-4.6 5.1-4.4 13 .5 17.9 30.5 30.5 80 30.5 110.5 0l31.8-31.8c4.2-4.2 9.5-6.5 14.9-6.9 6.8-.6 13.8 1.7 19 6.9L505.6 344 576 288 576 0 464 64 440.2 48.1C424.4 37.6 405.9 32 386.9 32l-70.4 0c-1.1 0-2.3 0-3.4 .1-16.9 .9-32.8 8.5-44.2 21.1zM116.6 150.7L223.4 32 183.8 32c-25.5 0-49.9 10.1-67.9 28.1L0 192 0 544 144 408 156.4 418.3c23 19.2 52 29.7 81.9 29.7l15.7 0-7-7c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l41 41 9 0c19.1 0 37.8-4.3 54.8-12.3L359 409c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l32 32 17.5-17.5c8.9-8.9 11.5-21.8 7.6-33.1l-137.9-136.8-14.9 14.9c-49.3 49.3-129.1 49.3-178.4 0-23-23-23.9-59.9-2.2-84z" />
+                  </svg>
                 </div>
               </div>
               <div className="mt-8">
@@ -458,7 +463,10 @@ export default function HomePage() {
               <div className="flex justify-between items-start">
                 <span className="text-2xl font-bold text-gray-900">Step <span className="text-gray-400">03</span></span>
                 <div className="w-40 h-40 -mt-6 -mr-4 flex items-center justify-center">
-                  <FontAwesomeIcon icon={faHandHoldingDollar} className="w-24 h-24 text-gray-900" />
+                  {/* fa-hand-holding-dollar */}
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-24 h-24 text-gray-900" fill="currentColor" aria-hidden="true">
+                    <path d="M288-16c-13.3 0-24 10.7-24 24l0 12-1.8 0c-36.6 0-66.2 29.7-66.2 66.2 0 33.4 24.9 61.6 58 65.7l61 7.6c5.1 .6 9 5 9 10.2 0 5.7-4.6 10.2-10.2 10.2L240 180c-15.5 0-28 12.5-28 28s12.5 28 28 28l24 0 0 12c0 13.3 10.7 24 24 24s24-10.7 24-24l0-12 1.8 0c36.6 0 66.2-29.7 66.2-66.2 0-33.4-24.9-61.6-58-65.7l-61-7.6c-5.1-.6-9-5-9-10.2 0-5.7 4.6-10.2 10.2-10.2L328 76c15.5 0 28-12.5 28-28s-12.5-28-28-28l-16 0 0-12c0-13.3-10.7-24-24-24zM109.3 341.5L66.7 384 32 384c-17.7 0-32 14.3-32 32l0 64c0 17.7 14.3 32 32 32l320.5 0c29 0 57.3-9.3 80.7-26.5l126.6-93.3c17.8-13.1 21.6-38.1 8.5-55.9s-38.1-21.6-55.9-8.5L392.6 416 280 416c-13.3 0-24-10.7-24-24s10.7-24 24-24l72 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-152.2 0c-33.9 0-66.5 13.5-90.5 37.5z" />
+                  </svg>
                 </div>
               </div>
               <div className="mt-8">
