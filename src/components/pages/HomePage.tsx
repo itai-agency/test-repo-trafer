@@ -5,11 +5,11 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Image } from '@/components/ui/image';
 import { Input } from '@/components/ui/input';
-import { LoadingSpinner } from '@/components/ui/loading-spinner';
 import { Goals } from '@/entities';
 import { BaseCrudService } from '@/integrations';
 import {
   ArrowRight,
+  BarChart3,
   Building,
   CheckCircle2,
   ChevronDown,
@@ -18,7 +18,6 @@ import {
   DollarSign,
   FileText,
   Landmark,
-  MessageSquare,
   Play,
   Shield,
   Star,
@@ -29,6 +28,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 const backgroundVideo = '/videos/coverr-city-boulevard-8888-1080p.mp4';
+const heroWave = '/images/hand-shake.png';
+const profilePhoto = '/images/profile-yosmel.png';
+const personPhoto = '/images/person.png';
 
 interface TypeAnimationProps {
   sequence: (string | number)[];
@@ -252,120 +254,157 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* CONNECT SECTION */}
-      <section className="py-24 bg-background relative">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-16 items-center max-w-7xl mx-auto">
+      {/* Features — Bento Hero Section */}
+      <section className="py-20 px-6 bg-[#F5F5F5]">
+        <div className="max-w-7xl mx-auto">
 
-            {/* Left Content */}
-            <div className="space-y-8">
-              <AnimatedElement direction="left">
-                <h2 className="text-4xl md:text-5xl font-heading font-bold text-secondary leading-tight">
-                  Connect Your Business with <span className="text-primary">Top-Tier Financial Providers</span>
-                </h2>
-              </AnimatedElement>
-
-              <AnimatedElement delay={100} direction="left">
-                <p className="text-lg text-secondary/70 leading-relaxed max-w-md">
-                  We connect small businesses with the financial providers who understand your industry
-                  and want to see you thrive.
-                </p>
-              </AnimatedElement>
-
-              <AnimatedElement delay={200} direction="left">
-                <Button
+          {/* Top row: heading + 3D visual */}
+          <div className="grid md:grid-cols-2 gap-8 items-center mb-8">
+            {/* Left: headline */}
+            <AnimatedElement direction="left">
+              <h2 className="text-4xl md:text-5xl font-bold leading-tight tracking-tight mb-6">
+                Connect Your Business with <span className="text-red-600">Top-Tier Financial Providers</span>
+              </h2>
+              <p className="text-gray-500 text-lg max-w-sm mb-8 leading-relaxed">
+                We connect small businesses with the financial providers who understand your industry and want to see you thrive.
+              </p>
+              <div className="flex items-center gap-6">
+                <button 
                   onClick={handleGetStarted}
-                  className="bg-secondary hover:bg-secondary/90 text-white rounded-full px-8 py-6 font-bold group transition-all duration-300 hover:shadow-xl"
+                  className="bg-black text-white px-7 py-3 rounded-full font-semibold hover:bg-gray-800 transition-all hover:scale-105 flex items-center gap-2"
                 >
-                  Find Your Next Bankers
-                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-                </Button>
-              </AnimatedElement>
-            </div>
+                  Find Your Next Bankers <span>→</span>
+                </button>
+              </div>
+            </AnimatedElement>
 
-            {/* Right Content - Complex Image Layout */}
-            <div className="relative">
-              <AnimatedElement direction="right">
-                <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3]">
-                  <Image
-                    src="https://static.wixstatic.com/media/7df2c0_36b58b6ac97345628ea7853ae49bfe4b~mv2.png?originWidth=1280&originHeight=960"
-                    alt="Business handshake"
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-secondary/40 to-transparent" />
+            {/* Right: 3D visual + floating video card */}
+            <AnimatedElement direction="right" delay={150} className="relative">
+              <img src={heroWave} alt="" className="w-full h-[400px] object-cover rounded-3xl shadow-xl" />
+              {/* Floating video card — matches reference */}
+              <button
+                className="absolute bottom-4 right-0 bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-3 flex items-start gap-3 w-52 border border-gray-100 cursor-pointer hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-200 text-left"
+                onClick={() => window.open('#', '_blank')}
+              >
+                <div className="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <Play className="w-4 h-4 text-gray-700" fill="currentColor" />
                 </div>
-              </AnimatedElement>
-
-              {/* Floating Cards */}
-              <AnimatedElement delay={300} className="absolute -bottom-10 -left-10 md:-left-20 z-10">
-                <Card className="bg-primary text-white border-0 shadow-2xl rounded-2xl overflow-hidden w-64 transform transition-transform hover:scale-105">
-                  <CardContent className="p-6">
-                    <div className="flex items-start gap-4">
-                      <div className="bg-white/20 p-3 rounded-xl">
-                        <MessageSquare className="h-6 w-6 text-white" />
-                      </div>
-                      <div>
-                        <p className="font-bold text-lg leading-tight mb-1">Have a question?</p>
-                        <p className="text-white/80 text-sm mb-3">We're here to help.</p>
-                        <Link to="/contact" className="text-sm font-bold flex items-center hover:underline">
-                          Get In Touch <ArrowRight className="ml-1 h-3 w-3" />
-                        </Link>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </AnimatedElement>
-
-              <AnimatedElement delay={400} className="absolute -bottom-16 right-10 z-10 hidden md:block">
-                <Card className="bg-white border-0 shadow-2xl rounded-2xl overflow-hidden w-72 transform transition-transform hover:scale-105">
-                  <CardContent className="p-6">
-                    <div className="flex items-center gap-4 mb-4">
-                      <div className="h-12 w-12 rounded-full bg-secondary/10 flex items-center justify-center">
-                        <Play className="h-5 w-5 text-secondary ml-1" />
-                      </div>
-                      <div>
-                        <p className="font-bold text-secondary leading-tight">See how we help businesses grow</p>
-                      </div>
-                    </div>
-                    <Button variant="outline" className="w-full rounded-full border-secondary/20 text-secondary hover:bg-secondary hover:text-white">
-                      Watch Video
-                    </Button>
-                  </CardContent>
-                </Card>
-              </AnimatedElement>
-            </div>
+                <div>
+                  <p className="text-xs font-semibold text-gray-800 leading-snug">See how we help businesses grow</p>
+                  <p className="text-[11px] text-gray-500 mt-1.5">Watch Video</p>
+                </div>
+              </button>
+            </AnimatedElement>
           </div>
-        </div>
-      </section>
 
-      {/* STATS SECTION (Using preserved data) */}
-      <section className="py-16 bg-white border-y border-secondary/5">
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
-            <AnimatedElement className="flex-1">
-              <div className="flex items-center gap-4 mb-2">
-                <span className="text-sm font-bold text-secondary/50 uppercase tracking-wider">Insights</span>
-                <div className="h-px bg-secondary/10 flex-1" />
+          {/* Bottom row: 3 bento cards — equal height */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 items-stretch">
+
+            {/* Card 1 — red bg + profile photo pinned right */}
+            <AnimatedElement direction="up" delay={0} className="relative bg-red-600 rounded-3xl overflow-hidden p-7 flex flex-col justify-between h-72">
+              {/* Photo anchored further to the right */}
+              <img
+                src={profilePhoto}
+                alt="Team member"
+                className="absolute bottom-0 right-0 h-[105%] w-auto object-contain object-bottom translate-x-8"
+              />
+              {/* Comic speech bubble onomatopoeia */}
+              <div className="relative z-10 flex-shrink-0">
+                <svg viewBox="0 0 68 48" className="w-20 h-14" fill="white">
+                  <path d="M4 6 Q4 2 8 2 L60 2 Q64 2 64 6 L64 34 Q64 38 60 38 L40 38 L33 48 L31 38 L8 38 Q4 38 4 34 Z" />
+                  <text x="34" y="16" textAnchor="middle" fontSize="11" fontWeight="900" fill="#DC2626" fontFamily="Arial">I'm</text>
+                  <text x="34" y="30" textAnchor="middle" fontSize="11" fontWeight="900" fill="#DC2626" fontFamily="Arial">Yosmel</text>
+                </svg>
               </div>
-              <h3 className="text-2xl font-heading font-bold text-secondary">
-                Performance: Lendable Growth Rate
-              </h3>
+              <div className="relative z-10">
+                <h3 className="text-white text-2xl font-bold leading-tight mb-1">Have<br />a question?</h3>
+                <p className="text-white/80 text-xs mb-3">We're here to help.</p>
+                <button 
+                  onClick={() => document.getElementById('our-application')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="text-white font-bold underline underline-offset-4 text-sm hover:text-red-200 transition-colors flex items-center gap-1"
+                >
+                  Get In Touch <span>→</span>
+                </button>
+              </div>
             </AnimatedElement>
 
-            <AnimatedElement delay={150} className="flex items-center gap-6">
-              <div className="text-center">
-                <div className="text-5xl font-heading font-bold text-primary mb-1">
-                  {isLoading ? <LoadingSpinner className="w-8 h-8 mx-auto text-primary" /> : `${completionRate}%`}
+            {/* Card 2 — white with line chart + donut */}
+            <AnimatedElement direction="up" delay={150} className="bg-white rounded-3xl p-7 flex flex-col h-72 md:col-span-2">
+              {/* Header — left aligned */}
+              <div className="flex items-center gap-1.5 mb-1">
+                <BarChart3 className="w-4 h-4 text-black" strokeWidth={2.5} />
+                <span className="text-sm font-semibold text-gray-500">Insights</span>
+              </div>
+              <p className="text-gray-900 font-bold text-xl leading-snug mb-3">Performance:<br />Lendable Growth Rate</p>
+
+              {/* Body: left = line chart, right = large donut */}
+              <div className="flex flex-1 gap-6 items-end min-h-0">
+
+                {/* Line chart */}
+                <div className="flex-1 flex flex-col min-h-0 h-full justify-end">
+                  <svg viewBox="0 0 220 90" className="w-full flex-1">
+                    <polyline
+                      points="0,78 37,62 74,68 111,55 148,64 185,22 220,14"
+                      fill="none" stroke="#DC2626" strokeWidth="1.5"
+                      strokeLinecap="round" strokeLinejoin="round"
+                      className="animate-draw-polyline"
+                    />
+                    {[[0,78],[37,62],[74,68],[111,55],[148,64],[185,22],[220,14]].map(([x,y],i) => (
+                      <circle 
+                        key={i} cx={x} cy={y} r="3" fill="#DC2626" 
+                        className="animate-pop-in-circle"
+                        style={{ animationDelay: `${0.3 + (i * 0.15)}s` }}
+                      />
+                    ))}
+                  </svg>
+                  <div className="flex justify-between text-[10px] text-gray-400 mt-1">
+                    {['Jan','Feb','Mar','Apr','May','Jun'].map(m => <span key={m}>{m}</span>)}
+                  </div>
                 </div>
-                <p className="text-sm font-medium text-secondary/60">Growth Rate</p>
-              </div>
-              <div className="w-px h-16 bg-secondary/10 hidden md:block" />
-              <div className="max-w-[200px]">
-                <p className="text-sm text-secondary/70 leading-relaxed">
-                  We optimize financial connections based on performance, not assumptions.
-                </p>
+
+                {/* Donut chart */}
+                <div className="flex-shrink-0 flex items-center justify-center pb-5" style={{ width: '40%' }}>
+                  <svg viewBox="0 0 160 160" className="w-full" style={{ maxHeight: '155px' }}>
+                    <circle cx="80" cy="80" r="62" fill="none" stroke="#F3F4F6" strokeWidth="14" />
+                    <circle
+                      cx="80" cy="80" r="62"
+                      fill="none" stroke="#DC2626" strokeWidth="14"
+                      strokeLinecap="round"
+                      transform="rotate(-90 80 80)"
+                      className="animate-draw-donut"
+                    />
+                    <text 
+                      x="80" y="72" textAnchor="middle" fontSize="32" fontWeight="bold" fill="#111111"
+                    >
+                      {isLoading ? '--' : `${completionRate}%`}
+                    </text>
+                    <text x="80" y="96" textAnchor="middle" fontSize="12" fill="#9CA3AF">Growth Rate</text>
+                  </svg>
+                </div>
+
               </div>
             </AnimatedElement>
+
+            {/* Card 3 — white with avatar + quote */}
+            <AnimatedElement direction="up" delay={300} className="bg-white rounded-3xl p-7 flex flex-col h-72">
+              <div className="w-11 h-11 rounded-full overflow-hidden border-2 border-gray-100 mb-4 flex-shrink-0">
+                <img
+                  src={personPhoto}
+                  alt=""
+                  className="w-full h-full object-cover object-top scale-125 origin-top"
+                />
+              </div>
+              <p className="text-gray-800 text-base font-semibold leading-snug flex-1">
+                We optimize financial connections based on <span className="text-red-600">performance</span>, not assumptions.
+              </p>
+              <button 
+                onClick={handleGetStarted}
+                className="bg-[#DC2626] text-white font-semibold text-sm px-5 py-2.5 rounded-full hover:bg-red-700 transition-all flex items-center gap-2 mt-4 hover:shadow-lg hover:shadow-red-500/30 w-max hover:-translate-y-0.5 active:translate-y-0"
+              >
+                Join as Provider <span className="text-lg leading-none">→</span>
+              </button>
+            </AnimatedElement>
+
           </div>
         </div>
       </section>

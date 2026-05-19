@@ -3,3 +3,49 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@keyframes drawPolyline {
+  from {
+    stroke-dashoffset: 300;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes drawDonut {
+  from {
+    stroke-dashoffset: 390;
+  }
+  to {
+    stroke-dashoffset: 31.2;
+  }
+}
+
+@keyframes popInCircle {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-draw-polyline {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: drawPolyline 1.5s ease-out forwards;
+}
+
+.animate-draw-donut {
+  stroke-dasharray: 390;
+  stroke-dashoffset: 390;
+  animation: drawDonut 1.5s ease-out forwards;
+}
+
+.animate-pop-in-circle {
+  transform-origin: center;
+  animation: popInCircle 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
