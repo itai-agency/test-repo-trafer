@@ -279,7 +279,7 @@ export default function HomePage() {
 
             {/* Right: 3D visual + floating video card */}
             <AnimatedElement direction="right" delay={150} className="relative">
-              <img src={heroWave} alt="" className="w-full h-[400px] object-cover rounded-3xl shadow-xl" />
+              <Image src={heroWave} alt="" className="w-full h-[400px] object-cover rounded-3xl shadow-xl" />
               {/* Floating video card — matches reference */}
               <button
                 className="absolute bottom-4 right-0 bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-3 flex items-start gap-3 w-52 border border-gray-100 cursor-pointer hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-200 text-left"
@@ -302,7 +302,7 @@ export default function HomePage() {
             {/* Card 1 — red bg + profile photo pinned right */}
             <AnimatedElement direction="up" delay={0} className="relative bg-red-600 rounded-3xl overflow-hidden p-7 flex flex-col justify-between h-72">
               {/* Photo anchored further to the right */}
-              <img
+              <Image
                 src={profilePhoto}
                 alt="Team member"
                 className="absolute bottom-0 right-0 h-[105%] w-auto object-contain object-bottom translate-x-8"
@@ -387,7 +387,7 @@ export default function HomePage() {
             {/* Card 3 — white with avatar + quote */}
             <AnimatedElement direction="up" delay={300} className="bg-white rounded-3xl p-7 flex flex-col h-72">
               <div className="w-11 h-11 rounded-full overflow-hidden border-2 border-gray-100 mb-4 flex-shrink-0">
-                <img
+                <Image
                   src={personPhoto}
                   alt=""
                   className="w-full h-full object-cover object-top scale-125 origin-top"
