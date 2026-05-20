@@ -121,7 +121,7 @@ function FeaturedCard({ post }: { post: BlogPost }) {
     <AnimatedElement direction="up">
       <Link
         to={postUrl(post)}
-        className="group grid md:grid-cols-2 bg-[#0C0C0C] rounded-3xl overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_32px_64px_rgba(0,0,0,0.4)]"
+        className="group grid md:grid-cols-2 bg-[#0C0C0C] rounded-3xl overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_32px_64px_rgba(0,0,0,0.2)] border border-gray-100"
       >
         {/* Image */}
         <div className="relative aspect-[4/3] md:aspect-auto bg-gray-900 overflow-hidden min-h-[280px]">
@@ -138,31 +138,31 @@ function FeaturedCard({ post }: { post: BlogPost }) {
         </div>
 
         {/* Text */}
-        <div className="flex flex-col justify-between p-10 md:p-12">
+        <div className="flex flex-col justify-between p-10 md:p-12 bg-white">
           <div>
             <div className="flex items-center gap-3 mb-6">
               <span className="bg-red-600 text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">
                 {post.category || 'Featured'}
               </span>
               {post.readTime && (
-                <span className="text-white/30 text-xs flex items-center gap-1">
+                <span className="text-gray-400 text-xs flex items-center gap-1">
                   <Clock className="w-3 h-3" /> {post.readTime} min
                 </span>
               )}
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-white leading-tight mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 leading-tight mb-4">
               {post.title || 'Untitled'}
             </h2>
             {post.excerpt && (
-              <p className="text-white/50 text-base leading-relaxed line-clamp-3 group-hover:text-white/70 transition-colors duration-300">{post.excerpt}</p>
+              <p className="text-gray-500 text-base leading-relaxed line-clamp-3">{post.excerpt}</p>
             )}
           </div>
-          <div className="flex items-center justify-between mt-8 pt-8 border-t border-white/10">
+          <div className="flex items-center justify-between mt-8 pt-8 border-t border-gray-100">
             <div>
-              {post.author && <p className="text-white font-medium text-sm">{post.author}</p>}
-              <p className="text-white/30 text-xs mt-0.5">{formatDate(post.publishedDate || post._createdDate)}</p>
+              {post.author && <p className="text-gray-900 font-medium text-sm">{post.author}</p>}
+              <p className="text-gray-400 text-xs mt-0.5">{formatDate(post.publishedDate || post._createdDate)}</p>
             </div>
-            <span className="flex items-center gap-2 bg-white/10 group-hover:bg-white/20 text-white text-sm font-semibold px-4 py-2 rounded-full transition-all duration-300">
+            <span className="flex items-center gap-2 bg-gray-900 group-hover:bg-red-600 text-white text-sm font-semibold px-4 py-2 rounded-full transition-all duration-300">
               Read Article <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
             </span>
           </div>
@@ -260,18 +260,92 @@ export default function BlogPage() {
       <Header forceDark />
 
       {/* ── HERO ─────────────────────────────────────────────────────── */}
-      <section className="bg-white pt-32 pb-16 border-b border-gray-100">
+      <section className="bg-white pt-32 pb-16 border-b border-gray-100 overflow-hidden">
         <div className="max-w-7xl mx-auto px-6">
-          <AnimatedElement>
-            <span className="text-red-600 text-sm font-bold uppercase tracking-widest">GeeGoals Blog</span>
-            <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mt-3 leading-tight">
-              Insights on Banking,<br />
-              <span className="text-gray-400 font-normal">Business & Growth.</span>
-            </h1>
-            <p className="text-gray-500 text-lg mt-5 max-w-xl">
-              Real stories, practical advice, and financial education for small business owners and entrepreneurs.
-            </p>
-          </AnimatedElement>
+          <div className="flex flex-col md:flex-row items-center gap-12 md:gap-20">
+
+            {/* Text */}
+            <AnimatedElement direction="left" className="flex-1 min-w-0">
+              <h1 className="text-5xl md:text-6xl font-bold text-gray-900 leading-tight">
+                Lending<br />
+                <span className="text-gray-400 font-normal">Educational Articles.</span>
+              </h1>
+              <p className="text-gray-500 text-lg mt-6 max-w-xl leading-relaxed">
+                Welcome to our resource hub on mastering Business Debt. We believe that knowledge is your strongest ally in navigating financial challenges.
+              </p>
+            </AnimatedElement>
+
+            {/* Newspaper illustration */}
+            <AnimatedElement direction="right" className="flex-shrink-0 w-72 md:w-80 lg:w-96">
+              <style>{`
+                @keyframes newspaper-float {
+                  0%, 100% { transform: translateY(0px); }
+                  50% { transform: translateY(-14px); }
+                }
+                .newspaper-float { animation: newspaper-float 4s ease-in-out infinite; }
+              `}</style>
+              <div className="newspaper-float">
+              <div className="relative select-none">
+                {/* Shadow paper behind */}
+                <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-lg bg-gray-200/70" style={{ transform: 'rotate(4deg) translate(10px, 8px)' }} />
+                {/* Main newspaper */}
+                <div className="relative bg-white border border-gray-200 rounded-lg shadow-xl p-5 pt-4" style={{ transform: 'rotate(-2deg)' }}>
+                  {/* Masthead */}
+                  <div className="border-b-2 border-gray-800 pb-2 mb-3">
+                    <div className="flex items-center justify-between mb-1">
+                      <div className="h-1.5 bg-gray-300 rounded w-16" />
+                      <div className="h-1.5 bg-gray-300 rounded w-16" />
+                    </div>
+                    <h3 className="text-center text-2xl font-black tracking-widest text-gray-900 font-serif">NEWS</h3>
+                    <div className="flex items-center justify-between mt-1">
+                      <div className="h-1 bg-gray-200 rounded w-20" />
+                      <div className="h-1 bg-gray-200 rounded w-20" />
+                    </div>
+                  </div>
+                  {/* Headline */}
+                  <div className="mb-3">
+                    <div className="h-2 bg-gray-800 rounded w-full mb-1" />
+                    <div className="h-2 bg-gray-800 rounded w-5/6 mb-1" />
+                    <div className="h-2 bg-gray-700 rounded w-4/6" />
+                  </div>
+                  {/* Two columns */}
+                  <div className="grid grid-cols-2 gap-3">
+                    {/* Left col — image placeholder + text */}
+                    <div>
+                      <div className="bg-gray-200 rounded aspect-square mb-2 flex items-center justify-center">
+                        <svg viewBox="0 0 24 24" className="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" strokeWidth="1.5">
+                          <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
+                        </svg>
+                      </div>
+                      {[1,0.9,0.8,0.7,0.6].map((w,i) => (
+                        <div key={i} className="h-1.5 bg-gray-200 rounded mb-1" style={{ width: `${w * 100}%` }} />
+                      ))}
+                    </div>
+                    {/* Right col — text lines */}
+                    <div className="space-y-1 pt-1">
+                      {[1,0.9,1,0.85,0.7,1,0.9,0.8,1,0.6].map((w,i) => (
+                        <div key={i} className="h-1.5 rounded" style={{ width: `${w * 100}%`, backgroundColor: i < 3 ? '#9ca3af' : '#d1d5db' }} />
+                      ))}
+                      {/* Mini bar chart */}
+                      <div className="flex items-end gap-0.5 pt-2 h-8">
+                        {[40,65,50,80,60,90,70].map((h,i) => (
+                          <div key={i} className="flex-1 bg-gray-400 rounded-sm" style={{ height: `${h}%` }} />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  {/* Footer text lines */}
+                  <div className="mt-3 pt-2 border-t border-gray-100 grid grid-cols-2 gap-2">
+                    {[1, 0.7, 0.9, 0.6].map((w, i) => (
+                      <div key={i} className="h-1.5 bg-gray-200 rounded" style={{ width: `${w * 100}%` }} />
+                    ))}
+                  </div>
+                </div>
+              </div>
+              </div>
+            </AnimatedElement>
+
+          </div>
         </div>
       </section>
 
