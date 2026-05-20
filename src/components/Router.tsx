@@ -5,6 +5,8 @@ import ErrorPage from '@/integrations/errorHandlers/ErrorPage';
 import HomePage from '@/components/pages/HomePage';
 import GoalsPage from '@/components/pages/GoalsPage';
 import AboutPage from '@/components/pages/AboutPage';
+import BlogPage from '@/components/pages/BlogPage';
+import BlogPostPage from '@/components/pages/BlogPostPage';
 
 // Layout component that includes ScrollToTop
 function Layout() {
@@ -41,6 +43,20 @@ const routes: any[] = [
         element: <AboutPage />,
         routeMetadata: {
           pageIdentifier: 'about',
+        },
+      },
+      {
+        path: "blog",
+        element: <BlogPage />,
+        routeMetadata: {
+          pageIdentifier: 'blog',
+        },
+      },
+      {
+        path: "blog/:slug",
+        element: <BlogPostPage />,
+        routeMetadata: {
+          pageIdentifier: 'blog-post',
         },
       },
       {

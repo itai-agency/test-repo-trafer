@@ -50,6 +50,14 @@ export default function Header() {
               About
             </Link>
             <Link
+              to="/blog"
+              className={`font-medium transition-colors duration-300 ${
+                scrolled ? 'text-gray-700 hover:text-red-600' : 'text-white/90 hover:text-white'
+              }`}
+            >
+              Blog
+            </Link>
+            <Link
               to="/goals"
               className={`font-medium transition-colors duration-300 ${
                 scrolled ? 'text-gray-700 hover:text-red-600' : 'text-white/90 hover:text-white'

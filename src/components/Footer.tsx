@@ -38,7 +38,7 @@ export default function Footer() {
             <ul className="space-y-3">
               {[
                 { label: 'About Us', to: '/about' },
-                { label: 'Blogs', to: '/' },
+                { label: 'Blogs', to: '/blog' },
                 { label: 'Services', to: '/' },
                 { label: 'Pricing', to: '/' },
               ].map(item => (
