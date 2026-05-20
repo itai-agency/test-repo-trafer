@@ -3,7 +3,6 @@ import { createBrowserRouter, RouterProvider, Navigate, Outlet } from 'react-rou
 import { ScrollToTop } from '@/lib/scroll-to-top';
 import ErrorPage from '@/integrations/errorHandlers/ErrorPage';
 import HomePage from '@/components/pages/HomePage';
-import GoalsPage from '@/components/pages/GoalsPage';
 import AboutPage from '@/components/pages/AboutPage';
 import BlogPage from '@/components/pages/BlogPage';
 import BlogPostPage from '@/components/pages/BlogPostPage';
@@ -29,13 +28,6 @@ const routes: any[] = [
         element: <HomePage />,
         routeMetadata: {
           pageIdentifier: 'home',
-        },
-      },
-      {
-        path: "goals",
-        element: <GoalsPage />,
-        routeMetadata: {
-          pageIdentifier: 'goals',
         },
       },
       {

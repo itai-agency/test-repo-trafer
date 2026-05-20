@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 
-export default function Header() {
+export default function Header({ forceDark = false }: { forceDark?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -11,10 +11,12 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const dark = scrolled || forceDark;
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
+        dark
           ? 'bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm'
           : 'bg-transparent border-b border-transparent'
       }`}
@@ -27,7 +29,7 @@ export default function Header() {
               src="/images/GeeGoals-LO-FF Transparent.png"
               alt="GeeGoals"
               className={`h-10 w-auto transition-all duration-300 ${
-                scrolled ? '' : '[filter:brightness(0)_invert(1)]'
+                dark ? '' : '[filter:brightness(0)_invert(1)]'
               }`}
             />
           </Link>
@@ -36,7 +38,7 @@ export default function Header() {
             <Link
               to="/"
               className={`font-medium transition-colors duration-300 ${
-                scrolled ? 'text-gray-700 hover:text-red-600' : 'text-white/90 hover:text-white'
+                dark ? 'text-gray-700 hover:text-red-600' : 'text-white/90 hover:text-white'
               }`}
             >
               Home
@@ -44,7 +46,7 @@ export default function Header() {
             <Link
               to="/about"
               className={`font-medium transition-colors duration-300 ${
-                scrolled ? 'text-gray-700 hover:text-red-600' : 'text-white/90 hover:text-white'
+                dark ? 'text-gray-700 hover:text-red-600' : 'text-white/90 hover:text-white'
               }`}
             >
               About
@@ -52,25 +54,17 @@ export default function Header() {
             <Link
               to="/blog"
               className={`font-medium transition-colors duration-300 ${
-                scrolled ? 'text-gray-700 hover:text-red-600' : 'text-white/90 hover:text-white'
+                dark ? 'text-gray-700 hover:text-red-600' : 'text-white/90 hover:text-white'
               }`}
             >
               Blog
             </Link>
-            <Link
-              to="/goals"
-              className={`font-medium transition-colors duration-300 ${
-                scrolled ? 'text-gray-700 hover:text-red-600' : 'text-white/90 hover:text-white'
-              }`}
-            >
-              My Goals
-            </Link>
           </nav>
 
           <Link
-            to="/goals"
+            to="/blog"
             className={`px-5 py-2.5 rounded-full font-semibold text-sm transition-all duration-300 ${
-              scrolled
+              dark
                 ? 'bg-red-600 text-white hover:bg-red-700 shadow-sm hover:shadow-md'
                 : 'bg-white text-gray-900 hover:bg-white/90'
             }`}

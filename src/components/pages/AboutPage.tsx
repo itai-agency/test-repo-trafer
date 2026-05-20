@@ -565,7 +565,7 @@ export default function AboutPage() {
               Join the small businesses already growing with GeeGoals.
             </p>
             <Link
-              to="/goals"
+              to="/blog"
               className="inline-flex items-center gap-2 bg-red-600 text-white px-8 py-4 rounded-full font-semibold hover:bg-red-700 transition-all hover:scale-105 shadow-xl shadow-red-600/20"
             >
               Get Started Today

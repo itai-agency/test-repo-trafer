@@ -57,7 +57,7 @@ function postUrl(post: BlogPost) {
 }
 
 /* ─── Blog card — grid item ──────────────────────────────────────────────── */
-function BlogCard({ post, delay = 0 }: { post: BlogPost; delay?: number }) {
+function BlogCard({ post, delay = 0, index = 0 }: { post: BlogPost; delay?: number; index?: number }) {
   return (
     <AnimatedElement direction="up" delay={delay} className="h-full">
       <Link to={postUrl(post)} className="group h-full flex flex-col bg-white rounded-3xl overflow-hidden border border-gray-100 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-gray-200/60">
@@ -70,13 +70,7 @@ function BlogCard({ post, delay = 0 }: { post: BlogPost; delay?: number }) {
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
           ) : (
-            <div className="w-full h-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="w-10 h-10 text-gray-300" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <rect x="3" y="3" width="18" height="18" rx="2" />
-                <circle cx="8.5" cy="8.5" r="1.5" />
-                <path d="m21 15-5-5L5 21" />
-              </svg>
-            </div>
+            <PlaceholderImage index={index + 1} />
           )}
         </div>
 
@@ -127,19 +121,20 @@ function FeaturedCard({ post }: { post: BlogPost }) {
     <AnimatedElement direction="up">
       <Link
         to={postUrl(post)}
-        className="group grid md:grid-cols-2 bg-[#0C0C0C] rounded-3xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-black/30"
+        className="group grid md:grid-cols-2 bg-[#0C0C0C] rounded-3xl overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_32px_64px_rgba(0,0,0,0.4)]"
       >
         {/* Image */}
-        <div className="aspect-[4/3] md:aspect-auto bg-gray-900 overflow-hidden min-h-[280px]">
+        <div className="relative aspect-[4/3] md:aspect-auto bg-gray-900 overflow-hidden min-h-[280px]">
           {post.coverImage ? (
             <Image
               src={post.coverImage}
               alt={post.title || ''}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-80"
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80"
             />
           ) : (
-            <div className="w-full h-full bg-gradient-to-br from-gray-800 to-gray-900" />
+            <PlaceholderImage index={0} />
           )}
+          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-500" />
         </div>
 
         {/* Text */}
@@ -155,11 +150,11 @@ function FeaturedCard({ post }: { post: BlogPost }) {
                 </span>
               )}
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-white leading-tight mb-4 group-hover:text-red-400 transition-colors duration-300">
+            <h2 className="text-3xl md:text-4xl font-bold text-white leading-tight mb-4">
               {post.title || 'Untitled'}
             </h2>
             {post.excerpt && (
-              <p className="text-white/50 text-base leading-relaxed line-clamp-3">{post.excerpt}</p>
+              <p className="text-white/50 text-base leading-relaxed line-clamp-3 group-hover:text-white/70 transition-colors duration-300">{post.excerpt}</p>
             )}
           </div>
           <div className="flex items-center justify-between mt-8 pt-8 border-t border-white/10">
@@ -167,8 +162,8 @@ function FeaturedCard({ post }: { post: BlogPost }) {
               {post.author && <p className="text-white font-medium text-sm">{post.author}</p>}
               <p className="text-white/30 text-xs mt-0.5">{formatDate(post.publishedDate || post._createdDate)}</p>
             </div>
-            <span className="text-red-500 font-semibold text-sm flex items-center gap-1.5 group-hover:gap-2.5 transition-all duration-200">
-              Read Article <ArrowRight className="w-4 h-4" />
+            <span className="flex items-center gap-2 bg-white/10 group-hover:bg-white/20 text-white text-sm font-semibold px-4 py-2 rounded-full transition-all duration-300">
+              Read Article <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
             </span>
           </div>
         </div>
@@ -177,19 +172,68 @@ function FeaturedCard({ post }: { post: BlogPost }) {
   );
 }
 
-/* ─── Empty state ────────────────────────────────────────────────────────── */
-function EmptyState() {
+/* ─── Sample posts shown while CMS is empty ──────────────────────────────── */
+const SAMPLE_POSTS: BlogPost[] = [
+  {
+    _id: 'sample-1',
+    title: 'How Small Businesses Can Use Asset-Backed Lending to Grow Faster',
+    slug: 'sample-1',
+    excerpt: 'Traditional bank loans are slow and hard to qualify for. Asset-backed lending lets you unlock capital tied up in your existing assets — here\'s how it works and when it makes sense.',
+    category: 'Business Finance',
+    author: 'Yosmel Gonzalez',
+    readTime: 6,
+    publishedDate: '2026-04-15',
+    published: true,
+  },
+  {
+    _id: 'sample-2',
+    title: 'Understanding Digital Asset Collateral: A Guide for Entrepreneurs',
+    slug: 'sample-2',
+    excerpt: 'Crypto and digital assets can now serve as collateral for real business loans. We break down how lenders evaluate digital holdings and what you need to know before applying.',
+    category: 'Digital Assets',
+    author: 'Yosmel Gonzalez',
+    readTime: 5,
+    publishedDate: '2026-04-02',
+    published: true,
+  },
+  {
+    _id: 'sample-3',
+    title: '5 Financial Mistakes New Business Owners Make (And How to Avoid Them)',
+    slug: 'sample-3',
+    excerpt: 'From mixing personal and business finances to ignoring cash flow forecasting — these five common mistakes can derail even the most promising startups. Learn how to sidestep them early.',
+    category: 'Financial Education',
+    author: 'Yosmel Gonzalez',
+    readTime: 4,
+    publishedDate: '2026-03-20',
+    published: true,
+  },
+  {
+    _id: 'sample-4',
+    title: 'Why Your Credit Score Isn\'t the Whole Picture When Seeking Business Funding',
+    slug: 'sample-4',
+    excerpt: 'Lenders look at far more than your FICO score. Revenue trends, collateral, industry risk, and cash flow all play a role. Here\'s how to present your business in the best light.',
+    category: 'Business Finance',
+    author: 'Yosmel Gonzalez',
+    readTime: 7,
+    publishedDate: '2026-03-05',
+    published: true,
+  },
+];
+
+/* ─── Placeholder card image ─────────────────────────────────────────────── */
+const CARD_GRADIENTS = [
+  'from-red-500 to-red-800',
+  'from-gray-700 to-gray-900',
+  'from-red-700 to-gray-900',
+  'from-gray-500 to-gray-800',
+];
+
+function PlaceholderImage({ index, className = '' }: { index: number; className?: string }) {
   return (
-    <div className="col-span-3 py-24 flex flex-col items-center text-center">
-      <div className="w-20 h-20 rounded-2xl bg-gray-50 border border-gray-100 flex items-center justify-center mb-6">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="w-8 h-8 text-gray-300" fill="none" stroke="currentColor" strokeWidth="1.5">
-          <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
-        </svg>
-      </div>
-      <h3 className="text-xl font-bold text-gray-900 mb-2">No posts yet</h3>
-      <p className="text-gray-500 text-sm max-w-xs">
-        Blog posts added through the Wix CMS editor will appear here automatically.
-      </p>
+    <div className={`w-full h-full bg-gradient-to-br ${CARD_GRADIENTS[index % CARD_GRADIENTS.length]} flex items-center justify-center ${className}`}>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="w-10 h-10 text-white/20" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+      </svg>
     </div>
   );
 }
@@ -201,8 +245,11 @@ export default function BlogPage() {
 
   useEffect(() => {
     BaseCrudService.getAll<BlogPost>('blogPosts')
-      .then(res => setPosts((res.items || []).filter(p => p.published !== false)))
-      .catch(() => setPosts([]))
+      .then(res => {
+        const live = (res.items || []).filter(p => p.published !== false);
+        setPosts(live.length > 0 ? live : SAMPLE_POSTS);
+      })
+      .catch(() => setPosts(SAMPLE_POSTS))
       .finally(() => setLoading(false));
   }, []);
 
@@ -210,7 +257,7 @@ export default function BlogPage() {
 
   return (
     <div className="min-h-screen bg-[#F5F5F5] font-paragraph overflow-x-hidden">
-      <Header />
+      <Header forceDark />
 
       {/* ── HERO ─────────────────────────────────────────────────────── */}
       <section className="bg-white pt-32 pb-16 border-b border-gray-100">
@@ -254,7 +301,7 @@ export default function BlogPage() {
               {rest.length > 0 && (
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {rest.map((post, i) => (
-                    <BlogCard key={post._id} post={post} delay={i * 80} />
+                    <BlogCard key={post._id} post={post} delay={i * 80} index={i} />
                   ))}
                 </div>
               )}

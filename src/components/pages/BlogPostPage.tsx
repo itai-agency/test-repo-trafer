@@ -125,7 +125,7 @@ export default function BlogPostPage() {
 
   return (
     <div className="min-h-screen bg-[#F5F5F5] font-paragraph overflow-x-hidden">
-      <Header />
+      <Header forceDark />
 
       <main className="pt-24">
         {loading ? (
