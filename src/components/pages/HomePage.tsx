@@ -13,17 +13,14 @@ import {
   Building,
   CheckCircle2,
   ChevronDown,
-  ChevronUp,
-  Clock,
   Landmark,
   Play,
-  Shield,
   Star,
   Target
 } from 'lucide-react';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 const backgroundVideo = '/videos/coverr-city-boulevard-8888-1080p.mp4';
 const heroWave = '/images/hand-shake.png';
@@ -138,6 +135,30 @@ const AnimatedElement: React.FC<{children: React.ReactNode; className?: string; 
   );
 };
 
+const FAQItem: React.FC<{
+  question: string;
+  answer: string;
+  isOpen: boolean;
+  onClick: () => void;
+  onMouseEnter: () => void;
+}> = ({ question, answer, isOpen, onClick, onMouseEnter }) => (
+  <div
+    className={`rounded-2xl bg-white border cursor-pointer overflow-hidden transition-all duration-300 ${isOpen ? 'shadow-md border-red-100' : 'border-gray-100 hover:border-gray-200 hover:shadow-sm'}`}
+    onClick={onClick}
+    onMouseEnter={onMouseEnter}
+  >
+    <div className="flex items-center justify-between p-6 gap-4">
+      <h4 className="font-semibold text-gray-900 text-base leading-snug pr-2">{question}</h4>
+      <div className={`w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center transition-all duration-300 ${isOpen ? 'bg-red-600 text-white rotate-180' : 'bg-gray-100 text-gray-500'}`}>
+        <ChevronDown className="w-4 h-4" />
+      </div>
+    </div>
+    <div className={`overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0'}`}>
+      <p className="px-6 pb-6 text-gray-500 text-sm leading-relaxed">{answer}</p>
+    </div>
+  </div>
+);
+
 export default function HomePage() {
   const navigate = useNavigate();
   const [goals, setGoals] = useState<Goals[]>([]);
@@ -178,19 +199,15 @@ export default function HomePage() {
     navigate('/success');
   };
 
-  const toggleFaq = (index: number) => {
-    setOpenFaq(openFaq === index ? null : index);
-  };
-
   // Calculate stats from preserved data
   const totalGoals = goals.length;
   const completedGoals = goals.filter(g => g.status === 'Completed').length;
   const completionRate = totalGoals > 0 ? Math.round((completedGoals / totalGoals) * 100) : 92; // Fallback to 92 to match design if no data
 
   const faqs = [
-    { q: "How do I apply for a loan through this platform?", a: "Simply click the 'Apply Online' button and fill out our quick 12-question form. It takes less than 5 minutes." },
-    { q: "How long does it take to get connected with a banker?", a: "Most businesses are matched with a qualified banking partner within 24-48 hours of submitting their application." },
-    { q: "Is my personal and business information secure?", a: "Yes, we use bank-level encryption to ensure all your data is kept strictly confidential and secure." }
+    { question: "How do I apply for a loan through this platform?", answer: "Simply click the 'Apply Online' button and fill out our quick 12-question form. It takes less than 5 minutes." },
+    { question: "How long does it take to get connected with a banker?", answer: "Most businesses are matched with a qualified banking partner within 24-48 hours of submitting their application." },
+    { question: "Is my personal and business information secure?", answer: "Yes, we use bank-level encryption to ensure all your data is kept strictly confidential and secure." }
   ];
 
   return (
@@ -230,7 +247,7 @@ export default function HomePage() {
                 className="inline-block"
               />
             </h1>
-            <p className="text-white/90 text-lg md:text-2xl max-w-2xl mx-auto mb-10 font-light leading-relaxed drop-shadow-md">
+            <p className="text-white/90 text-lg md:text-2xl max-w-2xl mx-auto mb-10 font-light md:font-light leading-relaxed drop-shadow-md">
               We are your digital center of influence, increasing revenue, building trust, and growing your visibility with zero tech overhead. 
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -425,53 +442,56 @@ export default function HomePage() {
           <div className="flex flex-col lg:flex-row gap-6">
 
             {/* Step 1 */}
-            <AnimatedElement direction="up" delay={0} className="flex-1 bg-white rounded-[2rem] p-8 flex flex-col justify-between min-h-[340px] shadow-sm border border-gray-100">
-              <div className="flex justify-between items-start">
-                <span className="text-2xl font-bold text-gray-900">Step <span className="text-gray-400">01</span></span>
-                <div className="w-40 h-40 -mt-6 -mr-4 flex items-center justify-center">
-                  {/* fa-file-pen */}
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" className="w-24 h-24 text-gray-900" fill="currentColor" aria-hidden="true">
-                    <path d="M128.1 0c-35.3 0-64 28.7-64 64l0 384c0 35.3 28.7 64 64 64l146.2 0 10.9-54.5c4.3-21.7 15-41.6 30.6-57.2l132.2-132.2 0-97.5c0-17-6.7-33.3-18.7-45.3L322.8 18.7C310.8 6.7 294.5 0 277.6 0L128.1 0zM389.6 176l-93.5 0c-13.3 0-24-10.7-24-24l0-93.5 117.5 117.5zM332.3 466.9l-11.9 59.6c-.2 .9-.3 1.9-.3 2.9 0 8 6.5 14.6 14.6 14.6 1 0 1.9-.1 2.9-.3l59.6-11.9c12.4-2.5 23.8-8.6 32.7-17.5l118.9-118.9-80-80-118.9 118.9c-8.9 8.9-15 20.3-17.5 32.7zm267.8-123c22.1-22.1 22.1-57.9 0-80s-57.9-22.1-80 0l-28.8 28.8 80 80 28.8-28.8z" />
-                  </svg>
+            <AnimatedElement direction="up" delay={0} className="flex-1">
+              <div className="h-full bg-white rounded-[2rem] p-8 flex flex-col justify-between min-h-[340px] shadow-sm border border-gray-100 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+                <div className="flex justify-between items-start">
+                  <span className="text-2xl font-bold text-gray-900">Step <span className="text-gray-400">01</span></span>
+                  <div className="w-40 h-40 -mt-6 -mr-4 flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" className="w-24 h-24 text-gray-900" fill="currentColor" aria-hidden="true">
+                      <path d="M128.1 0c-35.3 0-64 28.7-64 64l0 384c0 35.3 28.7 64 64 64l146.2 0 10.9-54.5c4.3-21.7 15-41.6 30.6-57.2l132.2-132.2 0-97.5c0-17-6.7-33.3-18.7-45.3L322.8 18.7C310.8 6.7 294.5 0 277.6 0L128.1 0zM389.6 176l-93.5 0c-13.3 0-24-10.7-24-24l0-93.5 117.5 117.5zM332.3 466.9l-11.9 59.6c-.2 .9-.3 1.9-.3 2.9 0 8 6.5 14.6 14.6 14.6 1 0 1.9-.1 2.9-.3l59.6-11.9c12.4-2.5 23.8-8.6 32.7-17.5l118.9-118.9-80-80-118.9 118.9c-8.9 8.9-15 20.3-17.5 32.7zm267.8-123c22.1-22.1 22.1-57.9 0-80s-57.9-22.1-80 0l-28.8 28.8 80 80 28.8-28.8z" />
+                    </svg>
+                  </div>
                 </div>
-              </div>
-              <div className="mt-8">
-                <h3 className="text-2xl font-bold text-gray-900 mb-3">Apply Online</h3>
-                <p className="text-sm text-gray-500 leading-relaxed">Complete a quick application with 12 questions about your business, either for deposits or funding needs.</p>
+                <div className="mt-8">
+                  <h3 className="text-2xl font-bold text-gray-900 mb-3">Apply Online</h3>
+                  <p className="text-sm text-gray-500 leading-relaxed">Complete a quick application with 12 questions about your business, either for deposits or funding needs.</p>
+                </div>
               </div>
             </AnimatedElement>
 
             {/* Step 2 (Highlighted) */}
-            <AnimatedElement direction="up" delay={150} className="flex-[1.1] bg-[#DC2626] rounded-[2rem] p-8 flex flex-col justify-between min-h-[340px] shadow-2xl shadow-red-600/30 lg:-translate-y-4">
-              <div className="flex justify-between items-start">
-                <span className="text-2xl font-bold text-white">Step <span className="text-red-200">02</span></span>
-                <div className="w-40 h-40 -mt-6 -mr-4 flex items-center justify-center">
-                  {/* fa-handshake-angle */}
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-24 h-24 text-white" fill="currentColor" aria-hidden="true">
-                    <path d="M268.9 53.2L152.3 182.8c-4.6 5.1-4.4 13 .5 17.9 30.5 30.5 80 30.5 110.5 0l31.8-31.8c4.2-4.2 9.5-6.5 14.9-6.9 6.8-.6 13.8 1.7 19 6.9L505.6 344 576 288 576 0 464 64 440.2 48.1C424.4 37.6 405.9 32 386.9 32l-70.4 0c-1.1 0-2.3 0-3.4 .1-16.9 .9-32.8 8.5-44.2 21.1zM116.6 150.7L223.4 32 183.8 32c-25.5 0-49.9 10.1-67.9 28.1L0 192 0 544 144 408 156.4 418.3c23 19.2 52 29.7 81.9 29.7l15.7 0-7-7c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l41 41 9 0c19.1 0 37.8-4.3 54.8-12.3L359 409c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l32 32 17.5-17.5c8.9-8.9 11.5-21.8 7.6-33.1l-137.9-136.8-14.9 14.9c-49.3 49.3-129.1 49.3-178.4 0-23-23-23.9-59.9-2.2-84z" />
-                  </svg>
+            <AnimatedElement direction="up" delay={150} className="flex-[1.1]">
+              <div className="h-full bg-[#DC2626] rounded-[2rem] p-8 flex flex-col justify-between min-h-[340px] shadow-2xl shadow-red-600/30 lg:-translate-y-4 transition-all duration-300 hover:shadow-[0_32px_64px_rgb(220,38,38,0.45)] hover:lg:-translate-y-5">
+                <div className="flex justify-between items-start">
+                  <span className="text-2xl font-bold text-white">Step <span className="text-red-200">02</span></span>
+                  <div className="w-40 h-40 -mt-6 -mr-4 flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-24 h-24 text-white" fill="currentColor" aria-hidden="true">
+                      <path d="M268.9 53.2L152.3 182.8c-4.6 5.1-4.4 13 .5 17.9 30.5 30.5 80 30.5 110.5 0l31.8-31.8c4.2-4.2 9.5-6.5 14.9-6.9 6.8-.6 13.8 1.7 19 6.9L505.6 344 576 288 576 0 464 64 440.2 48.1C424.4 37.6 405.9 32 386.9 32l-70.4 0c-1.1 0-2.3 0-3.4 .1-16.9 .9-32.8 8.5-44.2 21.1zM116.6 150.7L223.4 32 183.8 32c-25.5 0-49.9 10.1-67.9 28.1L0 192 0 544 144 408 156.4 418.3c23 19.2 52 29.7 81.9 29.7l15.7 0-7-7c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l41 41 9 0c19.1 0 37.8-4.3 54.8-12.3L359 409c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l32 32 17.5-17.5c8.9-8.9 11.5-21.8 7.6-33.1l-137.9-136.8-14.9 14.9c-49.3 49.3-129.1 49.3-178.4 0-23-23-23.9-59.9-2.2-84z" />
+                    </svg>
+                  </div>
                 </div>
-              </div>
-              <div className="mt-8">
-                <h3 className="text-2xl font-bold text-white mb-3">Get Pre-Approved</h3>
-                <p className="text-sm text-red-100 leading-relaxed max-w-sm">Connect directly with the bankers and other capital sources for your unique situation.</p>
+                <div className="mt-8">
+                  <h3 className="text-2xl font-bold text-white mb-3">Get Pre-Approved</h3>
+                  <p className="text-sm text-red-100 leading-relaxed max-w-sm">Connect directly with the bankers and other capital sources for your unique situation.</p>
+                </div>
               </div>
             </AnimatedElement>
 
             {/* Step 3 */}
-            <AnimatedElement direction="up" delay={300} className="flex-1 bg-white rounded-[2rem] p-8 flex flex-col justify-between min-h-[340px] shadow-sm border border-gray-100">
-              <div className="flex justify-between items-start">
-                <span className="text-2xl font-bold text-gray-900">Step <span className="text-gray-400">03</span></span>
-                <div className="w-40 h-40 -mt-6 -mr-4 flex items-center justify-center">
-                  {/* fa-hand-holding-dollar */}
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-24 h-24 text-gray-900" fill="currentColor" aria-hidden="true">
-                    <path d="M288-16c-13.3 0-24 10.7-24 24l0 12-1.8 0c-36.6 0-66.2 29.7-66.2 66.2 0 33.4 24.9 61.6 58 65.7l61 7.6c5.1 .6 9 5 9 10.2 0 5.7-4.6 10.2-10.2 10.2L240 180c-15.5 0-28 12.5-28 28s12.5 28 28 28l24 0 0 12c0 13.3 10.7 24 24 24s24-10.7 24-24l0-12 1.8 0c36.6 0 66.2-29.7 66.2-66.2 0-33.4-24.9-61.6-58-65.7l-61-7.6c-5.1-.6-9-5-9-10.2 0-5.7 4.6-10.2 10.2-10.2L328 76c15.5 0 28-12.5 28-28s-12.5-28-28-28l-16 0 0-12c0-13.3-10.7-24-24-24zM109.3 341.5L66.7 384 32 384c-17.7 0-32 14.3-32 32l0 64c0 17.7 14.3 32 32 32l320.5 0c29 0 57.3-9.3 80.7-26.5l126.6-93.3c17.8-13.1 21.6-38.1 8.5-55.9s-38.1-21.6-55.9-8.5L392.6 416 280 416c-13.3 0-24-10.7-24-24s10.7-24 24-24l72 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-152.2 0c-33.9 0-66.5 13.5-90.5 37.5z" />
-                  </svg>
+            <AnimatedElement direction="up" delay={300} className="flex-1">
+              <div className="h-full bg-white rounded-[2rem] p-8 flex flex-col justify-between min-h-[340px] shadow-sm border border-gray-100 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+                <div className="flex justify-between items-start">
+                  <span className="text-2xl font-bold text-gray-900">Step <span className="text-gray-400">03</span></span>
+                  <div className="w-40 h-40 -mt-6 -mr-4 flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-24 h-24 text-gray-900" fill="currentColor" aria-hidden="true">
+                      <path d="M288-16c-13.3 0-24 10.7-24 24l0 12-1.8 0c-36.6 0-66.2 29.7-66.2 66.2 0 33.4 24.9 61.6 58 65.7l61 7.6c5.1 .6 9 5 9 10.2 0 5.7-4.6 10.2-10.2 10.2L240 180c-15.5 0-28 12.5-28 28s12.5 28 28 28l24 0 0 12c0 13.3 10.7 24 24 24s24-10.7 24-24l0-12 1.8 0c36.6 0 66.2-29.7 66.2-66.2 0-33.4-24.9-61.6-58-65.7l-61-7.6c-5.1-.6-9-5-9-10.2 0-5.7 4.6-10.2 10.2-10.2L328 76c15.5 0 28-12.5 28-28s-12.5-28-28-28l-16 0 0-12c0-13.3-10.7-24-24-24zM109.3 341.5L66.7 384 32 384c-17.7 0-32 14.3-32 32l0 64c0 17.7 14.3 32 32 32l320.5 0c29 0 57.3-9.3 80.7-26.5l126.6-93.3c17.8-13.1 21.6-38.1 8.5-55.9s-38.1-21.6-55.9-8.5L392.6 416 280 416c-13.3 0-24-10.7-24-24s10.7-24 24-24l72 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-152.2 0c-33.9 0-66.5 13.5-90.5 37.5z" />
+                    </svg>
+                  </div>
                 </div>
-              </div>
-              <div className="mt-8">
-                <h3 className="text-2xl font-bold text-gray-900 mb-3">Receive Funds</h3>
-                <p className="text-sm text-gray-500 leading-relaxed">Receive funds, open a checking account, or establish a new banking relationship—faster and easier than ever before.</p>
+                <div className="mt-8">
+                  <h3 className="text-2xl font-bold text-gray-900 mb-3">Receive Funds</h3>
+                  <p className="text-sm text-gray-500 leading-relaxed">Receive funds, open a checking account, or establish a new banking relationship—faster and easier than ever before.</p>
+                </div>
               </div>
             </AnimatedElement>
 
@@ -524,77 +544,92 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FEATURES BENTO GRID */}
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-4">
+      {/* Why Gee Goals Section */}
+      <section className="py-24 bg-white relative border-y border-gray-100">
+        <div className="max-w-7xl mx-auto px-6">
           <AnimatedElement className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-heading font-bold text-secondary mb-4">
-              Where Goals Gain the Power of 5★
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight">
+              Where Goals Gain the Power of 5<span className="text-red-600">★</span>
             </h2>
           </AnimatedElement>
 
-          <div className="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Row 1 */}
-            <AnimatedElement delay={0}>
-              <Card className="bg-primary text-white border-0 shadow-xl rounded-3xl h-full hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
-                <CardContent className="p-8 flex flex-col items-center text-center h-full justify-center">
-                  <Star className="h-12 w-12 mb-6 fill-white" />
-                  <h3 className="text-xl font-bold mb-4">Banker's Rating System</h3>
-                  <p className="text-white/80 text-sm">Rate and review bankers, ensuring accountability and excellent service standards.</p>
-                </CardContent>
-              </Card>
-            </AnimatedElement>
+          <div className="flex flex-col gap-6">
 
-            <AnimatedElement delay={100}>
-              <Card className="bg-white border-0 shadow-xl rounded-3xl h-full hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
-                <CardContent className="p-8 flex flex-col items-center text-center h-full justify-center">
-                  <Landmark className="h-12 w-12 text-secondary mb-6" />
-                  <h3 className="text-xl font-bold text-secondary mb-4">Industry Expert Bankers</h3>
-                  <p className="text-secondary/60 text-sm">Get connected with the best banking professionals in your industry.</p>
-                </CardContent>
-              </Card>
-            </AnimatedElement>
+            {/* Row 1: red · white · red */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-            <AnimatedElement delay={200}>
-              <Card className="bg-primary text-white border-0 shadow-xl rounded-3xl h-full hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
-                <CardContent className="p-8 flex flex-col items-center text-center h-full justify-center">
-                  <Clock className="h-12 w-12 mb-6" />
-                  <h3 className="text-xl font-bold mb-4">Time-Saving</h3>
-                  <p className="text-white/80 text-sm">Quick matching process saves weeks of research and multiple bank visits.</p>
-                </CardContent>
-              </Card>
-            </AnimatedElement>
+              <AnimatedElement direction="up" delay={0} className="h-full">
+                <div className="h-full rounded-[2rem] p-10 flex flex-col items-center text-center bg-red-600 transition-all duration-300 hover:shadow-xl hover:shadow-red-300/40 hover:-translate-y-1">
+                  <div className="mb-6 mt-2">
+                    <div className="flex justify-center items-end gap-1 mb-2">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-3.5 h-3.5 text-white" fill="currentColor" aria-hidden="true"><path d="M309.5-18.9c-4.1-8-12.4-13.1-21.4-13.1s-17.3 5.1-21.4 13.1L193.1 125.3 33.2 150.7c-8.9 1.4-16.3 7.7-19.1 16.3s-.5 18 5.8 24.4l114.4 114.5-25.2 159.9c-1.4 8.9 2.3 17.9 9.6 23.2s16.9 6.1 25 2L288.1 417.6 432.4 491c8 4.1 17.7 3.3 25-2s11-14.2 9.6-23.2L441.7 305.9 556.1 191.4c6.4-6.4 8.6-15.8 5.8-24.4s-10.1-14.9-19.1-16.3L383 125.3 309.5-18.9z"/></svg>
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-5 h-5 text-white" fill="currentColor" aria-hidden="true"><path d="M309.5-18.9c-4.1-8-12.4-13.1-21.4-13.1s-17.3 5.1-21.4 13.1L193.1 125.3 33.2 150.7c-8.9 1.4-16.3 7.7-19.1 16.3s-.5 18 5.8 24.4l114.4 114.5-25.2 159.9c-1.4 8.9 2.3 17.9 9.6 23.2s16.9 6.1 25 2L288.1 417.6 432.4 491c8 4.1 17.7 3.3 25-2s11-14.2 9.6-23.2L441.7 305.9 556.1 191.4c6.4-6.4 8.6-15.8 5.8-24.4s-10.1-14.9-19.1-16.3L383 125.3 309.5-18.9z"/></svg>
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-3.5 h-3.5 text-white" fill="currentColor" aria-hidden="true"><path d="M309.5-18.9c-4.1-8-12.4-13.1-21.4-13.1s-17.3 5.1-21.4 13.1L193.1 125.3 33.2 150.7c-8.9 1.4-16.3 7.7-19.1 16.3s-.5 18 5.8 24.4l114.4 114.5-25.2 159.9c-1.4 8.9 2.3 17.9 9.6 23.2s16.9 6.1 25 2L288.1 417.6 432.4 491c8 4.1 17.7 3.3 25-2s11-14.2 9.6-23.2L441.7 305.9 556.1 191.4c6.4-6.4 8.6-15.8 5.8-24.4s-10.1-14.9-19.1-16.3L383 125.3 309.5-18.9z"/></svg>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" className="w-16 h-16 text-white mx-auto" fill="currentColor" aria-hidden="true"><path d="M80 160c17.7 0 32 14.3 32 32l0 256c0 17.7-14.3 32-32 32l-48 0c-17.7 0-32-14.3-32-32L0 192c0-17.7 14.3-32 32-32l48 0zM270.6 16C297.9 16 320 38.1 320 65.4l0 4.2c0 6.8-1.3 13.6-3.8 19.9L288 160 448 160c26.5 0 48 21.5 48 48 0 19.7-11.9 36.6-28.9 44 17 7.4 28.9 24.3 28.9 44 0 23.4-16.8 42.9-39 47.1 4.4 7.3 7 15.8 7 24.9 0 22.2-15 40.8-35.4 46.3 2.2 5.5 3.4 11.5 3.4 17.7 0 26.5-21.5 48-48 48l-87.9 0c-36.3 0-71.6-12.4-99.9-35.1L184 435.2c-15.2-12.1-24-30.5-24-50l0-186.6c0-14.9 3.5-29.6 10.1-42.9L226.3 43.3C234.7 26.6 251.8 16 270.6 16z"/></svg>
+                  </div>
+                  <h3 className="text-xl font-bold mb-3 text-white">Banker's Rating System</h3>
+                  <p className="text-sm leading-relaxed text-red-100">Rate and review bankers, ensuring accountability and excellent service standards.</p>
+                </div>
+              </AnimatedElement>
 
-            {/* Row 2 */}
-            <AnimatedElement delay={300}>
-              <Card className="bg-white border-0 shadow-xl rounded-3xl h-full hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
-                <CardContent className="p-8 flex flex-col items-center text-center h-full justify-center">
-                  <CheckCircle2 className="h-12 w-12 text-secondary mb-6" />
-                  <h3 className="text-xl font-bold text-secondary mb-4">Personalized & Fast Approvals</h3>
-                  <p className="text-secondary/60 text-sm">Once connected, get pre-approved and funded for short-term needs and long-term success.</p>
-                </CardContent>
-              </Card>
-            </AnimatedElement>
+              <AnimatedElement direction="up" delay={120} className="h-full">
+                <div className="h-full rounded-[2rem] p-10 flex flex-col items-center text-center bg-white shadow-[0_4px_24px_rgb(0,0,0,0.04)] border border-gray-50 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+                  <div className="mb-6 mt-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" className="w-16 h-16 text-gray-900 mx-auto" fill="currentColor" aria-hidden="true"><path d="M271.9 20.2c-9.8-5.6-21.9-5.6-31.8 0l-224 128c-12.6 7.2-18.8 22-15.1 36S17.5 208 32 208l32 0 0 208 0 0-51.2 38.4C4.7 460.4 0 469.9 0 480 0 497.7 14.3 512 32 512l448 0c17.7 0 32-14.3 32-32 0-10.1-4.7-19.6-12.8-25.6l-51.2-38.4 0-208 32 0c14.5 0 27.2-9.8 30.9-23.8s-2.5-28.8-15.1-36l-224-128zM400 208l0 208-64 0 0-208 64 0zm-112 0l0 208-64 0 0-208 64 0zm-112 0l0 208-64 0 0-208 64 0zM256 96a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>
+                  </div>
+                  <h3 className="text-xl font-bold mb-3 text-gray-900">Industry Expert Bankers</h3>
+                  <p className="text-sm leading-relaxed text-gray-500">Get connected with the best banking professionals in your industry.</p>
+                </div>
+              </AnimatedElement>
 
-            <AnimatedElement delay={400}>
-              <Card className="bg-primary text-white border-0 shadow-xl rounded-3xl h-full hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
-                <CardContent className="p-8 flex flex-col items-center text-center h-full justify-center">
-                  <Target className="h-12 w-12 mb-6" />
-                  <h3 className="text-xl font-bold mb-4">Your Business, Your Banker, Your Best Rate!</h3>
-                  <p className="text-white/80 text-sm">We put you in control matched with the right banker for your specific goals.</p>
-                </CardContent>
-              </Card>
-            </AnimatedElement>
+              <AnimatedElement direction="up" delay={240} className="h-full">
+                <div className="h-full rounded-[2rem] p-10 flex flex-col items-center text-center bg-red-600 transition-all duration-300 hover:shadow-xl hover:shadow-red-300/40 hover:-translate-y-1">
+                  <div className="mb-6 mt-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" className="w-16 h-16 text-white mx-auto" fill="currentColor" aria-hidden="true"><path d="M256 0a256 256 0 1 1 0 512 256 256 0 1 1 0-512zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></svg>
+                  </div>
+                  <h3 className="text-xl font-bold mb-3 text-white">Time-Saving</h3>
+                  <p className="text-sm leading-relaxed text-red-100">Quick matching process saves weeks of research and multiple bank visits.</p>
+                </div>
+              </AnimatedElement>
 
-            <AnimatedElement delay={500}>
-              <Card className="bg-white border-0 shadow-xl rounded-3xl h-full hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
-                <CardContent className="p-8 flex flex-col items-center text-center h-full justify-center">
-                  <Shield className="h-12 w-12 text-secondary mb-6" />
-                  <h3 className="text-xl font-bold text-secondary mb-4">Trusted Banking Match</h3>
-                  <p className="text-secondary/60 text-sm">Get matched with bankers who understand your goals, industry, and funding needs.</p>
-                </CardContent>
-              </Card>
-            </AnimatedElement>
+            </div>
+
+            {/* Row 2: white · red · white */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+              <AnimatedElement direction="up" delay={80} className="h-full">
+                <div className="h-full rounded-[2rem] p-10 flex flex-col items-center text-center bg-white shadow-[0_4px_24px_rgb(0,0,0,0.04)] border border-gray-50 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+                  <div className="mb-6 mt-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-16 h-16 text-gray-900 mx-auto" fill="currentColor" aria-hidden="true"><path d="M96 0C60.7 0 32 28.7 32 64l0 384c0 35.3 28.7 64 64 64l180 0c-22.7-31.5-36-70.2-36-112 0-100.6 77.4-183.2 176-191.3l0-38.1c0-17-6.7-33.3-18.7-45.3L290.7 18.7C278.7 6.7 262.5 0 245.5 0L96 0zM357.5 176L264 176c-13.3 0-24-10.7-24-24L240 58.5 357.5 176zM576 400a144 144 0 1 0 -288 0 144 144 0 1 0 288 0zm-86.6-60.9c7.1 5.2 8.7 15.2 3.5 22.3l-64 88c-2.8 3.8-7 6.2-11.7 6.5s-9.3-1.3-12.6-4.6l-40-40c-6.2-6.2-6.2-16.4 0-22.6s16.4-6.2 22.6 0l26.8 26.8 53-72.9c5.2-7.1 15.2-8.7 22.4-3.5z"/></svg>
+                  </div>
+                  <h3 className="text-xl font-bold mb-3 text-gray-900">Personalized & Fast Approvals</h3>
+                  <p className="text-sm leading-relaxed text-gray-500">Once connected, get pre-approved and funded for short-term needs and long-term success.</p>
+                </div>
+              </AnimatedElement>
+
+              <AnimatedElement direction="up" delay={200} className="h-full">
+                <div className="h-full rounded-[2rem] p-10 flex flex-col items-center text-center bg-red-600 transition-all duration-300 hover:shadow-xl hover:shadow-red-300/40 hover:-translate-y-1">
+                  <div className="mb-6 mt-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" className="w-16 h-16 text-white mx-auto" fill="currentColor" aria-hidden="true"><path d="M30.7 72.3C37.6 48.4 59.5 32 84.4 32l344 0c24.9 0 46.8 16.4 53.8 40.3l23.4 80.2c12.8 43.7-20.1 87.5-65.6 87.5-26.3 0-49.4-14.9-60.8-37.1-11.6 21.9-34.6 37.1-61.4 37.1-26.6 0-49.7-15-61.3-37-11.6 22-34.7 37-61.3 37-26.8 0-49.8-15.1-61.4-37.1-11.4 22.1-34.5 37.1-60.8 37.1-45.6 0-78.4-43.7-65.6-87.5L30.7 72.3zM96.4 352l320 0 0-66.4c7.6 1.6 15.5 2.4 23.5 2.4 14.3 0 28-2.6 40.5-7.2l0 151.2c0 26.5-21.5 48-48 48l-352 0c-26.5 0-48-21.5-48-48l0-151.2c12.5 4.6 26.1 7.2 40.5 7.2 8.1 0 15.9-.8 23.5-2.4l0 66.4z"/></svg>
+                  </div>
+                  <h3 className="text-xl font-bold mb-3 text-white">Your Business, Your Banker, Your Best Rate!</h3>
+                  <p className="text-sm leading-relaxed text-red-100">We put you in control matched with the right banker for your specific goals.</p>
+                </div>
+              </AnimatedElement>
+
+              <AnimatedElement direction="up" delay={320} className="h-full">
+                <div className="h-full rounded-[2rem] p-10 flex flex-col items-center text-center bg-white shadow-[0_4px_24px_rgb(0,0,0,0.04)] border border-gray-50 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+                  <div className="mb-6 mt-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-16 h-16 text-gray-900 mx-auto" fill="currentColor" aria-hidden="true"><path d="M268.9 85.2L152.3 214.8c-4.6 5.1-4.4 13 .5 17.9 30.5 30.5 80 30.5 110.5 0l31.8-31.8c4.2-4.2 9.5-6.5 14.9-6.9 6.8-.6 13.8 1.7 19 6.9L505.6 376 576 320 576 32 464 96 440.2 80.1C424.4 69.6 405.9 64 386.9 64l-70.4 0c-1.1 0-2.3 0-3.4 .1-16.9 .9-32.8 8.5-44.2 21.1zM116.6 182.7L223.4 64 183.8 64c-25.5 0-49.9 10.1-67.9 28.1L112 96 0 32 0 320 156.4 450.3c23 19.2 52 29.7 81.9 29.7l15.7 0-7-7c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l41 41 9 0c19.1 0 37.8-4.3 54.8-12.3L359 441c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l32 32 17.5-17.5c8.9-8.9 11.5-21.8 7.6-33.1l-137.9-136.8-14.9 14.9c-49.3 49.3-129.1 49.3-178.4 0-23-23-23.9-59.9-2.2-84z"/></svg>
+                  </div>
+                  <h3 className="text-xl font-bold mb-3 text-gray-900">Trusted Banking Match</h3>
+                  <p className="text-sm leading-relaxed text-gray-500">Get matched with bankers who understand your goals, industry, and funding needs.</p>
+                </div>
+              </AnimatedElement>
+
+            </div>
+
           </div>
         </div>
       </section>
@@ -675,41 +710,38 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FAQ SECTION */}
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto">
-            <AnimatedElement className="text-center mb-12">
-              <h2 className="text-4xl font-heading font-bold text-secondary mb-4">
-                Got Questions? We've Got Answers
+      {/* FAQ Section */}
+      <section className="py-24 bg-[#F5F5F5]">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid md:grid-cols-12 gap-12 items-start">
+
+            {/* Left Column: Heading & Text */}
+            <AnimatedElement direction="left" className="md:col-span-5 flex flex-col items-start">
+              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight mb-4 leading-tight">
+                Got Questions?<br />
+                <span className="text-red-600">We've Got Answers</span>
               </h2>
-              <p className="text-secondary/60">
-                Everything you need to know about our platform and process. Can't find the answer you're looking for? <Link to="/contact" className="text-primary hover:underline">Chat with our team.</Link>
+              <p className="text-gray-500 text-lg leading-relaxed">
+                Everything you need to know about our platform and process. Can't find the answer you're looking for? Chat with our team.
               </p>
             </AnimatedElement>
 
-            <div className="space-y-4">
-              {faqs.map((faq, index) => (
-                <AnimatedElement key={index} delay={index * 100}>
-                  <Card
-                    className={`border-0 shadow-md rounded-2xl overflow-hidden transition-all duration-300 cursor-pointer ${openFaq === index ? 'bg-white ring-2 ring-primary/20' : 'bg-white hover:bg-secondary/5'}`}
-                    onClick={() => toggleFaq(index)}
-                  >
-                    <div className="p-6 flex items-center justify-between">
-                      <h4 className="font-bold text-secondary text-lg pr-8">{faq.q}</h4>
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${openFaq === index ? 'bg-primary text-white' : 'bg-secondary/5 text-secondary'}`}>
-                        {openFaq === index ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
-                      </div>
-                    </div>
-                    <div
-                      className={`px-6 overflow-hidden transition-all duration-300 ease-in-out ${openFaq === index ? 'max-h-40 pb-6 opacity-100' : 'max-h-0 opacity-0'}`}
-                    >
-                      <p className="text-secondary/70 leading-relaxed">{faq.a}</p>
-                    </div>
-                  </Card>
-                </AnimatedElement>
-              ))}
-            </div>
+            {/* Right Column: Accordion */}
+            <AnimatedElement direction="right" delay={100} className="md:col-span-7">
+              <div className="space-y-4" onMouseLeave={() => setOpenFaq(null)}>
+                {faqs.map((faq, index) => (
+                  <FAQItem
+                    key={index}
+                    question={faq.question}
+                    answer={faq.answer}
+                    isOpen={openFaq === index}
+                    onClick={() => setOpenFaq(openFaq === index ? null : index)}
+                    onMouseEnter={() => setOpenFaq(index)}
+                  />
+                ))}
+              </div>
+            </AnimatedElement>
+
           </div>
         </div>
       </section>
