@@ -10,13 +10,10 @@ import { BaseCrudService } from '@/integrations';
 import {
   ArrowRight,
   BarChart3,
-  Building,
   CheckCircle2,
   ChevronDown,
-  Landmark,
   Play,
   Star,
-  Target
 } from 'lucide-react';
 
 import React, { useEffect, useRef, useState } from 'react';
@@ -500,46 +497,61 @@ export default function HomePage() {
       </section>
 
       {/* LOGO TICKER */}
-      <section className="py-12 bg-white border-y border-secondary/5 overflow-hidden">
-        <div className="container mx-auto px-4 mb-8 text-center">
-          <h3 className="text-sm font-bold text-secondary/40 uppercase tracking-widest">Our Financial Providers</h3>
-        </div>
-        <div className="relative flex overflow-x-hidden group">
-          <div className="animate-marquee flex whitespace-nowrap items-center gap-16 px-8">
-            {[...Array(3)].map((_, i) => (
-              <React.Fragment key={i}>
-                <div className="flex items-center gap-3 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                  <Building className="h-8 w-8 text-secondary" />
-                  <span className="text-xl font-bold text-secondary">Eagle Community Credit Union</span>
-                </div>
-                <div className="flex items-center gap-3 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                  <Landmark className="h-8 w-8 text-secondary" />
-                  <span className="text-xl font-bold text-secondary">Hanmi Bank</span>
-                </div>
-                <div className="flex items-center gap-3 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                  <Target className="h-8 w-8 text-secondary" />
-                  <span className="text-xl font-bold text-secondary">TMC Community Capital</span>
-                </div>
-              </React.Fragment>
-            ))}
-          </div>
-          <div className="absolute top-0 animate-marquee2 flex whitespace-nowrap items-center gap-16 px-8">
-            {[...Array(3)].map((_, i) => (
-              <React.Fragment key={`copy-${i}`}>
-                <div className="flex items-center gap-3 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                  <Building className="h-8 w-8 text-secondary" />
-                  <span className="text-xl font-bold text-secondary">Eagle Community Credit Union</span>
-                </div>
-                <div className="flex items-center gap-3 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                  <Landmark className="h-8 w-8 text-secondary" />
-                  <span className="text-xl font-bold text-secondary">Hanmi Bank</span>
-                </div>
-                <div className="flex items-center gap-3 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                  <Target className="h-8 w-8 text-secondary" />
-                  <span className="text-xl font-bold text-secondary">TMC Community Capital</span>
-                </div>
-              </React.Fragment>
-            ))}
+      <section className="py-16 bg-[#F9FAFB] border-b border-gray-100">
+        <style>{`
+          .gg-slider { overflow: hidden; }
+          .gg-slide-track {
+            display: flex;
+            align-items: center;
+            animation: gg-scroll 28s linear infinite;
+            width: calc(220px * 12);
+          }
+          .gg-slide-track:hover { animation-play-state: paused; }
+          @keyframes gg-scroll {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(calc(-220px * 6)); }
+          }
+          .gg-slide {
+            width: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 32px;
+          }
+          .gg-slide img {
+            max-height: 72px;
+            width: auto;
+            object-fit: contain;
+            filter: grayscale(1);
+            opacity: 0.5;
+            transition: filter 0.3s, opacity 0.3s;
+          }
+          .gg-slide img:hover {
+            filter: grayscale(0);
+            opacity: 1;
+          }
+        `}</style>
+
+        <AnimatedElement className="text-center mb-12">
+          <h3 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
+            Our Financial Providers
+          </h3>
+        </AnimatedElement>
+
+        <div className="gg-slider">
+          <div className="gg-slide-track">
+            <div className="gg-slide"><img src="/images/hanmibank-logo.png" alt="Hanmi Bank" /></div>
+            <div className="gg-slide"><img src="/images/TMC-logo.png" alt="TMC Community Capital" /></div>
+            <div className="gg-slide"><img src="/images/EAGLE-logo.png" alt="Eagle Community Credit Union" /></div>
+            <div className="gg-slide"><img src="/images/hanmibank-logo.png" alt="Hanmi Bank" /></div>
+            <div className="gg-slide"><img src="/images/TMC-logo.png" alt="TMC Community Capital" /></div>
+            <div className="gg-slide"><img src="/images/EAGLE-logo.png" alt="Eagle Community Credit Union" /></div>
+            <div className="gg-slide"><img src="/images/hanmibank-logo.png" alt="Hanmi Bank" /></div>
+            <div className="gg-slide"><img src="/images/TMC-logo.png" alt="TMC Community Capital" /></div>
+            <div className="gg-slide"><img src="/images/EAGLE-logo.png" alt="Eagle Community Credit Union" /></div>
+            <div className="gg-slide"><img src="/images/hanmibank-logo.png" alt="Hanmi Bank" /></div>
+            <div className="gg-slide"><img src="/images/TMC-logo.png" alt="TMC Community Capital" /></div>
+            <div className="gg-slide"><img src="/images/EAGLE-logo.png" alt="Eagle Community Credit Union" /></div>
           </div>
         </div>
       </section>
