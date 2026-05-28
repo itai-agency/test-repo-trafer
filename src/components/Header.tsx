@@ -1,9 +1,15 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 
-const NAV_LINKS = [
+const MAIN_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
+  { label: 'Services', to: '/services' },
+  { label: 'Financial Providers', to: '/financial-providers' },
+];
+
+const MORE_LINKS = [
   { label: 'Blog', to: '/blog' },
 ];
 
@@ -30,6 +36,10 @@ export default function Header({ forceDark = false }: { forceDark?: boolean }) {
 
   const dark = scrolled || forceDark || menuOpen;
 
+  const linkClass = dark
+    ? 'text-gray-700 hover:text-red-600 hover:bg-red-50 rounded-lg px-3 py-1.5'
+    : 'text-white/90 hover:text-white hover:bg-white/15 rounded-lg px-3 py-1.5';
+
   return (
     <>
       <header
@@ -55,17 +65,40 @@ export default function Header({ forceDark = false }: { forceDark?: boolean }) {
 
             {/* Desktop nav */}
             <nav className="hidden md:flex items-center gap-8">
-              {NAV_LINKS.map(({ label, to }) => (
+              {MAIN_LINKS.map(({ label, to }) => (
                 <Link
                   key={to}
                   to={to}
-                  className={`font-medium transition-colors duration-300 ${
-                    dark ? 'text-gray-700 hover:text-red-600' : 'text-white/90 hover:text-white'
-                  }`}
+                  className={`font-medium transition-colors duration-300 ${linkClass}`}
                 >
                   {label}
                 </Link>
               ))}
+
+              {/* More dropdown */}
+              <div className="relative group">
+                <button
+                  className={`flex items-center gap-1 font-medium transition-colors duration-300 ${linkClass}`}
+                >
+                  More
+                  <ChevronDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180" />
+                </button>
+
+                {/* Invisible bridge so dropdown doesn't close on mouse gap */}
+                <div className="absolute top-full left-1/2 -translate-x-1/2 w-40 pt-3 opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition-all duration-200 translate-y-1 group-hover:translate-y-0">
+                  <div className="bg-white rounded-xl shadow-xl border border-gray-100 py-1.5 overflow-hidden">
+                    {MORE_LINKS.map(({ label, to }) => (
+                      <Link
+                        key={to}
+                        to={to}
+                        className="block px-4 py-2.5 text-sm text-gray-700 hover:text-red-600 hover:bg-gray-50 transition-colors duration-150 font-medium"
+                      >
+                        {label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </nav>
 
             {/* Desktop CTA + Mobile hamburger */}
@@ -107,7 +140,7 @@ export default function Header({ forceDark = false }: { forceDark?: boolean }) {
       >
         <div className="flex-1 flex flex-col justify-center px-8 pt-24 pb-12">
           <nav className="flex flex-col gap-2">
-            {NAV_LINKS.map(({ label, to }, i) => (
+            {[...MAIN_LINKS, ...MORE_LINKS].map(({ label, to }, i) => (
               <Link
                 key={to}
                 to={to}
@@ -128,17 +161,16 @@ export default function Header({ forceDark = false }: { forceDark?: boolean }) {
             to="/blog"
             className="mt-10 w-full text-center bg-red-600 text-white px-6 py-4 rounded-full font-semibold text-lg hover:bg-red-700 transition-colors"
             style={{
-              transitionDelay: menuOpen ? '200ms' : '0ms',
+              transitionDelay: menuOpen ? '300ms' : '0ms',
               opacity: menuOpen ? 1 : 0,
               transform: menuOpen ? 'translateY(0)' : 'translateY(10px)',
-              transition: `opacity 400ms ease 200ms, transform 400ms ease 200ms, background-color 200ms`,
+              transition: `opacity 400ms ease 300ms, transform 400ms ease 300ms, background-color 200ms`,
             }}
           >
             Get Started
           </Link>
         </div>
 
-        {/* Social links at bottom */}
         <div className="px-8 pb-10 flex items-center gap-6">
           {['Twitter', 'LinkedIn', 'Discord'].map(s => (
             <a key={s} href="#" className="text-gray-400 hover:text-gray-700 transition-colors text-sm font-medium">

@@ -15,10 +15,10 @@
 
 @keyframes drawDonut {
   from {
-    stroke-dashoffset: 390;
+    stroke-dashoffset: 389.56;
   }
   to {
-    stroke-dashoffset: 31.2;
+    stroke-dashoffset: 97.39;
   }
 }
 
@@ -36,16 +36,16 @@
 .animate-draw-polyline {
   stroke-dasharray: 300;
   stroke-dashoffset: 300;
-  animation: drawPolyline 1.5s ease-out forwards;
+  animation: drawPolyline 4s ease-out forwards;
 }
 
 .animate-draw-donut {
-  stroke-dasharray: 390;
-  stroke-dashoffset: 390;
-  animation: drawDonut 1.5s ease-out forwards;
+  stroke-dasharray: 389.56;
+  stroke-dashoffset: 389.56;
+  animation: drawDonut 4s ease-out forwards;
 }
 
 .animate-pop-in-circle {
   transform-origin: center;
-  animation: popInCircle 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation: popInCircle 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }

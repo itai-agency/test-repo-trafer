@@ -56,7 +56,7 @@ function postUrl(post: BlogPost) {
   return `/blog/${post.slug || post._id}`;
 }
 
-/* ─── Blog card — grid item ──────────────────────────────────────────────── */
+/* ─── Blog card  grid item ──────────────────────────────────────────────── */
 function BlogCard({ post, delay = 0, index = 0 }: { post: BlogPost; delay?: number; index?: number }) {
   return (
     <AnimatedElement direction="up" delay={delay} className="h-full">
@@ -115,7 +115,7 @@ function BlogCard({ post, delay = 0, index = 0 }: { post: BlogPost; delay?: numb
   );
 }
 
-/* ─── Featured card — full width ─────────────────────────────────────────── */
+/* ─── Featured card  full width ─────────────────────────────────────────── */
 function FeaturedCard({ post }: { post: BlogPost }) {
   return (
     <AnimatedElement direction="up">
@@ -178,7 +178,7 @@ const SAMPLE_POSTS: BlogPost[] = [
     _id: 'sample-1',
     title: 'How Small Businesses Can Use Asset-Backed Lending to Grow Faster',
     slug: 'sample-1',
-    excerpt: 'Traditional bank loans are slow and hard to qualify for. Asset-backed lending lets you unlock capital tied up in your existing assets — here\'s how it works and when it makes sense.',
+    excerpt: 'Traditional bank loans are slow and hard to qualify for. Asset-backed lending lets you unlock capital tied up in your existing assets  here\'s how it works and when it makes sense.',
     category: 'Business Finance',
     author: 'Yosmel Gonzalez',
     readTime: 6,
@@ -200,7 +200,7 @@ const SAMPLE_POSTS: BlogPost[] = [
     _id: 'sample-3',
     title: '5 Financial Mistakes New Business Owners Make (And How to Avoid Them)',
     slug: 'sample-3',
-    excerpt: 'From mixing personal and business finances to ignoring cash flow forecasting — these five common mistakes can derail even the most promising startups. Learn how to sidestep them early.',
+    excerpt: 'From mixing personal and business finances to ignoring cash flow forecasting  these five common mistakes can derail even the most promising startups. Learn how to sidestep them early.',
     category: 'Financial Education',
     author: 'Yosmel Gonzalez',
     readTime: 4,
@@ -310,7 +310,7 @@ export default function BlogPage() {
                   </div>
                   {/* Two columns */}
                   <div className="grid grid-cols-2 gap-3">
-                    {/* Left col — image placeholder + text */}
+                    {/* Left col  image placeholder + text */}
                     <div>
                       <div className="bg-gray-200 rounded aspect-square mb-2 flex items-center justify-center">
                         <svg viewBox="0 0 24 24" className="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -321,7 +321,7 @@ export default function BlogPage() {
                         <div key={i} className="h-1.5 bg-gray-200 rounded mb-1" style={{ width: `${w * 100}%` }} />
                       ))}
                     </div>
-                    {/* Right col — text lines */}
+                    {/* Right col  text lines */}
                     <div className="space-y-1 pt-1">
                       {[1,0.9,1,0.85,0.7,1,0.9,0.8,1,0.6].map((w,i) => (
                         <div key={i} className="h-1.5 rounded" style={{ width: `${w * 100}%`, backgroundColor: i < 3 ? '#9ca3af' : '#d1d5db' }} />

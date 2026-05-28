@@ -60,6 +60,43 @@ export interface BlogPost {
 
 
 /**
+ * Collection ID: loanPrograms
+ * Interface for LoanProgram
+ */
+export interface LoanProgram {
+  _id: string;
+  _createdDate?: Date;
+  _updatedDate?: Date;
+  /** @wixFieldType text */
+  title?: string;
+  /** @wixFieldType text */
+  subtitle?: string;
+  /** @wixFieldType image - Contains image URL, render with <Image> component, NOT as text */
+  coverImage?: string;
+  /** @wixFieldType text - Newline-separated list items */
+  eligibility?: string;
+  /** @wixFieldType text - Newline-separated list items */
+  loanDetails?: string;
+  /** @wixFieldType text - Newline-separated list items */
+  bestFor?: string;
+  /** @wixFieldType text - Newline-separated list items */
+  notFor?: string;
+  /** @wixFieldType text - Newline-separated list items */
+  requirements?: string;
+  /** @wixFieldType text - Newline-separated list items */
+  documentation?: string;
+  /** @wixFieldType text - Newline-separated list items */
+  limitations?: string;
+  /** @wixFieldType text */
+  financialInstitution?: string;
+  /** @wixFieldType text */
+  paymentLink?: string;
+  /** @wixFieldType boolean */
+  published?: boolean;
+}
+
+
+/**
  * Collection ID: goals
  * Interface for Goals
  */

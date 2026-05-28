@@ -39,7 +39,8 @@ export default function Footer() {
               {[
                 { label: 'About Us', to: '/about' },
                 { label: 'Blogs', to: '/blog' },
-                { label: 'Services', to: '/' },
+                { label: 'Services', to: '/services' },
+                { label: 'Financial Providers', to: '/financial-providers' },
                 { label: 'Pricing', to: '/' },
               ].map(item => (
                 <li key={item.label}>

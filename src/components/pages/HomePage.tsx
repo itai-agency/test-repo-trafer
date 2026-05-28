@@ -5,15 +5,15 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Image } from '@/components/ui/image';
 import { Input } from '@/components/ui/input';
-import { Goals } from '@/entities';
-import { BaseCrudService } from '@/integrations';
 import {
   ArrowRight,
+  Award,
   BarChart3,
   CheckCircle2,
   ChevronDown,
-  Play,
+  Percent,
   Star,
+  TrendingUp,
 } from 'lucide-react';
 
 import React, { useEffect, useRef, useState } from 'react';
@@ -132,6 +132,17 @@ const AnimatedElement: React.FC<{children: React.ReactNode; className?: string; 
   );
 };
 
+const YOU_GET_ITEMS = [
+  { text: 'Higher Loan Approvals', Icon: TrendingUp },
+  { text: 'More Competitive Rates', Icon: Percent },
+  { text: 'Personalized Industry Expertise', Icon: Award },
+];
+
+const HERO_SEQUENCE: (string | number)[] = [
+  600,
+  'Does Your Bank Actually\nUnderstand Your Business?',
+];
+
 const FAQItem: React.FC<{
   question: string;
   answer: string;
@@ -158,13 +169,26 @@ const FAQItem: React.FC<{
 
 export default function HomePage() {
   const navigate = useNavigate();
-  const [goals, setGoals] = useState<Goals[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [, setIsLoading] = useState(true);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [businessType, setBusinessType] = useState('');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [isHeroLoaded, setIsHeroLoaded] = useState(false);
+  const [youGetIndex, setYouGetIndex] = useState(0);
+  const [youGetVisible, setYouGetVisible] = useState(true);
+
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setYouGetVisible(false);
+      setTimeout(() => {
+        setYouGetIndex(prev => (prev + 1) % 3);
+        setYouGetVisible(true);
+      }, 300);
+    }, 2800);
+    return () => clearInterval(id);
+  }, []);
 
   // Preserve existing data fetching
   useEffect(() => {
@@ -173,17 +197,7 @@ export default function HomePage() {
   }, []);
 
   const loadData = async () => {
-    try {
-      setIsLoading(true);
-      const [goalsResult] = await Promise.all([
-        BaseCrudService.getAll<Goals>('goals').catch(() => ({ items: [] }))
-      ]);
-      setGoals(goalsResult.items || []);
-    } catch (error) {
-      console.error('Error loading data:', error);
-    } finally {
-      setIsLoading(false);
-    }
+    setIsLoading(false);
   };
 
   const handleGetStarted = () => {
@@ -196,14 +210,10 @@ export default function HomePage() {
     navigate('/success');
   };
 
-  // Calculate stats from preserved data
-  const totalGoals = goals.length;
-  const completedGoals = goals.filter(g => g.status === 'Completed').length;
-  const completionRate = totalGoals > 0 ? Math.round((completedGoals / totalGoals) * 100) : 92; // Fallback to 92 to match design if no data
 
   const faqs = [
     { question: "How do I apply for a loan through this platform?", answer: "Simply click the 'Apply Online' button and fill out our quick 12-question form. It takes less than 5 minutes." },
-    { question: "How long does it take to get connected with a banker?", answer: "Most businesses are matched with a qualified banking partner within 24-48 hours of submitting their application." },
+    { question: "How long does it take to get connected with a financial provider?", answer: "Most businesses are matched with a qualified banking partner within 24-48 hours of submitting their application." },
     { question: "Is my personal and business information secure?", answer: "Yes, we use bank-level encryption to ensure all your data is kept strictly confidential and secure." }
   ];
 
@@ -232,21 +242,50 @@ export default function HomePage() {
             }`}
             style={{ transitionDelay: '200ms' }}
           >
-            <h1 className="text-white text-5xl md:text-8xl font-bold tracking-tight mb-6 drop-shadow-lg" style={{ whiteSpace: 'pre-line' }}>
+            {/* You Get  rotating badge (above title) */}
+            <div className="flex justify-center mb-8">
+              <div className="inline-flex items-center gap-3 bg-white/15 backdrop-blur-sm border border-white/25 text-white px-6 py-3 rounded-full">
+                <div
+                  className="flex-shrink-0"
+                  style={{
+                    opacity: youGetVisible ? 1 : 0,
+                    transform: youGetVisible ? 'translateY(0px)' : 'translateY(-6px)',
+                    transition: 'opacity 300ms, transform 300ms',
+                  }}
+                >
+                  {React.createElement(YOU_GET_ITEMS[youGetIndex].Icon, { className: 'w-5 h-5 text-green-400' })}
+                </div>
+                <span
+                  className="text-base font-medium whitespace-nowrap"
+                  style={{
+                    opacity: youGetVisible ? 1 : 0,
+                    transform: youGetVisible ? 'translateY(0px)' : 'translateY(-6px)',
+                    transition: 'opacity 300ms, transform 300ms',
+                    minWidth: '240px',
+                    display: 'inline-block',
+                    textAlign: 'center',
+                  }}
+                >
+                  {YOU_GET_ITEMS[youGetIndex].text}
+                </span>
+                <ArrowRight className="w-4 h-4 text-white/40 flex-shrink-0" />
+              </div>
+            </div>
+
+            <h1 className="text-white text-4xl md:text-7xl font-bold tracking-tight mb-6 drop-shadow-lg" style={{ whiteSpace: 'pre-line' }}>
               <TypeAnimation
-                sequence={[
-                  800,
-                  'Be Where Small Businesses\nStart Their Banking Journey',
-                ]}
+                sequence={HERO_SEQUENCE}
                 wrapper="span"
                 cursor={true}
-                speed={50}
+                speed={45}
                 className="inline-block"
               />
             </h1>
-            <p className="text-white/90 text-lg md:text-2xl max-w-2xl mx-auto mb-10 font-light md:font-light leading-relaxed drop-shadow-md">
-              We are your digital center of influence, increasing revenue, building trust, and growing your visibility with zero tech overhead. 
+            <p className="text-white/80 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed drop-shadow-md" style={{ fontWeight: 400 }}>
+              Most don't. We connect small businesses with financial providers who know your industry, speak your language, and want to see you achieve{' '}
+              <span className="italic text-white">Lendable Growth™</span>
             </p>
+
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <button 
                 onClick={handleGetStarted}
@@ -266,7 +305,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Features — Bento Hero Section */}
+      {/* Features  Bento Hero Section */}
       <section className="py-20 px-6 bg-[#F5F5F5]">
         <div className="max-w-7xl mx-auto">
 
@@ -285,7 +324,7 @@ export default function HomePage() {
                   onClick={handleGetStarted}
                   className="bg-black text-white px-7 py-3 rounded-full font-semibold hover:bg-gray-800 transition-all hover:scale-105 flex items-center gap-2"
                 >
-                  Find Your Next Bankers <span>→</span>
+                  Find Your Next Financial Providers <span>→</span>
                 </button>
               </div>
             </AnimatedElement>
@@ -293,26 +332,26 @@ export default function HomePage() {
             {/* Right: 3D visual + floating video card */}
             <AnimatedElement direction="right" delay={150} className="relative">
               <Image src={heroWave} alt="" className="w-full h-[400px] object-cover rounded-3xl shadow-xl" />
-              {/* Floating video card — matches reference */}
+              {/* Floating video card  matches reference */}
               <button
                 className="absolute bottom-4 right-0 bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-3 flex items-start gap-3 w-52 border border-gray-100 cursor-pointer hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-200 text-left"
-                onClick={() => window.open('#', '_blank')}
+                onClick={() => window.open('https://www.youtube.com/@geegoals', '_blank')}
               >
-                <div className="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <Play className="w-4 h-4 text-gray-700" fill="currentColor" />
-                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-8 h-8 flex-shrink-0 mt-0.5" fill="#FF0000" aria-hidden="true">
+                  <path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/>
+                </svg>
                 <div>
                   <p className="text-xs font-semibold text-gray-800 leading-snug">See how we help businesses grow</p>
-                  <p className="text-[11px] text-gray-500 mt-1.5">Watch Video</p>
+                  <p className="text-[11px] text-gray-500 mt-1.5">Watch our YT channel</p>
                 </div>
               </button>
             </AnimatedElement>
           </div>
 
-          {/* Bottom row: 3 bento cards — equal height */}
+          {/* Bottom row: 3 bento cards  equal height */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 items-stretch">
 
-            {/* Card 1 — red bg + profile photo pinned right */}
+            {/* Card 1  red bg + profile photo pinned right */}
             <AnimatedElement direction="up" delay={0} className="relative bg-red-600 rounded-3xl overflow-hidden p-7 flex flex-col justify-between h-72">
               {/* Photo anchored further to the right */}
               <Image
@@ -340,9 +379,9 @@ export default function HomePage() {
               </div>
             </AnimatedElement>
 
-            {/* Card 2 — white with line chart + donut */}
+            {/* Card 2  white with line chart + donut */}
             <AnimatedElement direction="up" delay={150} className="bg-white rounded-3xl p-7 flex flex-col h-72 md:col-span-2">
-              {/* Header — left aligned */}
+              {/* Header  left aligned */}
               <div className="flex items-center gap-1.5 mb-1">
                 <BarChart3 className="w-4 h-4 text-black" strokeWidth={2.5} />
                 <span className="text-sm font-semibold text-gray-500">Insights</span>
@@ -385,10 +424,10 @@ export default function HomePage() {
                       transform="rotate(-90 80 80)"
                       className="animate-draw-donut"
                     />
-                    <text 
+                    <text
                       x="80" y="72" textAnchor="middle" fontSize="32" fontWeight="bold" fill="#111111"
                     >
-                      {isLoading ? '--' : `${completionRate}%`}
+                      75%
                     </text>
                     <text x="80" y="96" textAnchor="middle" fontSize="12" fill="#9CA3AF">Growth Rate</text>
                   </svg>
@@ -397,7 +436,7 @@ export default function HomePage() {
               </div>
             </AnimatedElement>
 
-            {/* Card 3 — white with avatar + quote */}
+            {/* Card 3  white with avatar + quote */}
             <AnimatedElement direction="up" delay={300} className="bg-white rounded-3xl p-7 flex flex-col h-72">
               <div className="w-11 h-11 rounded-full overflow-hidden border-2 border-gray-100 mb-4 flex-shrink-0">
                 <Image
@@ -409,12 +448,12 @@ export default function HomePage() {
               <p className="text-gray-800 text-base font-semibold leading-snug flex-1">
                 We optimize financial connections based on <span className="text-red-600">performance</span>, not assumptions.
               </p>
-              <button 
-                onClick={handleGetStarted}
+              <a
+                href="/services#consultation"
                 className="bg-[#DC2626] text-white font-semibold text-sm px-5 py-2.5 rounded-full hover:bg-red-700 transition-all flex items-center gap-2 mt-4 hover:shadow-lg hover:shadow-red-500/30 w-max hover:-translate-y-0.5 active:translate-y-0"
               >
-                Join as Provider <span className="text-lg leading-none">→</span>
-              </button>
+                Book an appointment<span className="text-lg leading-none">→</span>
+              </a>
             </AnimatedElement>
 
           </div>
@@ -435,12 +474,12 @@ export default function HomePage() {
             </p>
           </AnimatedElement>
 
-          {/* Cards Grid — 3 Steps Flex Layout */}
+          {/* Cards Grid  3 Steps Flex Layout */}
           <div className="flex flex-col lg:flex-row gap-6">
 
             {/* Step 1 */}
             <AnimatedElement direction="up" delay={0} className="flex-1">
-              <div className="h-full bg-white rounded-[2rem] p-8 flex flex-col justify-between min-h-[340px] shadow-sm border border-gray-100 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+              <div className="h-full bg-white rounded-[2rem] p-8 flex flex-col justify-between min-h-[340px] shadow-lg shadow-gray-200/60 border border-gray-100 transition-all duration-300 hover:shadow-2xl hover:shadow-gray-300/60 hover:-translate-y-1">
                 <div className="flex justify-between items-start">
                   <span className="text-2xl font-bold text-gray-900">Step <span className="text-gray-400">01</span></span>
                   <div className="w-40 h-40 -mt-6 -mr-4 flex items-center justify-center">
@@ -450,7 +489,7 @@ export default function HomePage() {
                   </div>
                 </div>
                 <div className="mt-8">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-3">Apply Online</h3>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-3">Sign Up</h3>
                   <p className="text-sm text-gray-500 leading-relaxed">Complete a quick application with 12 questions about your business, either for deposits or funding needs.</p>
                 </div>
               </div>
@@ -468,15 +507,15 @@ export default function HomePage() {
                   </div>
                 </div>
                 <div className="mt-8">
-                  <h3 className="text-2xl font-bold text-white mb-3">Get Pre-Approved</h3>
-                  <p className="text-sm text-red-100 leading-relaxed max-w-sm">Connect directly with the bankers and other capital sources for your unique situation.</p>
+                  <h3 className="text-2xl font-bold text-white mb-3">Get Connected</h3>
+                  <p className="text-sm text-red-100 leading-relaxed max-w-sm">Connect directly with the financial providers and other capital sources for your unique situation.</p>
                 </div>
               </div>
             </AnimatedElement>
 
             {/* Step 3 */}
             <AnimatedElement direction="up" delay={300} className="flex-1">
-              <div className="h-full bg-white rounded-[2rem] p-8 flex flex-col justify-between min-h-[340px] shadow-sm border border-gray-100 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+              <div className="h-full bg-white rounded-[2rem] p-8 flex flex-col justify-between min-h-[340px] shadow-lg shadow-gray-200/60 border border-gray-100 transition-all duration-300 hover:shadow-2xl hover:shadow-gray-300/60 hover:-translate-y-1">
                 <div className="flex justify-between items-start">
                   <span className="text-2xl font-bold text-gray-900">Step <span className="text-gray-400">03</span></span>
                   <div className="w-40 h-40 -mt-6 -mr-4 flex items-center justify-center">
@@ -487,7 +526,7 @@ export default function HomePage() {
                 </div>
                 <div className="mt-8">
                   <h3 className="text-2xl font-bold text-gray-900 mb-3">Receive Funds</h3>
-                  <p className="text-sm text-gray-500 leading-relaxed">Receive funds, open a checking account, or establish a new banking relationship—faster and easier than ever before.</p>
+                  <p className="text-sm text-gray-500 leading-relaxed">Receive funds, open a checking account, or establish a new banking relationshipfaster and easier than ever before.</p>
                 </div>
               </div>
             </AnimatedElement>
@@ -580,8 +619,8 @@ export default function HomePage() {
                     </div>
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" className="w-16 h-16 text-white mx-auto" fill="currentColor" aria-hidden="true"><path d="M80 160c17.7 0 32 14.3 32 32l0 256c0 17.7-14.3 32-32 32l-48 0c-17.7 0-32-14.3-32-32L0 192c0-17.7 14.3-32 32-32l48 0zM270.6 16C297.9 16 320 38.1 320 65.4l0 4.2c0 6.8-1.3 13.6-3.8 19.9L288 160 448 160c26.5 0 48 21.5 48 48 0 19.7-11.9 36.6-28.9 44 17 7.4 28.9 24.3 28.9 44 0 23.4-16.8 42.9-39 47.1 4.4 7.3 7 15.8 7 24.9 0 22.2-15 40.8-35.4 46.3 2.2 5.5 3.4 11.5 3.4 17.7 0 26.5-21.5 48-48 48l-87.9 0c-36.3 0-71.6-12.4-99.9-35.1L184 435.2c-15.2-12.1-24-30.5-24-50l0-186.6c0-14.9 3.5-29.6 10.1-42.9L226.3 43.3C234.7 26.6 251.8 16 270.6 16z"/></svg>
                   </div>
-                  <h3 className="text-xl font-bold mb-3 text-white">Banker's Rating System</h3>
-                  <p className="text-sm leading-relaxed text-red-100">Rate and review bankers, ensuring accountability and excellent service standards.</p>
+                  <h3 className="text-xl font-bold mb-3 text-white">Financial Provider's Rating System</h3>
+                  <p className="text-sm leading-relaxed text-red-100">Rate and review financial providers, ensuring accountability and excellent service standards.</p>
                 </div>
               </AnimatedElement>
 
@@ -590,7 +629,7 @@ export default function HomePage() {
                   <div className="mb-6 mt-2">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" className="w-16 h-16 text-gray-900 mx-auto" fill="currentColor" aria-hidden="true"><path d="M271.9 20.2c-9.8-5.6-21.9-5.6-31.8 0l-224 128c-12.6 7.2-18.8 22-15.1 36S17.5 208 32 208l32 0 0 208 0 0-51.2 38.4C4.7 460.4 0 469.9 0 480 0 497.7 14.3 512 32 512l448 0c17.7 0 32-14.3 32-32 0-10.1-4.7-19.6-12.8-25.6l-51.2-38.4 0-208 32 0c14.5 0 27.2-9.8 30.9-23.8s-2.5-28.8-15.1-36l-224-128zM400 208l0 208-64 0 0-208 64 0zm-112 0l0 208-64 0 0-208 64 0zm-112 0l0 208-64 0 0-208 64 0zM256 96a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>
                   </div>
-                  <h3 className="text-xl font-bold mb-3 text-gray-900">Industry Expert Bankers</h3>
+                  <h3 className="text-xl font-bold mb-3 text-gray-900">Industry Expert Financial Providers</h3>
                   <p className="text-sm leading-relaxed text-gray-500">Get connected with the best banking professionals in your industry.</p>
                 </div>
               </AnimatedElement>
@@ -615,7 +654,7 @@ export default function HomePage() {
                   <div className="mb-6 mt-2">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-16 h-16 text-gray-900 mx-auto" fill="currentColor" aria-hidden="true"><path d="M96 0C60.7 0 32 28.7 32 64l0 384c0 35.3 28.7 64 64 64l180 0c-22.7-31.5-36-70.2-36-112 0-100.6 77.4-183.2 176-191.3l0-38.1c0-17-6.7-33.3-18.7-45.3L290.7 18.7C278.7 6.7 262.5 0 245.5 0L96 0zM357.5 176L264 176c-13.3 0-24-10.7-24-24L240 58.5 357.5 176zM576 400a144 144 0 1 0 -288 0 144 144 0 1 0 288 0zm-86.6-60.9c7.1 5.2 8.7 15.2 3.5 22.3l-64 88c-2.8 3.8-7 6.2-11.7 6.5s-9.3-1.3-12.6-4.6l-40-40c-6.2-6.2-6.2-16.4 0-22.6s16.4-6.2 22.6 0l26.8 26.8 53-72.9c5.2-7.1 15.2-8.7 22.4-3.5z"/></svg>
                   </div>
-                  <h3 className="text-xl font-bold mb-3 text-gray-900">Personalized & Fast Approvals</h3>
+                  <h3 className="text-xl font-bold mb-3 text-gray-900">Affordable & Sustainable</h3>
                   <p className="text-sm leading-relaxed text-gray-500">Once connected, get pre-approved and funded for short-term needs and long-term success.</p>
                 </div>
               </AnimatedElement>
@@ -625,8 +664,8 @@ export default function HomePage() {
                   <div className="mb-6 mt-2">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" className="w-16 h-16 text-white mx-auto" fill="currentColor" aria-hidden="true"><path d="M30.7 72.3C37.6 48.4 59.5 32 84.4 32l344 0c24.9 0 46.8 16.4 53.8 40.3l23.4 80.2c12.8 43.7-20.1 87.5-65.6 87.5-26.3 0-49.4-14.9-60.8-37.1-11.6 21.9-34.6 37.1-61.4 37.1-26.6 0-49.7-15-61.3-37-11.6 22-34.7 37-61.3 37-26.8 0-49.8-15.1-61.4-37.1-11.4 22.1-34.5 37.1-60.8 37.1-45.6 0-78.4-43.7-65.6-87.5L30.7 72.3zM96.4 352l320 0 0-66.4c7.6 1.6 15.5 2.4 23.5 2.4 14.3 0 28-2.6 40.5-7.2l0 151.2c0 26.5-21.5 48-48 48l-352 0c-26.5 0-48-21.5-48-48l0-151.2c12.5 4.6 26.1 7.2 40.5 7.2 8.1 0 15.9-.8 23.5-2.4l0 66.4z"/></svg>
                   </div>
-                  <h3 className="text-xl font-bold mb-3 text-white">Your Business, Your Banker, Your Best Rate!</h3>
-                  <p className="text-sm leading-relaxed text-red-100">We put you in control matched with the right banker for your specific goals.</p>
+                  <h3 className="text-xl font-bold mb-3 text-white">Your Business, Your Financial Provider, Your Rate!</h3>
+                  <p className="text-sm leading-relaxed text-red-100">We put you in control matched with the right financial provider for your specific goals.</p>
                 </div>
               </AnimatedElement>
 
@@ -636,7 +675,7 @@ export default function HomePage() {
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-16 h-16 text-gray-900 mx-auto" fill="currentColor" aria-hidden="true"><path d="M268.9 85.2L152.3 214.8c-4.6 5.1-4.4 13 .5 17.9 30.5 30.5 80 30.5 110.5 0l31.8-31.8c4.2-4.2 9.5-6.5 14.9-6.9 6.8-.6 13.8 1.7 19 6.9L505.6 376 576 320 576 32 464 96 440.2 80.1C424.4 69.6 405.9 64 386.9 64l-70.4 0c-1.1 0-2.3 0-3.4 .1-16.9 .9-32.8 8.5-44.2 21.1zM116.6 182.7L223.4 64 183.8 64c-25.5 0-49.9 10.1-67.9 28.1L112 96 0 32 0 320 156.4 450.3c23 19.2 52 29.7 81.9 29.7l15.7 0-7-7c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l41 41 9 0c19.1 0 37.8-4.3 54.8-12.3L359 441c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l32 32 17.5-17.5c8.9-8.9 11.5-21.8 7.6-33.1l-137.9-136.8-14.9 14.9c-49.3 49.3-129.1 49.3-178.4 0-23-23-23.9-59.9-2.2-84z"/></svg>
                   </div>
                   <h3 className="text-xl font-bold mb-3 text-gray-900">Trusted Banking Match</h3>
-                  <p className="text-sm leading-relaxed text-gray-500">Get matched with bankers who understand your goals, industry, and funding needs.</p>
+                  <p className="text-sm leading-relaxed text-gray-500">Get matched with financial providers who understand your goals, industry, and funding needs.</p>
                 </div>
               </AnimatedElement>
 
@@ -664,7 +703,7 @@ export default function HomePage() {
                 name: "Maria Gonzalez",
                 role: "Owner, La Mesa Cocina",
                 type: "Restaurant",
-                quote: "GeeGoals matched us with a banker who actually understood the restaurant business. Within two weeks we had a line of credit that helped us expand to a second location. I never thought it could be this fast.",
+                quote: "GeeGoals matched us with a financial provider who actually understood the restaurant business. Within two weeks we had a line of credit that helped us expand to a second location. I never thought it could be this fast.",
                 color: "bg-orange-500"
               },
               {
@@ -678,7 +717,7 @@ export default function HomePage() {
                 name: "Alicia Torres",
                 role: "CEO, Stackly Inc.",
                 type: "Tech Startup",
-                quote: "We needed fast bridge financing between funding rounds. GeeGoals had us talking to three qualified bankers within 48 hours. It's the best-kept secret for startups navigating business banking.",
+                quote: "We needed fast bridge financing between funding rounds. GeeGoals had us talking to three qualified financial providers within 48 hours. It's the best-kept secret for startups navigating business banking.",
                 color: "bg-blue-500"
               }
             ].map((testimonial, i) => (
@@ -773,7 +812,7 @@ export default function HomePage() {
                 Start Growing Your Business Today
               </h2>
               <p className="text-lg text-white/70 mb-8 leading-relaxed">
-                Don't let financial hurdles hold you back. Connect with trusted bankers and unlock the funding your business deserves.
+                Don't let financial hurdles hold you back. Connect with trusted financial providers and unlock the funding your business deserves.
               </p>
               <div className="flex items-center gap-4 text-white/80">
                 <CheckCircle2 className="h-6 w-6 text-primary" />
@@ -788,8 +827,8 @@ export default function HomePage() {
             <AnimatedElement direction="right">
               <Card className="bg-white border-0 shadow-2xl rounded-3xl overflow-hidden">
                 <div className="bg-primary p-8 text-center">
-                  <h3 className="text-2xl font-bold text-white mb-2">Connect with a Banker Today</h3>
-                  <p className="text-white/80 text-sm">Get matched with a financial expert in minutes — no fees, no hassle.</p>
+                  <h3 className="text-2xl font-bold text-white mb-2">Connect with a Financial Provider Today</h3>
+                  <p className="text-white/80 text-sm">Get matched with a financial expert in minutes  no fees, no hassle.</p>
                 </div>
                 <CardContent className="p-8">
                   <form onSubmit={handleFormSubmit} className="space-y-5">

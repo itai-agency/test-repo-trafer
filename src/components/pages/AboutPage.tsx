@@ -119,7 +119,7 @@ export default function AboutPage() {
             className={`text-white/40 text-lg mt-10 tracking-wider uppercase ${heroItem(0)}`}
             style={heroItemStyle(900)}
           >
-            Yosmel Gutierrez — Founder, GeeGoals
+            Yosmel Gutierrez  Founder, GeeGoals
           </p>
         </div>
 
@@ -175,14 +175,14 @@ export default function AboutPage() {
                 <p className="text-gray-600 text-lg leading-relaxed mb-6">
                   I came to the United States from Cuba with nothing but ambition and a deep belief
                   that hard work could build a better life. Like millions of immigrants before me, I
-                  learned quickly that the American Dream is real — but it is not equally accessible
+                  learned quickly that the American Dream is real  but it is not equally accessible
                   to everyone.
                 </p>
                 <p className="text-gray-600 text-lg leading-relaxed mb-6">
                   My first lesson came the hard way. Wells Fargo opened an account for me without
                   properly explaining how fees worked. Within a short time, my account was $5 in the
                   negative, and I had no money to fix it. No one called to help. No one explained my
-                  options. I was simply another face they looked past — another "alien."
+                  options. I was simply another face they looked past  another "alien."
                 </p>
                 <p className="text-gray-600 text-lg leading-relaxed mb-8">
                   Even six years later, with the credit score and income to qualify, lenders still
@@ -194,7 +194,7 @@ export default function AboutPage() {
               <AnimatedElement delay={150}>
                 <blockquote className="border-l-4 border-red-600 pl-6 py-2 mb-8">
                   <p className="text-2xl font-bold text-gray-900 leading-snug italic">
-                    "That banker did not just help me get funded. He showed me what was possible when
+                    "That financial provider did not just help me get funded. He showed me what was possible when
                     someone in the financial system actually cares."
                   </p>
                 </blockquote>
@@ -202,7 +202,7 @@ export default function AboutPage() {
 
               <AnimatedElement delay={200}>
                 <p className="text-gray-600 text-lg leading-relaxed">
-                  Then I met a banker from School First Federal Credit Union who did something no one
+                  Then I met a financial provider from School First Federal Credit Union who did something no one
                   had done before: he sat down with me, explained the system, showed me my options,
                   and treated me like a client worth investing in. That one relationship changed
                   everything. And that is exactly why I built GeeGoals.
@@ -242,7 +242,7 @@ export default function AboutPage() {
 
           <div className="grid md:grid-cols-2 gap-8">
             <AnimatedElement delay={100}>
-              <div className="bg-white rounded-3xl p-8 h-full">
+              <div className="bg-white rounded-3xl p-8 h-full shadow-lg shadow-gray-200/60">
                 <p className="text-gray-600 text-lg leading-relaxed mb-6">
                   The American Dream runs on one of the most powerful financial systems in the world.
                   At its foundation is a single concept: <strong className="text-gray-900">Lending.</strong> From credit
@@ -250,7 +250,7 @@ export default function AboutPage() {
                   from those who have it to those who can put it to productive use.
                 </p>
                 <p className="text-gray-600 text-lg leading-relaxed">
-                  For some, this understanding comes naturally. They grew up surrounded by it — the
+                  For some, this understanding comes naturally. They grew up surrounded by it  the
                   education, the mentors, the networks, the generational resources to master the
                   strategic use of debt.
                 </p>
@@ -266,7 +266,7 @@ export default function AboutPage() {
                 <p className="text-red-100 text-lg leading-relaxed mb-6">
                   Every successful entrepreneur who knows how to acquire and use capital has one
                   thing in common: <strong className="text-white">strong financial relationships.</strong> Not transactional
-                  ones or predatory ones — built on trust, respect, education, and long-term alignment.
+                  ones or predatory ones  built on trust, respect, education, and long-term alignment.
                 </p>
                 <p className="text-white font-semibold text-lg">
                   Not all of us come from generational wealth. And that is okay.
@@ -298,7 +298,7 @@ export default function AboutPage() {
               {
                 number: '01',
                 title: 'Get Connected',
-                description: 'With banking and lending professionals who understand your industry — local bankers who treat you like a client worth investing in.',
+                description: 'With banking and lending professionals who understand your industry  local financial providers who treat you like a client worth investing in.',
                 icon: (
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-10 h-10 text-white mx-auto" fill="currentColor" aria-hidden="true">
                     <path d="M268.9 85.2L152.3 214.8c-4.6 5.1-4.4 13 .5 17.9 30.5 30.5 80 30.5 110.5 0l31.8-31.8c4.2-4.2 9.5-6.5 14.9-6.9 6.8-.6 13.8 1.7 19 6.9L505.6 376 576 320 576 32 464 96 440.2 80.1C424.4 69.6 405.9 64 386.9 64l-70.4 0c-1.1 0-2.3 0-3.4 .1-16.9 .9-32.8 8.5-44.2 21.1zM116.6 182.7L223.4 64 183.8 64c-25.5 0-49.9 10.1-67.9 28.1L112 96 0 32 0 320 156.4 450.3c23 19.2 52 29.7 81.9 29.7l15.7 0-7-7c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l41 41 9 0c19.1 0 37.8-4.3 54.8-12.3L359 441c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l32 32 17.5-17.5c8.9-8.9 11.5-21.8 7.6-33.1l-137.9-136.8-14.9 14.9c-49.3 49.3-129.1 49.3-178.4 0-23-23-23.9-59.9-2.2-84z" />
@@ -309,7 +309,7 @@ export default function AboutPage() {
               {
                 number: '02',
                 title: 'Get Banked',
-                description: 'With local banks, regional banks, credit unions, and CDFIs — institutions that see you as a long-term partner, not a transaction.',
+                description: 'With local banks, regional banks, credit unions, and CDFIs  institutions that see you as a long-term partner, not a transaction.',
                 icon: (
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" className="w-10 h-10 text-gray-900 mx-auto" fill="currentColor" aria-hidden="true">
                     <path d="M271.9 20.2c-9.8-5.6-21.9-5.6-31.8 0l-224 128c-12.6 7.2-18.8 22-15.1 36S17.5 208 32 208l32 0 0 208 0 0-51.2 38.4C4.7 460.4 0 469.9 0 480 0 497.7 14.3 512 32 512l448 0c17.7 0 32-14.3 32-32 0-10.1-4.7-19.6-12.8-25.6l-51.2-38.4 0-208 32 0c14.5 0 27.2-9.8 30.9-23.8s-2.5-28.8-15.1-36l-224-128zM400 208l0 208-64 0 0-208 64 0zm-112 0l0 208-64 0 0-208 64 0zm-112 0l0 208-64 0 0-208 64 0zM256 96a32 32 0 1 1 0 64 32 32 0 1 1 0-64z" />
@@ -320,7 +320,7 @@ export default function AboutPage() {
               {
                 number: '03',
                 title: 'Get Funded',
-                description: 'With higher loan approvals, competitive rates, and transparent terms — guided by a Licensed Commercial Loan Broker and Certified Credit Analyst.',
+                description: 'With higher loan approvals, competitive rates, and transparent terms  guided by a Licensed Commercial Loan Broker and Certified Credit Analyst.',
                 icon: (
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-10 h-10 text-white mx-auto" fill="currentColor" aria-hidden="true">
                     <path d="M288-16c-13.3 0-24 10.7-24 24l0 12-1.8 0c-36.6 0-66.2 29.7-66.2 66.2 0 33.4 24.9 61.6 58 65.7l61 7.6c5.1 .6 9 5 9 10.2 0 5.7-4.6 10.2-10.2 10.2L240 180c-15.5 0-28 12.5-28 28s12.5 28 28 28l24 0 0 12c0 13.3 10.7 24 24 24s24-10.7 24-24l0-12 1.8 0c36.6 0 66.2-29.7 66.2-66.2 0-33.4-24.9-61.6-58-65.7l-61-7.6c-5.1-.6-9-5-9-10.2 0-5.7 4.6-10.2 10.2-10.2L328 76c15.5 0 28-12.5 28-28s-12.5-28-28-28l-16 0 0-12c0-13.3-10.7-24-24-24zM109.3 341.5L66.7 384 32 384c-17.7 0-32 14.3-32 32l0 64c0 17.7 14.3 32 32 32l320.5 0c29 0 57.3-9.3 80.7-26.5l126.6-93.3c17.8-13.1 21.6-38.1 8.5-55.9s-38.1-21.6-55.9-8.5L392.6 416 280 416c-13.3 0-24-10.7-24-24s10.7-24 24-24l72 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-152.2 0c-33.9 0-66.5 13.5-90.5 37.5z" />
@@ -330,7 +330,7 @@ export default function AboutPage() {
               },
             ].map((card, i) => (
               <AnimatedElement key={i} direction="up" delay={i * 120}>
-                <div className={`h-full rounded-3xl p-10 flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${card.red ? 'bg-red-600 hover:shadow-red-200' : 'bg-gray-50 border border-gray-100 hover:shadow-gray-200'}`}>
+                <div className={`h-full rounded-3xl p-10 flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${card.red ? 'bg-red-600 hover:shadow-red-200' : 'bg-gray-50 border border-gray-100 shadow-lg shadow-gray-200/60 hover:shadow-2xl hover:shadow-gray-300/60'}`}>
                   <div className="mb-6">
                     <span className={`text-xs font-bold uppercase tracking-widest ${card.red ? 'text-red-200' : 'text-gray-400'}`}>{card.number}</span>
                     <div className="mt-4">{card.icon}</div>
@@ -359,11 +359,11 @@ export default function AboutPage() {
                 Main Street Is the<br />Only Street That Matters.
               </h2>
               <p className="text-white/60 text-lg leading-relaxed mb-6">
-                Today, GeeGoals connects small businesses with the right bankers. But our vision is much larger.
+                Today, GeeGoals connects small businesses with the right financial providers. But our vision is much larger.
               </p>
               <p className="text-white/60 text-lg leading-relaxed">
-                We are building toward a world where a profitable small business anywhere in the world —
-                regardless of the founder's background — can access the capital it needs to grow, expand,
+                We are building toward a world where a profitable small business anywhere in the world 
+                regardless of the founder's background  can access the capital it needs to grow, expand,
                 and create opportunity in its community.
               </p>
             </AnimatedElement>
@@ -375,7 +375,7 @@ export default function AboutPage() {
                 </p>
                 <div className="w-full h-px bg-white/10 mb-8" />
                 <p className="text-white/60 text-base leading-relaxed">
-                  We are building the infrastructure to make that a reality — one relationship,
+                  We are building the infrastructure to make that a reality  one relationship,
                   one loan, one business at a time.
                 </p>
               </div>
@@ -400,7 +400,7 @@ export default function AboutPage() {
               { icon: <TrendingUp className="w-8 h-8 text-red-600" />, value: 'Prosperity', desc: 'For all who need it, through a strong and fair financial system.' },
             ].map((v, i) => (
               <AnimatedElement key={i} direction="up" delay={i * 100}>
-                <div className="h-full bg-gray-50 border border-gray-100 rounded-3xl p-8 flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-red-100">
+                <div className="h-full bg-gray-50 border border-gray-100 shadow-lg shadow-gray-200/60 rounded-3xl p-8 flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-gray-300/60 hover:border-red-100">
                   <div className="w-14 h-14 rounded-2xl bg-red-50 flex items-center justify-center mb-5">
                     {v.icon}
                   </div>
@@ -428,7 +428,7 @@ export default function AboutPage() {
                 <h3 className="text-2xl font-bold text-white mt-3 mb-4">Our Vision</h3>
                 <p className="text-white/60 text-lg leading-relaxed">
                   Creating a world where small business owners, regardless of background, can access
-                  sustainable debt to build sustainable and profitable businesses anywhere — and grow
+                  sustainable debt to build sustainable and profitable businesses anywhere  and grow
                   into international entrepreneurs.
                 </p>
               </div>
@@ -439,7 +439,7 @@ export default function AboutPage() {
                 <h3 className="text-2xl font-bold text-white mt-3 mb-4">Our Mission</h3>
                 <p className="text-red-100 text-lg leading-relaxed">
                   Provide small businesses around the world with fair and personalized access to
-                  sustainable debt, banking, and honest financial education — so they can build
+                  sustainable debt, banking, and honest financial education  so they can build
                   sustainable economic opportunities that enable long-term growth.
                 </p>
               </div>
@@ -481,7 +481,7 @@ export default function AboutPage() {
                 <div className="mt-6 space-y-2">
                   {[
                     'Certified Commercial Banking Credit Analyst',
-                    'Licensed Commercial Loan Broker — California',
+                    'Licensed Commercial Loan Broker  California',
                     'CFA Level 1 Candidate (CFA Institute)',
                     'First Lendio Franchise Owner in Company History',
                   ].map((cred, i) => (
@@ -500,7 +500,7 @@ export default function AboutPage() {
                 <p className="text-gray-600 text-lg leading-relaxed mb-6">
                   Yosmel built his career at the intersection of small business lending and financial
                   technology. He began at Lendio, where he became the <strong className="text-gray-900">first employee in the
-                  company's history to own a franchise</strong> — a milestone that reflected both his
+                  company's history to own a franchise</strong>  a milestone that reflected both his
                   entrepreneurial drive and his deep commitment to helping small businesses access capital.
                 </p>
                 <p className="text-gray-600 text-lg leading-relaxed mb-6">
@@ -510,7 +510,7 @@ export default function AboutPage() {
                   Loan Broker in California, currently working towards his CFA Level 1.
                 </p>
                 <p className="text-gray-600 text-lg leading-relaxed mb-8">
-                  He is bilingual in English and Spanish — a bridge between two worlds that too often
+                  He is bilingual in English and Spanish  a bridge between two worlds that too often
                   operate separately. Outside of GeeGoals, Yosmel volunteers at Pathways of Hope, a
                   local food bank in Southern California, and is an active Judo practitioner.
                 </p>
@@ -540,7 +540,7 @@ export default function AboutPage() {
           }} />
         <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
           <AnimatedElement>
-            <p className="text-white/30 text-sm uppercase tracking-widest mb-8">Yosmel Gutierrez — GeeGoals</p>
+            <p className="text-white/30 text-sm uppercase tracking-widest mb-8">Yosmel Gutierrez  GeeGoals</p>
             <blockquote className="text-white text-2xl md:text-3xl font-light leading-relaxed italic mb-10">
               "I don't believe the world needs saving. I believe people in certain parts of the world
               need better education, fewer barriers, and a real vision for prosperity on their own terms.

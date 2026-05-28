@@ -4,8 +4,10 @@ import { ScrollToTop } from '@/lib/scroll-to-top';
 import ErrorPage from '@/integrations/errorHandlers/ErrorPage';
 import HomePage from '@/components/pages/HomePage';
 import AboutPage from '@/components/pages/AboutPage';
+import ServicesPage from '@/components/pages/ServicesPage';
 import BlogPage from '@/components/pages/BlogPage';
 import BlogPostPage from '@/components/pages/BlogPostPage';
+import FinancialProvidersPage from '@/components/pages/FinancialProvidersPage';
 
 // Layout component that includes ScrollToTop
 function Layout() {
@@ -36,6 +38,16 @@ const routes: any[] = [
         routeMetadata: {
           pageIdentifier: 'about',
         },
+      },
+      {
+        path: "services",
+        element: <ServicesPage />,
+        routeMetadata: { pageIdentifier: 'services' },
+      },
+      {
+        path: "financial-providers",
+        element: <FinancialProvidersPage />,
+        routeMetadata: { pageIdentifier: 'financial-providers' },
       },
       {
         path: "blog",
