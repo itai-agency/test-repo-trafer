@@ -147,7 +147,7 @@ export default function FinancialProvidersPage() {
               <div style={heroStyle(150)}>
                 <h1 className="font-bold text-white leading-[1.05] tracking-tight mb-6">
                   <span className="block text-5xl md:text-6xl lg:text-7xl">Be Where</span>
-                  <span className="block text-5xl md:text-6xl lg:text-7xl">Small Businesses</span>
+                  <span className="block text-5xl md:text-6xl lg:text-7xl text-white/40">Small Businesses</span>
                   <span className="block text-5xl md:text-6xl lg:text-7xl text-red-500 mt-1">Start Their</span>
                   <span className="block text-5xl md:text-6xl lg:text-7xl">Banking Journey</span>
                 </h1>
@@ -225,7 +225,7 @@ export default function FinancialProvidersPage() {
               <AnimatedElement key={i} direction="up" delay={i * 80}>
                 <div className="h-full rounded-[2rem] p-8 flex flex-col items-center text-center bg-white border border-gray-100 shadow-lg shadow-gray-200/60 hover:shadow-2xl hover:shadow-gray-300/60 hover:-translate-y-1 transition-all duration-300">
                   <div className="mb-6 mt-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox={viewBox} className="w-16 h-16 text-gray-900 mx-auto" fill="currentColor" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox={viewBox} className="w-16 h-16 text-red-600 mx-auto" fill="currentColor" aria-hidden="true">
                       <path d={path} />
                     </svg>
                   </div>

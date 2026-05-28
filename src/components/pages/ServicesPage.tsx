@@ -350,10 +350,10 @@ export default function ServicesPage() {
             </div>
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.05] mb-8" style={heroItem(120)}>
               Become a Business<br />
-              <span className="text-red-500">Banks Want to</span><br />
-              Lend To
+              <span className="text-white/40">Banks Want to</span><br />
+              <span className="text-red-500">Lend To</span>
             </h1>
-            <p className="text-white/60 text-lg md:text-xl leading-relaxed max-w-2xl mb-10" style={heroItem(240)}>
+            <p className="text-white/60 text-base md:text-lg font-normal leading-relaxed max-w-2xl mb-10" style={heroItem(240)}>
               Growth depends on structure, not just access to capital. Better structure creates better lending opportunities. That's why we believe small businesses deserve financial partners who understand their industry, operational realities, and long-term goals.
             </p>
             <div style={heroItem(360)}>

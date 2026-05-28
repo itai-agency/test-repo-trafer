@@ -1,7 +1,7 @@
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Star, Lightbulb, TrendingUp, Users } from 'lucide-react';
+import { ArrowRight, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 /* ─── Scroll-triggered animation wrapper ─────────────────────────────────── */
@@ -394,15 +394,47 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { icon: <Users className="w-8 h-8 text-red-600" />, value: 'Respect', desc: 'Every entrepreneur deserves to be treated with dignity.' },
-              { icon: <Star className="w-8 h-8 text-red-600" />, value: 'Excellence', desc: 'We hold ourselves and our partners to the highest standard.' },
-              { icon: <Lightbulb className="w-8 h-8 text-red-600" />, value: 'Innovation', desc: 'We find better ways to solve old problems.' },
-              { icon: <TrendingUp className="w-8 h-8 text-red-600" />, value: 'Prosperity', desc: 'For all who need it, through a strong and fair financial system.' },
+              {
+                svg: (
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" className="w-16 h-16 text-red-600 mx-auto" fill="currentColor" aria-hidden="true">
+                    <path d="M144 160A80 80 0 1 0 144 0a80 80 0 1 0 0 160zm368 0A80 80 0 1 0 512 0a80 80 0 1 0 0 160zM0 298.7C0 310.4 9.6 320 21.3 320H234.7c.2 0 .4 0 .7 0c-26.6-23.5-43.3-57.8-43.3-96c0-7.6 .7-15 1.9-22.3c-13.6-6.3-28.7-9.7-44.6-9.7H106.7C47.8 192 0 239.8 0 298.7zM320 320c24 0 45.9-8.8 62.7-23.3c2.5-2.3 4.8-4.7 7-7.2c15.7-19.1 25.2-43.7 25.2-70.5c0-61.9-50.1-112-112-112s-112 50.1-112 112c0 26.8 9.5 51.4 25.2 70.5c2.1 2.5 4.5 4.9 7 7.2C239.1 311.2 264 320 320 320zm22.7 32H297.3C220.8 352 159.3 411.1 155 485.3c-.3 4.5 1.2 8.9 4.2 12.2s7.2 5.5 11.8 5.5H469c4.6 0 8.9-2.2 11.8-5.5s4.5-7.7 4.2-12.2C481.7 411.1 419.2 352 342.7 352zM405.3 192c-15.9 0-31 3.4-44.6 9.7c1.3 7.2 1.9 14.7 1.9 22.3c0 38.2-16.8 72.5-43.3 96c.2 0 .4 0 .7 0H618.7c11.8 0 21.3-9.6 21.3-21.3C640 239.8 592.2 192 533.3 192H405.3z" />
+                  </svg>
+                ),
+                value: 'Respect',
+                desc: 'Every entrepreneur deserves to be treated with dignity.',
+              },
+              {
+                svg: (
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-16 h-16 text-red-600 mx-auto" fill="currentColor" aria-hidden="true">
+                    <path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z" />
+                  </svg>
+                ),
+                value: 'Excellence',
+                desc: 'We hold ourselves and our partners to the highest standard.',
+              },
+              {
+                svg: (
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" className="w-16 h-16 text-red-600 mx-auto" fill="currentColor" aria-hidden="true">
+                    <path d="M272 384c9.6-31.9 29.5-59.1 49.2-86.2c0 0 0 0 0 0c5.2-7.1 10.4-14.2 15.4-21.4c19.8-28.5 31.4-63 31.4-100.3C368 78.8 289.2 0 192 0S16 78.8 16 176c0 37.3 11.6 71.9 31.4 100.3c5 7.2 10.2 14.3 15.4 21.4c0 0 0 0 0 0c19.8 27.1 39.7 54.4 49.2 86.2H272zM192 512c44.2 0 80-35.8 80-80V416H112v16c0 44.2 35.8 80 80 80zM112 176c0 8.8-7.2 16-16 16s-16-7.2-16-16c0-61.9 50.1-112 112-112c8.8 0 16 7.2 16 16s-7.2 16-16 16c-44.2 0-80 35.8-80 80z" />
+                  </svg>
+                ),
+                value: 'Innovation',
+                desc: 'We find better ways to solve old problems.',
+              },
+              {
+                svg: (
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-16 h-16 text-red-600 mx-auto" fill="currentColor" aria-hidden="true">
+                    <path d="M384 160c-17.7 0-32-14.3-32-32s14.3-32 32-32l160 0c17.7 0 32 14.3 32 32l0 160c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-82.7L342.6 374.6c-12.5 12.5-32.8 12.5-45.3 0L192 269.3 54.6 406.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l160-160c12.5-12.5 32.8-12.5 45.3 0L320 306.7 466.7 160 384 160z" />
+                  </svg>
+                ),
+                value: 'Prosperity',
+                desc: 'For all who need it, through a strong and fair financial system.',
+              },
             ].map((v, i) => (
               <AnimatedElement key={i} direction="up" delay={i * 100}>
-                <div className="h-full bg-gray-50 border border-gray-100 shadow-lg shadow-gray-200/60 rounded-3xl p-8 flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-gray-300/60 hover:border-red-100">
-                  <div className="w-14 h-14 rounded-2xl bg-red-50 flex items-center justify-center mb-5">
-                    {v.icon}
+                <div className="h-full bg-gray-50 border border-gray-100 shadow-lg shadow-gray-200/60 rounded-3xl p-8 flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-gray-300/60 hover:border-red-100">
+                  <div className="mb-6">
+                    {v.svg}
                   </div>
                   <h3 className="text-xl font-bold text-gray-900 mb-2">{v.value}</h3>
                   <p className="text-gray-500 text-sm leading-relaxed">{v.desc}</p>
