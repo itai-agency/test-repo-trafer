@@ -485,7 +485,7 @@ export default function ServicesPage() {
               <div className="h-full bg-white rounded-3xl overflow-hidden shadow-lg shadow-gray-200/60 hover:shadow-2xl hover:shadow-gray-300/60 hover:-translate-y-1 transition-all duration-300 flex flex-col">
                 {/* Dark photo area with gradient name overlay */}
                 <div className="relative bg-[#0C0C0C] h-72 flex items-end justify-center overflow-hidden">
-                  <img src="/images/profile-yosmel.png" alt="Yosmel Gutierrez" className="h-full w-auto object-contain object-bottom" />
+                  <Image src="/images/profile-yosmel.png" alt="Yosmel Gutierrez" className="h-full w-auto object-contain object-bottom" />
                   <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-6 pb-5 pt-16">
                     <p className="text-white font-bold text-lg leading-tight">Yosmel Gutierrez</p>
                     <p className="text-white/60 text-sm mt-0.5">Founder · Licensed Loan Broker, CA</p>
@@ -524,7 +524,7 @@ export default function ServicesPage() {
               <div className="h-full bg-white rounded-3xl overflow-hidden shadow-lg shadow-gray-200/60 hover:shadow-2xl hover:shadow-gray-300/60 hover:-translate-y-1 transition-all duration-300 flex flex-col">
                 {/* Dark photo area with gradient name overlay */}
                 <div className="relative bg-[#0C0C0C] h-72 flex items-end justify-center overflow-hidden">
-                  <img src="/images/Marcus Shields, Strategic Banking Ally-Photoroom.png" alt="Marcus Shields" className="h-full w-auto object-contain object-bottom" />
+                  <Image src="/images/Marcus Shields, Strategic Banking Ally-Photoroom.png" alt="Marcus Shields" className="h-full w-auto object-contain object-bottom" />
                   <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-6 pb-5 pt-16">
                     <p className="text-white font-bold text-lg leading-tight">Marcus Shields</p>
                     <p className="text-white/60 text-sm mt-0.5">Loan Consultant · US Navy Veteran</p>

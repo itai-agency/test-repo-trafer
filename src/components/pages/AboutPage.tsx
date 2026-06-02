@@ -3,6 +3,7 @@ import Footer from '@/components/Footer';
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { Image } from '@/components/ui/image';
 
 /* ─── Scroll-triggered animation wrapper ─────────────────────────────────── */
 const AnimatedElement: React.FC<{
@@ -142,11 +143,7 @@ export default function AboutPage() {
             <AnimatedElement direction="left" className="lg:col-span-4">
               <div className="relative">
                 <div className="rounded-3xl overflow-hidden bg-gray-100 aspect-[3/4]">
-                  <img
-                    src="/images/profile-yosmel.png"
-                    alt="Yosmel Gutierrez"
-                    className="w-full h-full object-cover object-top"
-                  />
+                  <Image src="/images/profile-yosmel.png" alt="Yosmel Gutierrez" className="w-full h-full object-cover object-top" />
                 </div>
                 {/* Name card */}
                 <div className="absolute -bottom-6 -right-4 bg-white rounded-2xl shadow-xl p-5 border border-gray-100">
@@ -493,7 +490,7 @@ export default function AboutPage() {
             <AnimatedElement direction="left" className="lg:col-span-4">
               <div className="bg-gray-50 rounded-3xl p-8 border border-gray-100">
                 <div className="w-20 h-20 rounded-2xl overflow-hidden mb-6 border-2 border-gray-200">
-                  <img src="/images/profile-yosmel.png" alt="Yosmel" className="w-full h-full object-cover object-top" />
+                  <Image src="/images/profile-yosmel.png" alt="Yosmel" className="w-full h-full object-cover object-top" />
                 </div>
                 <p className="text-gray-400 text-xs uppercase tracking-widest mb-1">Founder</p>
                 <h3 className="text-2xl font-bold text-gray-900 mb-1">Yosmel Gutierrez</h3>

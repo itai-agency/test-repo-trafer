@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useState } from 'react';
+import { Image } from '@/components/ui/image';
 
 export default function Footer() {
   const [email, setEmail] = useState('');
@@ -20,11 +21,7 @@ export default function Footer() {
           {/* Logo + tagline */}
           <div>
             <Link to="/" className="inline-flex mb-5 hover:opacity-80 transition-opacity">
-              <img
-                src="/images/GeeGoals-LO-FF Transparent.png"
-                alt="GeeGoals"
-                className="w-48 h-auto"
-              />
+              <Image src="/images/GeeGoals-LO-FF Transparent.png" alt="GeeGoals" className="w-48 h-auto" />
             </Link>
             <p className="text-gray-500 text-sm leading-relaxed">
               Empowering <span className="text-red-600">small</span> businesses and digital

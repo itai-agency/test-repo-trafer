@@ -579,18 +579,18 @@ export default function HomePage() {
 
         <div className="gg-slider">
           <div className="gg-slide-track">
-            <div className="gg-slide"><img src="/images/hanmibank-logo.png" alt="Hanmi Bank" /></div>
-            <div className="gg-slide"><img src="/images/TMC-logo.png" alt="TMC Community Capital" /></div>
-            <div className="gg-slide"><img src="/images/EAGLE-logo.png" alt="Eagle Community Credit Union" /></div>
-            <div className="gg-slide"><img src="/images/hanmibank-logo.png" alt="Hanmi Bank" /></div>
-            <div className="gg-slide"><img src="/images/TMC-logo.png" alt="TMC Community Capital" /></div>
-            <div className="gg-slide"><img src="/images/EAGLE-logo.png" alt="Eagle Community Credit Union" /></div>
-            <div className="gg-slide"><img src="/images/hanmibank-logo.png" alt="Hanmi Bank" /></div>
-            <div className="gg-slide"><img src="/images/TMC-logo.png" alt="TMC Community Capital" /></div>
-            <div className="gg-slide"><img src="/images/EAGLE-logo.png" alt="Eagle Community Credit Union" /></div>
-            <div className="gg-slide"><img src="/images/hanmibank-logo.png" alt="Hanmi Bank" /></div>
-            <div className="gg-slide"><img src="/images/TMC-logo.png" alt="TMC Community Capital" /></div>
-            <div className="gg-slide"><img src="/images/EAGLE-logo.png" alt="Eagle Community Credit Union" /></div>
+            <div className="gg-slide"><Image src="/images/hanmibank-logo.png" alt="Hanmi Bank" /></div>
+            <div className="gg-slide"><Image src="/images/TMC-logo.png" alt="TMC Community Capital" /></div>
+            <div className="gg-slide"><Image src="/images/EAGLE-logo.png" alt="Eagle Community Credit Union" /></div>
+            <div className="gg-slide"><Image src="/images/hanmibank-logo.png" alt="Hanmi Bank" /></div>
+            <div className="gg-slide"><Image src="/images/TMC-logo.png" alt="TMC Community Capital" /></div>
+            <div className="gg-slide"><Image src="/images/EAGLE-logo.png" alt="Eagle Community Credit Union" /></div>
+            <div className="gg-slide"><Image src="/images/hanmibank-logo.png" alt="Hanmi Bank" /></div>
+            <div className="gg-slide"><Image src="/images/TMC-logo.png" alt="TMC Community Capital" /></div>
+            <div className="gg-slide"><Image src="/images/EAGLE-logo.png" alt="Eagle Community Credit Union" /></div>
+            <div className="gg-slide"><Image src="/images/hanmibank-logo.png" alt="Hanmi Bank" /></div>
+            <div className="gg-slide"><Image src="/images/TMC-logo.png" alt="TMC Community Capital" /></div>
+            <div className="gg-slide"><Image src="/images/EAGLE-logo.png" alt="Eagle Community Credit Union" /></div>
           </div>
         </div>
       </section>

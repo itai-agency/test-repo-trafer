@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { Image } from '@/components/ui/image';
 
 const MAIN_LINKS = [
   { label: 'Home', to: '/' },
@@ -11,6 +12,7 @@ const MAIN_LINKS = [
 
 const MORE_LINKS = [
   { label: 'Blog', to: '/blog' },
+  { label: 'Blog CMS', to: '/blog-cms' },
 ];
 
 export default function Header({ forceDark = false }: { forceDark?: boolean }) {
@@ -54,13 +56,9 @@ export default function Header({ forceDark = false }: { forceDark?: boolean }) {
 
             {/* Logo */}
             <Link to="/" className="flex items-center hover:opacity-80 transition-opacity">
-              <img
-                src="/images/GeeGoals-LO-FF Transparent.png"
-                alt="GeeGoals"
-                className={`h-7 md:h-10 w-auto transition-all duration-300 ${
+              <Image src="/images/GeeGoals-LO-FF Transparent.png" alt="GeeGoals" className={`h-7 md:h-10 w-auto transition-all duration-300 ${
                   dark ? '' : '[filter:brightness(0)_invert(1)]'
-                }`}
-              />
+                }`} />
             </Link>
 
             {/* Desktop nav */}
