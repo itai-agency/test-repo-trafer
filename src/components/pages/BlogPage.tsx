@@ -63,9 +63,9 @@ function BlogCard({ post, delay = 0, index = 0 }: { post: BlogPost; delay?: numb
       <Link to={postUrl(post)} className="group h-full flex flex-col bg-white rounded-3xl overflow-hidden border border-gray-100 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-gray-200/60">
         {/* Cover image */}
         <div className="aspect-[16/9] bg-gray-100 overflow-hidden flex-shrink-0">
-          {post.coverImage ? (
+          {post.featuredImage ? (
             <Image
-              src={post.coverImage}
+              src={post.featuredImage}
               alt={post.title || ''}
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
@@ -81,10 +81,10 @@ function BlogCard({ post, delay = 0, index = 0 }: { post: BlogPost; delay?: numb
             {post.category && (
               <span className="text-xs font-bold uppercase tracking-widest text-red-600">{post.category}</span>
             )}
-            {post.readTime && (
+            {post.readingTime && (
               <span className="flex items-center gap-1 text-xs text-gray-400">
                 <Clock className="w-3 h-3" />
-                {post.readTime} min read
+                {post.readingTime} min read
               </span>
             )}
           </div>
@@ -95,8 +95,8 @@ function BlogCard({ post, delay = 0, index = 0 }: { post: BlogPost; delay?: numb
           </h3>
 
           {/* Excerpt */}
-          {post.excerpt && (
-            <p className="text-gray-500 text-sm leading-relaxed line-clamp-3 flex-1">{post.excerpt}</p>
+          {post.summary && (
+            <p className="text-gray-500 text-sm leading-relaxed line-clamp-3 flex-1">{post.summary}</p>
           )}
 
           {/* Footer */}
@@ -125,9 +125,9 @@ function FeaturedCard({ post }: { post: BlogPost }) {
       >
         {/* Image */}
         <div className="relative aspect-[4/3] md:aspect-auto bg-gray-900 overflow-hidden min-h-[280px]">
-          {post.coverImage ? (
+          {post.featuredImage ? (
             <Image
-              src={post.coverImage}
+              src={post.featuredImage}
               alt={post.title || ''}
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80"
             />
@@ -144,22 +144,22 @@ function FeaturedCard({ post }: { post: BlogPost }) {
               <span className="bg-red-600 text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">
                 {post.category || 'Featured'}
               </span>
-              {post.readTime && (
+              {post.readingTime && (
                 <span className="text-gray-400 text-xs flex items-center gap-1">
-                  <Clock className="w-3 h-3" /> {post.readTime} min
+                  <Clock className="w-3 h-3" /> {post.readingTime} min
                 </span>
               )}
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 leading-tight mb-4">
               {post.title || 'Untitled'}
             </h2>
-            {post.excerpt && (
-              <p className="text-gray-500 text-base leading-relaxed line-clamp-3">{post.excerpt}</p>
+            {post.summary && (
+              <p className="text-gray-500 text-base leading-relaxed line-clamp-3">{post.summary}</p>
             )}
           </div>
           <div className="flex items-center justify-between mt-8 pt-8 border-t border-gray-100">
             <div>
-              {post.author && <p className="text-gray-900 font-medium text-sm">{post.author}</p>}
+              {post.authorName && <p className="text-gray-900 font-medium text-sm">{post.authorName}</p>}
               <p className="text-gray-400 text-xs mt-0.5">{formatDate(post.publishedDate || post._createdDate)}</p>
             </div>
             <span className="flex items-center gap-2 bg-gray-900 group-hover:bg-red-600 text-white text-sm font-semibold px-4 py-2 rounded-full transition-all duration-300">
@@ -244,9 +244,9 @@ export default function BlogPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    BaseCrudService.getAll<BlogPost>('blogPosts')
+    BaseCrudService.getAll<BlogPost>('blogposts', { multiRef: ['multireference'] })
       .then(res => {
-        const live = (res.items || []).filter(p => p.published !== false);
+        const live = (res.items || []).filter(p => p.status === 'Published');
         setPosts(live.length > 0 ? live : SAMPLE_POSTS);
       })
       .catch(() => setPosts(SAMPLE_POSTS))
