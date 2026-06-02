@@ -21,6 +21,8 @@ export interface BlogCategories {
   description?: string;
   /** @wixFieldType image - Contains image URL, render with <Image> component, NOT as text */
   categoryImage?: string;
+  /** @wixFieldType multi_reference */
+  blogposts_multireference?: BlogPosts[];
 }
 
 
@@ -60,6 +62,8 @@ export interface BlogPosts {
   category?: string;
   /** @wixFieldType number */
   likesCount?: number;
+  /** @wixFieldType multi_reference */
+  multireference?: BlogCategories[];
 }
 
 
