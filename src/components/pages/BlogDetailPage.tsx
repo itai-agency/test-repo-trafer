@@ -7,6 +7,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
 import moment from 'moment';
+import { useBlogInteractionStore } from '@/stores/blogInteractionStore';
 
 interface BlogPost {
   _id: string;
@@ -20,9 +21,6 @@ interface BlogPost {
   summary?: string;
   content?: string;
   category?: string;
-  viewsCount?: number;
-  commentsCount?: number;
-  likesCount?: number;
   status?: string;
 }
 
@@ -32,6 +30,7 @@ export default function BlogDetailPage() {
   const [relatedPosts, setRelatedPosts] = useState<BlogPost[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
+  const { getInteraction, incrementViews } = useBlogInteractionStore();
 
   useEffect(() => {
     loadPost();
@@ -52,6 +51,9 @@ export default function BlogDetailPage() {
       }
 
       setPost(foundPost);
+      
+      // Increment views for this post
+      incrementViews(foundPost._id);
 
       // Load related posts from same category
       const allPosts = result.items || [];
@@ -172,15 +174,15 @@ export default function BlogDetailPage() {
                 <div className="flex items-center gap-6 text-sm text-gray-600 font-paragraph">
                   <span className="flex items-center gap-2">
                     <Eye size={16} />
-                    {post.viewsCount || 0} views
+                    {getInteraction(post._id).views} views
                   </span>
                   <span className="flex items-center gap-2">
                     <MessageCircle size={16} />
-                    {post.commentsCount || 0} comments
+                    {getInteraction(post._id).comments} comments
                   </span>
                   <span className="flex items-center gap-2">
                     <Heart size={16} />
-                    {post.likesCount || 0} likes
+                    {getInteraction(post._id).likes} likes
                   </span>
                 </div>
               </div>
@@ -210,12 +212,18 @@ export default function BlogDetailPage() {
             <div className="border-t border-b border-gray-200 py-8 my-12">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="font-paragraph text-sm text-gray-600 mb-2">Share this post</p>
+                  <p className="font-paragraph text-sm text-gray-600 mb-2">Interact with this post</p>
                   <div className="flex gap-4">
-                    <button className="p-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">
+                    <button 
+                      onClick={() => useBlogInteractionStore.getState().incrementLikes(post._id)}
+                      className="p-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors"
+                    >
                       <Heart size={20} className="text-primary" />
                     </button>
-                    <button className="p-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">
+                    <button 
+                      onClick={() => useBlogInteractionStore.getState().incrementComments(post._id)}
+                      className="p-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors"
+                    >
                       <MessageCircle size={20} className="text-primary" />
                     </button>
                   </div>

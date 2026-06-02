@@ -6,6 +6,7 @@ import { Heart, MessageCircle, Eye } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import moment from 'moment';
+import { useBlogInteractionStore } from '@/stores/blogInteractionStore';
 
 interface BlogPost {
   _id: string;
@@ -18,9 +19,6 @@ interface BlogPost {
   readingTime?: number;
   summary?: string;
   category?: string;
-  viewsCount?: number;
-  commentsCount?: number;
-  likesCount?: number;
   status?: string;
 }
 
@@ -38,6 +36,7 @@ export default function BlogListPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [hasNext, setHasNext] = useState(false);
   const [skip, setSkip] = useState(0);
+  const { getInteraction } = useBlogInteractionStore();
 
   useEffect(() => {
     loadData();
@@ -229,15 +228,15 @@ export default function BlogListPage() {
                         <div className="flex items-center gap-3 mb-3 text-xs text-gray-600 font-paragraph">
                           <span className="flex items-center gap-1">
                             <Eye size={14} />
-                            {post.viewsCount || 0}
+                            {getInteraction(post._id).views}
                           </span>
                           <span className="flex items-center gap-1">
                             <MessageCircle size={14} />
-                            {post.commentsCount || 0}
+                            {getInteraction(post._id).comments}
                           </span>
                           <span className="flex items-center gap-1">
                             <Heart size={14} />
-                            {post.likesCount || 0}
+                            {getInteraction(post._id).likes}
                           </span>
                           <span>{post.readingTime || 5} min read</span>
                         </div>
