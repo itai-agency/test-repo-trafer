@@ -8,6 +8,13 @@ import Footer from '@/components/Footer';
 import moment from 'moment';
 import { useBlogInteractionStore } from '@/stores/blogInteractionStore';
 
+interface BlogCategory {
+  _id: string;
+  name?: string;
+  slug?: string;
+  displayOrder?: number;
+}
+
 interface BlogPost {
   _id: string;
   title?: string;
@@ -20,13 +27,7 @@ interface BlogPost {
   summary?: string;
   category?: string;
   status?: string;
-}
-
-interface BlogCategory {
-  _id: string;
-  name?: string;
-  slug?: string;
-  displayOrder?: number;
+  multireference?: BlogCategory[];
 }
 
 export default function BlogListPage() {
@@ -52,15 +53,15 @@ export default function BlogListPage() {
       );
       setCategories(sortedCategories);
 
-      // Load posts
+      // Load posts with multi-reference categories
       let postsResult;
       if (selectedCategory) {
-        postsResult = await BaseCrudService.getAll<BlogPost>('blogposts', [], { limit: 12, skip: 0 });
+        postsResult = await BaseCrudService.getAll<BlogPost>('blogposts', { multiRef: ['multireference'] }, { limit: 12, skip: 0 });
         postsResult.items = (postsResult.items || []).filter(
-          post => post.status === 'Published' && post.category === selectedCategory
+          post => post.status === 'Published' && post.multireference?.some(cat => cat.name === selectedCategory)
         );
       } else {
-        postsResult = await BaseCrudService.getAll<BlogPost>('blogposts', [], { limit: 12, skip: 0 });
+        postsResult = await BaseCrudService.getAll<BlogPost>('blogposts', { multiRef: ['multireference'] }, { limit: 12, skip: 0 });
         postsResult.items = (postsResult.items || []).filter(post => post.status === 'Published');
       }
 
@@ -79,12 +80,12 @@ export default function BlogListPage() {
       const newSkip = skip + 12;
       let postsResult;
       if (selectedCategory) {
-        postsResult = await BaseCrudService.getAll<BlogPost>('blogposts', [], { limit: 12, skip: newSkip });
+        postsResult = await BaseCrudService.getAll<BlogPost>('blogposts', { multiRef: ['multireference'] }, { limit: 12, skip: newSkip });
         postsResult.items = (postsResult.items || []).filter(
-          post => post.status === 'Published' && post.category === selectedCategory
+          post => post.status === 'Published' && post.multireference?.some(cat => cat.name === selectedCategory)
         );
       } else {
-        postsResult = await BaseCrudService.getAll<BlogPost>('blogposts', [], { limit: 12, skip: newSkip });
+        postsResult = await BaseCrudService.getAll<BlogPost>('blogposts', { multiRef: ['multireference'] }, { limit: 12, skip: newSkip });
         postsResult.items = (postsResult.items || []).filter(post => post.status === 'Published');
       }
 
@@ -251,10 +252,14 @@ export default function BlogListPage() {
                           {post.summary}
                         </p>
 
-                        {/* Category Badge */}
-                        {post.category && (
-                          <div className="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-paragraph font-semibold">
-                            {post.category}
+                        {/* Category Badges */}
+                        {post.multireference && post.multireference.length > 0 && (
+                          <div className="flex flex-wrap gap-2">
+                            {post.multireference.map(cat => (
+                              <div key={cat._id} className="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-paragraph font-semibold">
+                                {cat.name}
+                              </div>
+                            ))}
                           </div>
                         )}
                       </div>

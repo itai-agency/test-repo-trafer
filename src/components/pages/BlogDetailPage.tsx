@@ -9,6 +9,13 @@ import { LoadingSpinner } from '@/components/ui/loading-spinner';
 import moment from 'moment';
 import { useBlogInteractionStore } from '@/stores/blogInteractionStore';
 
+interface BlogCategory {
+  _id: string;
+  name?: string;
+  slug?: string;
+  displayOrder?: number;
+}
+
 interface BlogPost {
   _id: string;
   title?: string;
@@ -22,6 +29,7 @@ interface BlogPost {
   content?: string;
   category?: string;
   status?: string;
+  multireference?: BlogCategory[];
 }
 
 export default function BlogDetailPage() {
@@ -40,8 +48,8 @@ export default function BlogDetailPage() {
     setIsLoading(true);
     setNotFound(false);
     try {
-      // Fetch all posts and find by slug
-      const result = await BaseCrudService.getAll<BlogPost>('blogposts', [], { limit: 100 });
+      // Fetch all posts with multi-reference categories and find by slug
+      const result = await BaseCrudService.getAll<BlogPost>('blogposts', { multiRef: ['multireference'] }, { limit: 100 });
       const foundPost = (result.items || []).find(p => p.slug === slug && p.status === 'Published');
 
       if (!foundPost) {
@@ -58,7 +66,7 @@ export default function BlogDetailPage() {
       // Load related posts from same category
       const allPosts = result.items || [];
       const related = allPosts
-        .filter(p => p.status === 'Published' && p.category === foundPost.category && p._id !== foundPost._id)
+        .filter(p => p.status === 'Published' && p.multireference?.some(cat => foundPost.multireference?.some(fcat => fcat._id === cat._id)) && p._id !== foundPost._id)
         .slice(0, 3);
       setRelatedPosts(related);
     } catch (error) {
@@ -188,11 +196,15 @@ export default function BlogDetailPage() {
               </div>
 
               {/* Category & Reading Time */}
-              <div className="flex items-center gap-4 mt-6">
-                {post.category && (
-                  <span className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-paragraph font-semibold">
-                    {post.category}
-                  </span>
+              <div className="flex items-center gap-4 mt-6 flex-wrap">
+                {post.multireference && post.multireference.length > 0 && (
+                  <>
+                    {post.multireference.map(cat => (
+                      <span key={cat._id} className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-paragraph font-semibold">
+                        {cat.name}
+                      </span>
+                    ))}
+                  </>
                 )}
                 <span className="text-sm text-gray-600 font-paragraph">
                   {post.readingTime || 5} min read
