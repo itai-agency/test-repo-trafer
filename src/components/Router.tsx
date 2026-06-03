@@ -8,8 +8,6 @@ import ServicesPage from '@/components/pages/ServicesPage';
 import BlogPage from '@/components/pages/BlogPage';
 import BlogPostPage from '@/components/pages/BlogPostPage';
 import FinancialProvidersPage from '@/components/pages/FinancialProvidersPage';
-import BlogListPage from '@/components/pages/BlogListPage';
-import BlogDetailPage from '@/components/pages/BlogDetailPage';
 
 // Layout component that includes ScrollToTop
 function Layout() {
@@ -65,20 +63,7 @@ const routes: any[] = [
           pageIdentifier: 'blog-post',
         },
       },
-      {
-        path: "blog-cms",
-        element: <BlogListPage />,
-        routeMetadata: {
-          pageIdentifier: 'blog-cms',
-        },
-      },
-      {
-        path: "blog-cms/:slug",
-        element: <BlogDetailPage />,
-        routeMetadata: {
-          pageIdentifier: 'blog-cms-detail',
-        },
-      },
+
       {
         path: "*",
         element: <Navigate to="/" replace />,

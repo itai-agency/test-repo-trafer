@@ -2,10 +2,10 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Image } from '@/components/ui/image';
 import { BaseCrudService } from '@/integrations';
-import { BlogPost } from '@/entities';
+import { BlogPost, BlogCategories } from '@/entities';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Clock, Calendar } from 'lucide-react';
+import { ArrowRight, Clock, ChevronDown, Eye, MessageCircle, Heart } from 'lucide-react';
 
 /* ─── Scroll animation ───────────────────────────────────────────────────── */
 const AnimatedElement: React.FC<{
@@ -56,59 +56,76 @@ function postUrl(post: BlogPost) {
   return `/blog/${post.slug || post._id}`;
 }
 
+function getCategory(post: BlogPost): string | undefined {
+  return (post as any).multireference?.[0]?.name || post.category;
+}
+
 /* ─── Blog card  grid item ──────────────────────────────────────────────── */
 function BlogCard({ post, delay = 0, index = 0 }: { post: BlogPost; delay?: number; index?: number }) {
+  const cat = getCategory(post);
   return (
     <AnimatedElement direction="up" delay={delay} className="h-full">
       <Link to={postUrl(post)} className="group h-full flex flex-col bg-white rounded-3xl overflow-hidden border border-gray-100 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-gray-200/60">
+
         {/* Cover image */}
         <div className="aspect-[16/9] bg-gray-100 overflow-hidden flex-shrink-0">
           {post.featuredImage ? (
-            <Image
-              src={post.featuredImage}
-              alt={post.title || ''}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
+            <Image src={post.featuredImage} alt={post.title || ''} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
           ) : (
             <PlaceholderImage index={index + 1} />
           )}
         </div>
 
-        {/* Content */}
+        {/* Body */}
         <div className="flex flex-col flex-1 p-6">
-          {/* Category + read time */}
-          <div className="flex items-center justify-between mb-3">
-            {post.category && (
-              <span className="text-xs font-bold uppercase tracking-widest text-red-600">{post.category}</span>
-            )}
+
+          {/* Author row */}
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-9 h-9 rounded-full overflow-hidden flex-shrink-0 bg-gray-200">
+              {post.authorPhoto ? (
+                <Image src={post.authorPhoto} alt={post.authorName || ''} className="w-full h-full object-cover" />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-xs font-bold text-gray-500">
+                  {(post.authorName || 'G').charAt(0).toUpperCase()}
+                </div>
+              )}
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-gray-900 leading-tight">{post.authorName || 'GeeGoals'}</p>
+              <p className="text-xs text-gray-400">{formatDate(post.publishedDate || post._createdDate)}</p>
+            </div>
+          </div>
+
+          {/* Engagement metrics */}
+          <div className="flex items-center gap-4 mb-4 text-xs text-gray-400">
+            <span className="flex items-center gap-1"><Eye className="w-3.5 h-3.5" /> {post.viewsCount ?? 0}</span>
+            <span className="flex items-center gap-1"><MessageCircle className="w-3.5 h-3.5" /> {post.commentsCount ?? 0}</span>
+            <span className="flex items-center gap-1"><Heart className="w-3.5 h-3.5" /> {post.likesCount ?? 0}</span>
             {post.readingTime && (
-              <span className="flex items-center gap-1 text-xs text-gray-400">
-                <Clock className="w-3 h-3" />
-                {post.readingTime} min read
-              </span>
+              <span className="flex items-center gap-1 ml-auto"><Clock className="w-3.5 h-3.5" /> {post.readingTime} min read</span>
             )}
           </div>
 
           {/* Title */}
-          <h3 className="text-lg font-bold text-gray-900 mb-2 leading-snug group-hover:text-red-600 transition-colors duration-200 line-clamp-2">
+          <h3 className="text-base font-bold text-gray-900 mb-2 leading-snug group-hover:text-red-600 transition-colors duration-200 line-clamp-2">
             {post.title || 'Untitled'}
           </h3>
 
-          {/* Excerpt */}
+          {/* Summary */}
           {post.summary && (
-            <p className="text-gray-500 text-sm leading-relaxed line-clamp-3 flex-1">{post.summary}</p>
+            <p className="text-gray-400 text-sm leading-relaxed line-clamp-2 flex-1 mb-4">{post.summary}</p>
           )}
 
-          {/* Footer */}
-          <div className="flex items-center justify-between mt-5 pt-5 border-t border-gray-100">
-            <div className="flex items-center gap-1.5 text-xs text-gray-400">
-              <Calendar className="w-3 h-3" />
-              {formatDate(post.publishedDate || post._createdDate)}
-            </div>
+          {/* Footer: category pill + read */}
+          <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
+            {cat ? (
+              <span className="bg-red-600 text-white text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full">{cat}</span>
+            ) : <span />}
             <span className="text-red-600 text-sm font-semibold flex items-center gap-1 group-hover:gap-2 transition-all duration-200">
               Read <ArrowRight className="w-3.5 h-3.5" />
             </span>
           </div>
+
         </div>
       </Link>
     </AnimatedElement>
@@ -142,7 +159,7 @@ function FeaturedCard({ post }: { post: BlogPost }) {
           <div>
             <div className="flex items-center gap-3 mb-6">
               <span className="bg-red-600 text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">
-                {post.category || 'Featured'}
+                {getCategory(post) || 'Featured'}
               </span>
               {post.readingTime && (
                 <span className="text-gray-400 text-xs flex items-center gap-1">
@@ -242,18 +259,33 @@ function PlaceholderImage({ index, className = '' }: { index: number; className?
 export default function BlogPage() {
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
+  const [activeCategory, setActiveCategory] = useState('All Posts');
+  const [allCategories, setAllCategories] = useState<string[]>([]);
+  const [showMore, setShowMore] = useState(false);
 
   useEffect(() => {
-    BaseCrudService.getAll<BlogPost>('blogposts', { multiRef: ['multireference'] })
-      .then(res => {
-        const live = (res.items || []).filter(p => p.status === 'Published');
-        setPosts(live.length > 0 ? live : SAMPLE_POSTS);
-      })
-      .catch(() => setPosts(SAMPLE_POSTS))
-      .finally(() => setLoading(false));
+    Promise.all([
+      BaseCrudService.getAll<BlogPost>('blogposts', { multiRef: ['multireference'] }),
+      BaseCrudService.getAll<BlogCategories>('blogcategories'),
+    ]).then(([postsRes, catsRes]) => {
+      const live = (postsRes.items || []).filter(p => p.status === 'Published');
+      setPosts(live.length > 0 ? live : SAMPLE_POSTS);
+      const cats = (catsRes.items || [])
+        .filter(c => c.name)
+        .sort((a, b) => (a.displayOrder ?? 99) - (b.displayOrder ?? 99))
+        .map(c => c.name as string);
+      setAllCategories(cats.length > 0 ? cats : Array.from(new Set((live.length > 0 ? live : SAMPLE_POSTS).map(getCategory).filter(Boolean) as string[])));
+    }).catch(() => {
+      setPosts(SAMPLE_POSTS);
+      setAllCategories(Array.from(new Set(SAMPLE_POSTS.map(getCategory).filter(Boolean) as string[])));
+    }).finally(() => setLoading(false));
   }, []);
 
-  const [featured, ...rest] = posts;
+  const categories = ['All Posts', ...allCategories];
+
+  const filtered = activeCategory === 'All Posts' ? posts : posts.filter(p => getCategory(p) === activeCategory);
+  const featured = activeCategory === 'All Posts' ? filtered[0] ?? null : null;
+  const rest = activeCategory === 'All Posts' ? filtered.slice(1) : filtered;
 
   return (
     <div className="min-h-screen bg-[#F5F5F5] font-paragraph overflow-x-hidden">
@@ -349,6 +381,61 @@ export default function BlogPage() {
         </div>
       </section>
 
+      {/* ── CATEGORY FILTER BAR ──────────────────────────────────────── */}
+      {!loading && (
+        <div className="bg-white border-b border-gray-100 sticky top-[64px] z-30">
+          <div className="max-w-7xl mx-auto px-6">
+            <div className="flex items-center gap-2 py-3 flex-wrap">
+              {categories.slice(0, 4).map((cat: string) => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 ${
+                    activeCategory === cat
+                      ? 'bg-red-600 text-white'
+                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+              {categories.length > 4 && (
+                <div className="relative">
+                  <button
+                    onClick={() => setShowMore(v => !v)}
+                    className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 ${
+                      categories.slice(4).includes(activeCategory)
+                        ? 'bg-red-600 text-white'
+                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                    }`}
+                  >
+                    More <ChevronDown className="w-3.5 h-3.5" />
+                  </button>
+                  {showMore && (
+                    <>
+                      <div className="fixed inset-0 z-40" onClick={() => setShowMore(false)} />
+                      <div className="absolute top-full left-0 mt-2 bg-white border border-gray-100 rounded-2xl shadow-xl p-2 z-50 w-[420px] grid grid-cols-2 gap-1">
+                        {categories.slice(4).map((cat: string) => (
+                          <button
+                            key={cat}
+                            onClick={() => { setActiveCategory(cat); setShowMore(false); }}
+                            className={`text-left px-4 py-2.5 rounded-xl text-sm font-medium transition-colors hover:bg-gray-50 ${
+                              activeCategory === cat ? 'text-red-600 font-semibold bg-red-50' : 'text-gray-700'
+                            }`}
+                          >
+                            {cat}
+                          </button>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* ── CONTENT ──────────────────────────────────────────────────── */}
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-6">
@@ -362,13 +449,13 @@ export default function BlogPage() {
                 ))}
               </div>
             </div>
-          ) : posts.length === 0 ? (
-            <div className="grid md:grid-cols-3">
-              <EmptyState />
+          ) : filtered.length === 0 ? (
+            <div className="text-center py-20">
+              <p className="text-gray-400 text-lg">No posts in this category yet.</p>
             </div>
           ) : (
             <div className="space-y-8">
-              {/* Featured */}
+              {/* Featured (only when showing all posts) */}
               {featured && <FeaturedCard post={featured} />}
 
               {/* Grid */}
