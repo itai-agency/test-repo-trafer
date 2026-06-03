@@ -26,7 +26,7 @@ interface BlogPost {
   publishedDate?: Date | string;
   readingTime?: number;
   summary?: string;
-  content?: string;
+  richcontent?: any;
   category?: string;
   status?: string;
   multireference?: BlogCategory[];
@@ -216,7 +216,7 @@ export default function BlogDetailPage() {
             <div className="prose prose-lg max-w-none mb-12">
               <div
                 className="font-paragraph text-gray-700 leading-relaxed whitespace-pre-wrap"
-                dangerouslySetInnerHTML={{ __html: post.content || '' }}
+                dangerouslySetInnerHTML={{ __html: post.richcontent || '' }}
               />
             </div>
 

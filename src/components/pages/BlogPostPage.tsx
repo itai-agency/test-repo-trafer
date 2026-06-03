@@ -219,8 +219,8 @@ export default function BlogPostPage() {
             {/* ── BODY ──────────────────────────────────────────────────── */}
             <article className="max-w-3xl mx-auto px-6 py-16">
               <AnimatedElement direction="up" delay={100}>
-                {post.content ? (
-                  <RichContent content={post.content} />
+                {post.richcontent ? (
+                  <RichContent content={post.richcontent} />
                 ) : (
                   <div className="py-16 text-center">
                     <p className="text-gray-400 text-sm">No content available for this article yet.</p>
