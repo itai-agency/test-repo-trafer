@@ -101,10 +101,10 @@ export default function BlogPostPage() {
   useEffect(() => {
     if (!slug) { navigate('/blog', { replace: true }); return; }
 
-    BaseCrudService.getAll<BlogPost>('blogPosts')
+    BaseCrudService.getAll<BlogPost>('blogposts', { multiRef: ['multireference'] })
       .then(res => {
         const all = res.items || [];
-        const found = all.find(p => (p.slug || p._id) === slug && p.published !== false);
+        const found = all.find(p => (p.slug || p._id) === slug && p.status === 'Published');
         if (found) {
           setPost(found);
           setTimeout(() => setHeroReady(true), 100);
