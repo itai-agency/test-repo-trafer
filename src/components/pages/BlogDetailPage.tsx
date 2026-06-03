@@ -32,6 +32,154 @@ interface BlogPost {
   multireference?: BlogCategory[];
 }
 
+function renderRichContent(content: any): React.ReactNode {
+  if (!content) return null;
+
+  // If it's a string, render as HTML
+  if (typeof content === 'string') {
+    return <div dangerouslySetInnerHTML={{ __html: content }} />;
+  }
+
+  // If it's an object with nodes (Wix rich content format)
+  if (content.nodes && Array.isArray(content.nodes)) {
+    return (
+      <div>
+        {content.nodes.map((node: any, idx: number) => renderNode(node, idx))}
+      </div>
+    );
+  }
+
+  // If it's an object with blocks (alternative format)
+  if (content.blocks && Array.isArray(content.blocks)) {
+    return (
+      <div>
+        {content.blocks.map((block: any, idx: number) => renderNode(block, idx))}
+      </div>
+    );
+  }
+
+  // Fallback: try to render as string
+  return <div>{String(content)}</div>;
+}
+
+function renderNode(node: any, key: number): React.ReactNode {
+  if (!node) return null;
+
+  // Handle text nodes
+  if (node.type === 'text' || node.nodeType === 'TEXT') {
+    return <span key={key}>{node.text || node.content || ''}</span>;
+  }
+
+  // Handle paragraph nodes
+  if (node.type === 'paragraph' || node.nodeType === 'PARAGRAPH') {
+    return (
+      <p key={key} className="my-4">
+        {node.children ? node.children.map((child: any, idx: number) => renderNode(child, idx)) : node.text || node.content}
+      </p>
+    );
+  }
+
+  // Handle heading nodes
+  if (node.type === 'heading' || node.nodeType === 'HEADING') {
+    const level = node.level || 2;
+    const HeadingTag = `h${level}` as keyof JSX.IntrinsicElements;
+    return (
+      <HeadingTag key={key} className={`font-bold my-4 ${level === 1 ? 'text-2xl' : level === 2 ? 'text-xl' : 'text-lg'}`}>
+        {node.children ? node.children.map((child: any, idx: number) => renderNode(child, idx)) : node.text || node.content}
+      </HeadingTag>
+    );
+  }
+
+  // Handle list nodes
+  if (node.type === 'list' || node.nodeType === 'LIST') {
+    const ListTag = node.style === 'ordered' ? 'ol' : 'ul';
+    return (
+      <ListTag key={key} className={`my-4 ${node.style === 'ordered' ? 'list-decimal' : 'list-disc'} pl-6`}>
+        {node.children ? node.children.map((child: any, idx: number) => renderNode(child, idx)) : null}
+      </ListTag>
+    );
+  }
+
+  // Handle list item nodes
+  if (node.type === 'list_item' || node.nodeType === 'LIST_ITEM') {
+    return (
+      <li key={key}>
+        {node.children ? node.children.map((child: any, idx: number) => renderNode(child, idx)) : node.text || node.content}
+      </li>
+    );
+  }
+
+  // Handle image nodes
+  if (node.type === 'image' || node.nodeType === 'IMAGE') {
+    return (
+      <div key={key} className="my-6">
+        <Image
+          src={node.src || node.url || ''}
+          alt={node.alt || 'Image'}
+          width={600}
+          height={400}
+          className="rounded-lg max-w-full h-auto"
+        />
+      </div>
+    );
+  }
+
+  // Handle blockquote nodes
+  if (node.type === 'blockquote' || node.nodeType === 'BLOCKQUOTE') {
+    return (
+      <blockquote key={key} className="border-l-4 border-primary pl-4 italic text-gray-600 my-4">
+        {node.children ? node.children.map((child: any, idx: number) => renderNode(child, idx)) : node.text || node.content}
+      </blockquote>
+    );
+  }
+
+  // Handle code nodes
+  if (node.type === 'code' || node.nodeType === 'CODE') {
+    return (
+      <pre key={key} className="bg-gray-100 p-4 rounded-lg overflow-x-auto my-4">
+        <code>{node.text || node.content || ''}</code>
+      </pre>
+    );
+  }
+
+  // Handle divider/hr nodes
+  if (node.type === 'divider' || node.nodeType === 'DIVIDER') {
+    return <hr key={key} className="my-6 border-gray-300" />;
+  }
+
+  // Handle formatted text (bold, italic, etc.)
+  if (node.text && node.marks) {
+    let element: React.ReactNode = node.text;
+    node.marks.forEach((mark: any) => {
+      if (mark.type === 'bold') {
+        element = <strong key={`${key}-bold`}>{element}</strong>;
+      } else if (mark.type === 'italic') {
+        element = <em key={`${key}-italic`}>{element}</em>;
+      } else if (mark.type === 'underline') {
+        element = <u key={`${key}-underline`}>{element}</u>;
+      } else if (mark.type === 'link') {
+        element = (
+          <a key={`${key}-link`} href={mark.href} className="text-primary hover:underline">
+            {element}
+          </a>
+        );
+      }
+    });
+    return element;
+  }
+
+  // Fallback for unknown node types
+  if (node.children) {
+    return (
+      <div key={key}>
+        {node.children.map((child: any, idx: number) => renderNode(child, idx))}
+      </div>
+    );
+  }
+
+  return null;
+}
+
 export default function BlogDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const [post, setPost] = useState<BlogPost | null>(null);
@@ -215,9 +363,10 @@ export default function BlogDetailPage() {
             {/* Content */}
             <div className="prose prose-lg max-w-none mb-12">
               <div
-                className="font-paragraph text-gray-700 leading-relaxed whitespace-pre-wrap"
-                dangerouslySetInnerHTML={{ __html: post.richcontent || '' }}
-              />
+                className="font-paragraph text-gray-700 leading-relaxed"
+              >
+                {renderRichContent(post.richcontent)}
+              </div>
             </div>
 
             {/* Divider */}
