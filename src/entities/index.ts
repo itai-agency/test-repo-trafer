@@ -64,6 +64,8 @@ export interface BlogPosts {
   likesCount?: number;
   /** @wixFieldType multi_reference */
   multireference?: BlogCategories[];
+  /** @wixFieldType rich_content */
+  richcontent?: any;
 }
 
 
