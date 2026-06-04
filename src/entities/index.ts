@@ -120,6 +120,29 @@ export interface Goals {
 
 
 /**
+ * Collection ID: industryalignedprograms
+ * Interface for IndustryAlignedPrograms
+ */
+export interface IndustryAlignedPrograms {
+  _id: string;
+  _createdDate?: Date;
+  _updatedDate?: Date;
+  /** @wixFieldType text */
+  programTitle?: string;
+  /** @wixFieldType text */
+  programDescription?: string;
+  /** @wixFieldType text */
+  svgIconPath?: string;
+  /** @wixFieldType text */
+  svgIconViewBox?: string;
+  /** @wixFieldType text */
+  callToActionText?: string;
+  /** @wixFieldType url */
+  callToActionUrl?: string;
+}
+
+
+/**
  * Collection ID: lendingprograms
  * Interface for LendingPrograms
  */

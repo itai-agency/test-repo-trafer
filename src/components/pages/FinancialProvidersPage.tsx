@@ -62,6 +62,8 @@ export default function FinancialProvidersPage() {
   const [submitted, setSubmitted] = useState(false);
   const [features, setFeatures] = useState<any[]>([]);
   const [isLoadingFeatures, setIsLoadingFeatures] = useState(true);
+  const [industryPrograms, setIndustryPrograms] = useState<any[]>([]);
+  const [isLoadingIndustryPrograms, setIsLoadingIndustryPrograms] = useState(true);
 
   useEffect(() => {
     const t = setTimeout(() => setHeroReady(true), 100);
@@ -81,6 +83,21 @@ export default function FinancialProvidersPage() {
       }
     };
     fetchFeatures();
+  }, []);
+
+  useEffect(() => {
+    const fetchIndustryPrograms = async () => {
+      try {
+        const result = await BaseCrudService.getAll('industryalignedprograms');
+        setIndustryPrograms(result.items || []);
+      } catch (error) {
+        console.error('Failed to fetch industry-aligned programs:', error);
+        setIndustryPrograms([]);
+      } finally {
+        setIsLoadingIndustryPrograms(false);
+      }
+    };
+    fetchIndustryPrograms();
   }, []);
 
   useEffect(() => {
@@ -237,8 +254,66 @@ export default function FinancialProvidersPage() {
         </div>
       </section>
 
-      {/* ── 3. PLATFORM VIDEO ──────────────────────────────────────────────── */}
+      {/* ── 3. INDUSTRY-ALIGNED LENDING PROGRAMS ────────────────────────────── */}
       <section className="py-28 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-6">
+
+          {/* Header row */}
+          <AnimatedElement className="mb-16">
+            <div className="grid lg:grid-cols-2 gap-12 items-end">
+              <div>
+                <span className="text-red-600 text-xs font-bold uppercase tracking-widest">Explore Opportunities</span>
+                <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-3 leading-tight">
+                  Explore Industry-Aligned<br />Lending Programs
+                </h2>
+              </div>
+              <div className="space-y-3">
+                <p className="text-gray-500 text-base leading-relaxed">
+                  Discover specialized lending programs tailored to different industries and business needs. Each program is designed to support growth and success in your sector.
+                </p>
+              </div>
+            </div>
+          </AnimatedElement>
+
+          {/* Industry programs grid */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {isLoadingIndustryPrograms ? (
+              <div className="col-span-full text-center py-12 text-gray-500">Loading programs...</div>
+            ) : industryPrograms.length > 0 ? (
+              industryPrograms.map((program, i) => (
+                <AnimatedElement key={program._id} direction="up" delay={i * 80}>
+                  <div className="h-full rounded-[2rem] p-8 flex flex-col items-center text-center bg-white border border-gray-100 shadow-lg shadow-gray-200/60 hover:shadow-2xl hover:shadow-gray-300/60 hover:-translate-y-1 transition-all duration-300">
+                    <div className="mb-6 mt-2">
+                      {program.svgIconPath && program.svgIconViewBox && (
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox={program.svgIconViewBox} className="w-16 h-16 text-red-600 mx-auto" fill="currentColor" aria-hidden="true">
+                          <path d={program.svgIconPath} />
+                        </svg>
+                      )}
+                    </div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-3">{program.programTitle}</h3>
+                    <p className="text-sm text-gray-500 leading-relaxed mb-6 flex-grow">{program.programDescription}</p>
+                    {program.callToActionUrl && program.callToActionText && (
+                      <a
+                        href={program.callToActionUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-red-600 hover:text-red-700 font-semibold text-sm transition-colors"
+                      >
+                        {program.callToActionText} <ArrowRight className="w-4 h-4" />
+                      </a>
+                    )}
+                  </div>
+                </AnimatedElement>
+              ))
+            ) : (
+              <div className="col-span-full text-center py-12 text-gray-500">No programs available</div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* ── 4. PLATFORM VIDEO ──────────────────────────────────────────────── */}
+      <section className="py-28 bg-white">
         <div className="max-w-5xl mx-auto px-6">
           <AnimatedElement className="text-center mb-14">
             <span className="text-red-600 text-xs font-bold uppercase tracking-widest">Live Demo</span>
@@ -266,7 +341,7 @@ export default function FinancialProvidersPage() {
         </div>
       </section>
 
-      {/* ── 4. CONTACT FORM ────────────────────────────────────────────────── */}
+      {/* ── 5. CONTACT FORM ────────────────────────────────────────────────── */}
       <section id="become-vendor" className="py-28 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-start">
