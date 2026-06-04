@@ -1,9 +1,7 @@
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Check, X } from 'lucide-react';
-import { BaseCrudService } from '@/integrations';
-import { Image } from '@/components/ui/image';
+import { ArrowRight, Check } from 'lucide-react';
 
 /* ─── Scroll animation ───────────────────────────────────────────────────── */
 const AnimatedElement: React.FC<{
@@ -40,6 +38,33 @@ const HERO_BENEFITS = [
   { num: '04', title: 'Pre-Vetted Business Leads', desc: 'Receive qualified, strategic leads that are ready to act.' },
 ];
 
+const FEATURES = [
+  {
+    viewBox: '0 0 512 512',
+    path: 'M448 256A192 192 0 1 0 64 256a192 192 0 1 0 384 0zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm256 80a80 80 0 1 0 0-160 80 80 0 1 0 0 160zm0-224a144 144 0 1 1 0 288 144 144 0 1 1 0-288zM224 256a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z',
+    title: 'Targeted Alignment',
+    desc: 'Match with growth-ready businesses by sector, location, and financial need.',
+  },
+  {
+    viewBox: '0 0 640 512',
+    path: 'M320 32c-8.1 0-16.1 1.4-23.7 4.1L15.8 137.4C6.3 140.9 0 149.9 0 160s6.3 19.1 15.8 22.6l280.6 101.3c4.5 1.6 9.1 2.4 13.7 2.4s9.2-.8 13.7-2.4L624.2 182.6c9.5-3.4 15.8-12.5 15.8-22.6s-6.3-19.1-15.8-22.6L343.7 36.1C336.1 33.4 328.1 32 320 32zM128 408c0 35.3 86 72 192 72s192-36.7 192-72L496 288l-176 64-176-64 0 120z',
+    title: 'Streamlined Education',
+    desc: 'Product-specific content controlled and approved by your institution.',
+  },
+  {
+    viewBox: '0 0 448 512',
+    path: 'M349.4 44.6c5.9-13.7 1.5-29.7-10.6-38.5s-28.6-8-39.9 1.8l-256 224c-10 8.8-13.6 22.9-8.9 35.3S50.7 288 64 288H175.5L98.6 467.4c-5.9 13.7-1.5 29.7 10.6 38.5s28.6 8 39.9-1.8l256-224c10-8.8 13.6-22.9 8.9-35.3s-17.5-20.9-30.9-20.9H271.5L349.4 44.6z',
+    title: 'Shorter Sales Cycles',
+    desc: 'Informed, pre-qualified business owners who are ready to engage.',
+  },
+  {
+    viewBox: '0 0 512 512',
+    path: 'M256 0c4.6 0 9.2 1 13.4 2.9L457.7 82.8c22 9.3 38.4 31 38.3 57.2c-.5 99.2-41.3 280.7-213.6 363.2c-16.7 8-36.1 8-52.8 0C57.3 420.7 16.5 239.2 16 140c-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.8 1 251.4 0 256 0z',
+    title: 'Digital Compliance',
+    desc: 'Strengthen your digital footprint while staying fully compliant.',
+  },
+];
+
 const INSTITUTION_TYPES = ['Bank', 'Credit Union', 'CDFI', 'SBA Lender', 'Private Lender', 'Other'];
 
 const INPUT = [
@@ -61,46 +86,10 @@ export default function FinancialProvidersPage() {
     bestDate: '', bestTime: '', institutionType: '', message: '',
   });
   const [submitted, setSubmitted] = useState(false);
-  const [features, setFeatures] = useState<any[]>([]);
-  const [isLoadingFeatures, setIsLoadingFeatures] = useState(true);
-  const [industryPrograms, setIndustryPrograms] = useState<any[]>([]);
-  const [isLoadingIndustryPrograms, setIsLoadingIndustryPrograms] = useState(true);
-  const [selectedProgram, setSelectedProgram] = useState<any>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
     const t = setTimeout(() => setHeroReady(true), 100);
     return () => clearTimeout(t);
-  }, []);
-
-  useEffect(() => {
-    const fetchFeatures = async () => {
-      try {
-        const result = await BaseCrudService.getAll('lendingprograms');
-        setFeatures(result.items || []);
-      } catch (error) {
-        console.error('Failed to fetch lending programs:', error);
-        setFeatures([]);
-      } finally {
-        setIsLoadingFeatures(false);
-      }
-    };
-    fetchFeatures();
-  }, []);
-
-  useEffect(() => {
-    const fetchIndustryPrograms = async () => {
-      try {
-        const result = await BaseCrudService.getAll('industryalignedprograms');
-        setIndustryPrograms(result.items || []);
-      } catch (error) {
-        console.error('Failed to fetch industry-aligned programs:', error);
-        setIndustryPrograms([]);
-      } finally {
-        setIsLoadingIndustryPrograms(false);
-      }
-    };
-    fetchIndustryPrograms();
   }, []);
 
   useEffect(() => {
@@ -232,118 +221,24 @@ export default function FinancialProvidersPage() {
 
           {/* 4-card feature grid */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {isLoadingFeatures ? (
-              <div className="col-span-full text-center py-12 text-gray-500">Loading programs...</div>
-            ) : features.length > 0 ? (
-              features.map((feature, i) => (
-                <AnimatedElement key={feature._id} direction="up" delay={i * 80}>
-                  <div className="h-full rounded-[2rem] p-8 flex flex-col items-center text-center bg-white border border-gray-100 shadow-lg shadow-gray-200/60 hover:shadow-2xl hover:shadow-gray-300/60 hover:-translate-y-1 transition-all duration-300">
-                    <div className="mb-6 mt-2">
-                      {feature.programSvgIconPath && feature.programSvgIconViewBox && (
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox={feature.programSvgIconViewBox} className="w-16 h-16 text-red-600 mx-auto" fill="currentColor" aria-hidden="true">
-                          <path d={feature.programSvgIconPath} />
-                        </svg>
-                      )}
-                    </div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-3">{feature.programTitle}</h3>
-                    <p className="text-sm text-gray-500 leading-relaxed">{feature.programDescription}</p>
+            {FEATURES.map(({ viewBox, path, title, desc }, i) => (
+              <AnimatedElement key={i} direction="up" delay={i * 80}>
+                <div className="h-full rounded-[2rem] p-8 flex flex-col items-center text-center bg-white border border-gray-100 shadow-lg shadow-gray-200/60 hover:shadow-2xl hover:shadow-gray-300/60 hover:-translate-y-1 transition-all duration-300">
+                  <div className="mb-6 mt-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox={viewBox} className="w-16 h-16 text-red-600 mx-auto" fill="currentColor" aria-hidden="true">
+                      <path d={path} />
+                    </svg>
                   </div>
-                </AnimatedElement>
-              ))
-            ) : (
-              <div className="col-span-full text-center py-12 text-gray-500">No programs available</div>
-            )}
+                  <h3 className="text-xl font-bold text-gray-900 mb-3">{title}</h3>
+                  <p className="text-sm text-gray-500 leading-relaxed">{desc}</p>
+                </div>
+              </AnimatedElement>
+            ))}
           </div>
         </div>
       </section>
 
       {/* ── 3. INDUSTRY-ALIGNED LENDING PROGRAMS ────────────────────────────── */}
-      <section className="py-28 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-6">
-
-          {/* Header row */}
-          <AnimatedElement className="mb-16">
-            <div className="grid lg:grid-cols-2 gap-12 items-end">
-              <div>
-                <span className="text-red-600 text-xs font-bold uppercase tracking-widest">Explore Opportunities</span>
-                <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-3 leading-tight">
-                  Explore Industry-Aligned<br />Lending Programs
-                </h2>
-              </div>
-              <div className="space-y-3">
-                <p className="text-gray-500 text-base leading-relaxed">
-                  Discover specialized lending programs tailored to different industries and business needs. Each program is designed to support growth and success in your sector.
-                </p>
-              </div>
-            </div>
-          </AnimatedElement>
-
-          {/* Industry programs grid */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-8">
-            {isLoadingIndustryPrograms ? (
-              <div className="col-span-full text-center py-12 text-gray-500">Loading programs...</div>
-            ) : industryPrograms.length > 0 ? (
-              industryPrograms.map((program, i) => (
-                <AnimatedElement key={program._id} direction="up" delay={i * 80}>
-                  <div className="h-full rounded-[2rem] overflow-hidden bg-white border border-gray-100 shadow-lg shadow-gray-200/60 hover:shadow-2xl hover:shadow-gray-300/60 hover:-translate-y-1 transition-all duration-300 flex flex-col">
-                    {/* Image section */}
-                    {program.image && (
-                      <div className="relative w-full h-48 bg-gray-200 overflow-hidden">
-                        <Image
-                          src={program.image}
-                          alt={program.programTitle}
-                          className="w-full h-full object-cover"
-                          width={400}
-                          height={192}
-                        />
-                      </div>
-                    )}
-                    
-                    {/* Content section */}
-                    <div className="p-8 flex flex-col flex-grow">
-                      {/* Category badge */}
-                      {program.category && (
-                        <div className="mb-3">
-                          <span className="inline-block bg-red-50 text-red-600 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">
-                            {program.category}
-                          </span>
-                        </div>
-                      )}
-                      
-                      {/* Icon */}
-                      <div className="mb-4">
-                        {program.svgIconPath && program.svgIconViewBox && (
-                          <svg xmlns="http://www.w3.org/2000/svg" viewBox={program.svgIconViewBox} className="w-12 h-12 text-red-600" fill="currentColor" aria-hidden="true">
-                            <path d={program.svgIconPath} />
-                          </svg>
-                        )}
-                      </div>
-                      
-                      {/* Title and description */}
-                      <h3 className="text-xl font-bold text-gray-900 mb-2 text-left">{program.programTitle}</h3>
-                      <p className="text-sm text-gray-500 leading-relaxed mb-6 flex-grow text-left">{program.programDescription}</p>
-                      
-                      {/* Button */}
-                      <button
-                        onClick={() => {
-                          setSelectedProgram(program);
-                          setIsModalOpen(true);
-                        }}
-                        className="inline-flex items-center gap-2 text-red-600 hover:text-red-700 font-semibold text-sm transition-colors self-start"
-                      >
-                        View Details <ArrowRight className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                </AnimatedElement>
-              ))
-            ) : (
-              <div className="col-span-full text-center py-12 text-gray-500">No programs available</div>
-            )}
-          </div>
-        </div>
-      </section>
-
       {/* ── 4. PLATFORM VIDEO ──────────────────────────────────────────────── */}
       <section className="py-28 bg-white">
         <div className="max-w-5xl mx-auto px-6">
@@ -508,80 +403,6 @@ export default function FinancialProvidersPage() {
           </div>
         </div>
       </section>
-
-      {/* Modal */}
-      {isModalOpen && selectedProgram && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-            {/* Modal header */}
-            <div className="sticky top-0 flex items-center justify-between p-6 border-b border-gray-200 bg-white">
-              <h2 className="text-2xl font-bold text-gray-900">{selectedProgram.programTitle}</h2>
-              <button
-                onClick={() => setIsModalOpen(false)}
-                className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
-                aria-label="Close modal"
-              >
-                <X className="w-6 h-6 text-gray-600" />
-              </button>
-            </div>
-
-            {/* Modal content */}
-            <div className="p-8 space-y-6">
-              {/* Image */}
-              {selectedProgram.image && (
-                <div className="rounded-2xl overflow-hidden">
-                  <Image
-                    src={selectedProgram.image}
-                    alt={selectedProgram.programTitle}
-                    className="w-full h-64 object-cover"
-                    width={600}
-                    height={256}
-                  />
-                </div>
-              )}
-
-              {/* Category */}
-              {selectedProgram.category && (
-                <div>
-                  <span className="inline-block bg-red-50 text-red-600 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">
-                    {selectedProgram.category}
-                  </span>
-                </div>
-              )}
-
-              {/* Icon and title */}
-              <div>
-                {selectedProgram.svgIconPath && selectedProgram.svgIconViewBox && (
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox={selectedProgram.svgIconViewBox} className="w-16 h-16 text-red-600 mb-4" fill="currentColor" aria-hidden="true">
-                    <path d={selectedProgram.svgIconPath} />
-                  </svg>
-                )}
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">{selectedProgram.programTitle}</h3>
-              </div>
-
-              {/* Description */}
-              <div>
-                <h4 className="text-lg font-semibold text-gray-900 mb-2">Description</h4>
-                <p className="text-gray-600 leading-relaxed">{selectedProgram.programDescription}</p>
-              </div>
-
-              {/* Call to action */}
-              {selectedProgram.callToActionUrl && selectedProgram.callToActionText && (
-                <div className="pt-4 border-t border-gray-200">
-                  <a
-                    href={selectedProgram.callToActionUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-3 rounded-lg transition-colors"
-                  >
-                    {selectedProgram.callToActionText} <ArrowRight className="w-4 h-4" />
-                  </a>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
 
       <Footer />
     </div>

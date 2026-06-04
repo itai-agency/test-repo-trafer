@@ -266,6 +266,9 @@ export default function ServicesPage() {
   const [programs, setPrograms] = useState<LoanProgram[]>([]);
   const [loadingPrograms, setLoadingPrograms] = useState(true);
   const [selectedProgram, setSelectedProgram] = useState<LoanProgram | null>(null);
+  const [industryPrograms, setIndustryPrograms] = useState<any[]>([]);
+  const [loadingIndustry, setLoadingIndustry] = useState(true);
+  const [selectedIndustryProgram, setSelectedIndustryProgram] = useState<any>(null);
   const [heroReady, setHeroReady] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -303,6 +306,13 @@ export default function ServicesPage() {
     const target = Math.min(card.offsetLeft, maxScroll);
     container.scrollTo({ left: target, behavior: 'smooth' });
   }, [activeIndex]);
+
+  useEffect(() => {
+    BaseCrudService.getAll('industryalignedprograms')
+      .then(res => setIndustryPrograms(res.items || []))
+      .catch(() => setIndustryPrograms([]))
+      .finally(() => setLoadingIndustry(false));
+  }, []);
 
   useEffect(() => {
     BaseCrudService.getAll<LoanProgram>('loanPrograms')
@@ -652,11 +662,115 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      {/* ── 6. INDUSTRY-ALIGNED LENDING PROGRAMS ────────────────────── */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <AnimatedElement className="mb-16">
+            <div className="grid lg:grid-cols-2 gap-12 items-end">
+              <div>
+                <span className="text-red-600 text-xs font-bold uppercase tracking-widest">Explore Opportunities</span>
+                <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-3 leading-tight">
+                  Industry-Aligned<br />Lending Programs
+                </h2>
+              </div>
+              <div>
+                <p className="text-gray-500 text-base leading-relaxed">
+                  Discover specialized lending programs tailored to different industries and business needs. Each program is designed to support growth and success in your sector.
+                </p>
+              </div>
+            </div>
+          </AnimatedElement>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-8">
+            {loadingIndustry ? (
+              <div className="col-span-full text-center py-12 text-gray-500">Loading programs...</div>
+            ) : industryPrograms.length > 0 ? (
+              industryPrograms.map((program, i) => (
+                <AnimatedElement key={program._id} direction="up" delay={i * 80}>
+                  <div className="h-full rounded-[2rem] overflow-hidden bg-white border border-gray-100 shadow-lg shadow-gray-200/60 hover:shadow-2xl hover:shadow-gray-300/60 hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    {program.image && (
+                      <div className="relative w-full h-48 bg-gray-200 overflow-hidden">
+                        <Image src={program.image} alt={program.programTitle} className="w-full h-full object-cover" width={400} height={192} />
+                      </div>
+                    )}
+                    <div className="p-8 flex flex-col flex-grow">
+                      {program.category && (
+                        <span className="inline-block bg-red-50 text-red-600 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-3 self-start">
+                          {program.category}
+                        </span>
+                      )}
+                      {program.svgIconPath && program.svgIconViewBox && (
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox={program.svgIconViewBox} className="w-12 h-12 text-red-600 mb-4" fill="currentColor" aria-hidden="true">
+                          <path d={program.svgIconPath} />
+                        </svg>
+                      )}
+                      <h3 className="text-xl font-bold text-gray-900 mb-2">{program.programTitle}</h3>
+                      <p className="text-sm text-gray-500 leading-relaxed mb-6 flex-grow">{program.programDescription}</p>
+                      <button
+                        onClick={() => setSelectedIndustryProgram(program)}
+                        className="inline-flex items-center gap-2 text-red-600 hover:text-red-700 font-semibold text-sm transition-colors self-start"
+                      >
+                        View Details <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                </AnimatedElement>
+              ))
+            ) : (
+              <div className="col-span-full text-center py-12 text-gray-500">No programs available yet.</div>
+            )}
+          </div>
+        </div>
+      </section>
+
       <Footer />
 
-      {/* Modal */}
+      {/* Loan program modal */}
       {selectedProgram && (
         <ProgramModal program={selectedProgram} onClose={() => setSelectedProgram(null)} />
+      )}
+
+      {/* Industry program modal */}
+      {selectedIndustryProgram && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={() => setSelectedIndustryProgram(null)}>
+          <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+            <div className="sticky top-0 flex items-center justify-between p-6 border-b border-gray-200 bg-white">
+              <h2 className="text-2xl font-bold text-gray-900">{selectedIndustryProgram.programTitle}</h2>
+              <button onClick={() => setSelectedIndustryProgram(null)} className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+                <X className="w-6 h-6 text-gray-600" />
+              </button>
+            </div>
+            <div className="p-8 space-y-6">
+              {selectedIndustryProgram.image && (
+                <div className="rounded-2xl overflow-hidden">
+                  <Image src={selectedIndustryProgram.image} alt={selectedIndustryProgram.programTitle} className="w-full h-64 object-cover" width={600} height={256} />
+                </div>
+              )}
+              {selectedIndustryProgram.category && (
+                <span className="inline-block bg-red-50 text-red-600 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+                  {selectedIndustryProgram.category}
+                </span>
+              )}
+              {selectedIndustryProgram.svgIconPath && selectedIndustryProgram.svgIconViewBox && (
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox={selectedIndustryProgram.svgIconViewBox} className="w-16 h-16 text-red-600" fill="currentColor" aria-hidden="true">
+                  <path d={selectedIndustryProgram.svgIconPath} />
+                </svg>
+              )}
+              <div>
+                <h4 className="text-lg font-semibold text-gray-900 mb-2">Description</h4>
+                <p className="text-gray-600 leading-relaxed">{selectedIndustryProgram.programDescription}</p>
+              </div>
+              {selectedIndustryProgram.callToActionUrl && selectedIndustryProgram.callToActionText && (
+                <div className="pt-4 border-t border-gray-200">
+                  <a href={selectedIndustryProgram.callToActionUrl} target="_blank" rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-3 rounded-lg transition-colors">
+                    {selectedIndustryProgram.callToActionText} <ArrowRight className="w-4 h-4" />
+                  </a>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
