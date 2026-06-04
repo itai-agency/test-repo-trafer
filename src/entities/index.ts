@@ -130,6 +130,10 @@ export interface IndustryAlignedPrograms {
   /** @wixFieldType text */
   programTitle?: string;
   /** @wixFieldType text */
+  category?: string;
+  /** @wixFieldType image - Contains image URL, render with <Image> component, NOT as text */
+  image?: string;
+  /** @wixFieldType text */
   programDescription?: string;
   /** @wixFieldType text */
   svgIconPath?: string;

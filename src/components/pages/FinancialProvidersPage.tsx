@@ -1,8 +1,9 @@
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, X } from 'lucide-react';
 import { BaseCrudService } from '@/integrations';
+import { Image } from '@/components/ui/image';
 
 /* ─── Scroll animation ───────────────────────────────────────────────────── */
 const AnimatedElement: React.FC<{
@@ -64,6 +65,8 @@ export default function FinancialProvidersPage() {
   const [isLoadingFeatures, setIsLoadingFeatures] = useState(true);
   const [industryPrograms, setIndustryPrograms] = useState<any[]>([]);
   const [isLoadingIndustryPrograms, setIsLoadingIndustryPrograms] = useState(true);
+  const [selectedProgram, setSelectedProgram] = useState<any>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
     const t = setTimeout(() => setHeroReady(true), 100);
@@ -276,32 +279,61 @@ export default function FinancialProvidersPage() {
           </AnimatedElement>
 
           {/* Industry programs grid */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-8">
             {isLoadingIndustryPrograms ? (
               <div className="col-span-full text-center py-12 text-gray-500">Loading programs...</div>
             ) : industryPrograms.length > 0 ? (
               industryPrograms.map((program, i) => (
                 <AnimatedElement key={program._id} direction="up" delay={i * 80}>
-                  <div className="h-full rounded-[2rem] p-8 flex flex-col items-center text-center bg-white border border-gray-100 shadow-lg shadow-gray-200/60 hover:shadow-2xl hover:shadow-gray-300/60 hover:-translate-y-1 transition-all duration-300">
-                    <div className="mb-6 mt-2">
-                      {program.svgIconPath && program.svgIconViewBox && (
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox={program.svgIconViewBox} className="w-16 h-16 text-red-600 mx-auto" fill="currentColor" aria-hidden="true">
-                          <path d={program.svgIconPath} />
-                        </svg>
-                      )}
-                    </div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-3">{program.programTitle}</h3>
-                    <p className="text-sm text-gray-500 leading-relaxed mb-6 flex-grow">{program.programDescription}</p>
-                    {program.callToActionUrl && program.callToActionText && (
-                      <a
-                        href={program.callToActionUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-red-600 hover:text-red-700 font-semibold text-sm transition-colors"
-                      >
-                        {program.callToActionText} <ArrowRight className="w-4 h-4" />
-                      </a>
+                  <div className="h-full rounded-[2rem] overflow-hidden bg-white border border-gray-100 shadow-lg shadow-gray-200/60 hover:shadow-2xl hover:shadow-gray-300/60 hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    {/* Image section */}
+                    {program.image && (
+                      <div className="relative w-full h-48 bg-gray-200 overflow-hidden">
+                        <Image
+                          src={program.image}
+                          alt={program.programTitle}
+                          className="w-full h-full object-cover"
+                          width={400}
+                          height={192}
+                        />
+                      </div>
                     )}
+                    
+                    {/* Content section */}
+                    <div className="p-8 flex flex-col flex-grow">
+                      {/* Category badge */}
+                      {program.category && (
+                        <div className="mb-3">
+                          <span className="inline-block bg-red-50 text-red-600 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+                            {program.category}
+                          </span>
+                        </div>
+                      )}
+                      
+                      {/* Icon */}
+                      <div className="mb-4">
+                        {program.svgIconPath && program.svgIconViewBox && (
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox={program.svgIconViewBox} className="w-12 h-12 text-red-600" fill="currentColor" aria-hidden="true">
+                            <path d={program.svgIconPath} />
+                          </svg>
+                        )}
+                      </div>
+                      
+                      {/* Title and description */}
+                      <h3 className="text-xl font-bold text-gray-900 mb-2 text-left">{program.programTitle}</h3>
+                      <p className="text-sm text-gray-500 leading-relaxed mb-6 flex-grow text-left">{program.programDescription}</p>
+                      
+                      {/* Button */}
+                      <button
+                        onClick={() => {
+                          setSelectedProgram(program);
+                          setIsModalOpen(true);
+                        }}
+                        className="inline-flex items-center gap-2 text-red-600 hover:text-red-700 font-semibold text-sm transition-colors self-start"
+                      >
+                        View Details <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
                   </div>
                 </AnimatedElement>
               ))
@@ -476,6 +508,80 @@ export default function FinancialProvidersPage() {
           </div>
         </div>
       </section>
+
+      {/* Modal */}
+      {isModalOpen && selectedProgram && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            {/* Modal header */}
+            <div className="sticky top-0 flex items-center justify-between p-6 border-b border-gray-200 bg-white">
+              <h2 className="text-2xl font-bold text-gray-900">{selectedProgram.programTitle}</h2>
+              <button
+                onClick={() => setIsModalOpen(false)}
+                className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                aria-label="Close modal"
+              >
+                <X className="w-6 h-6 text-gray-600" />
+              </button>
+            </div>
+
+            {/* Modal content */}
+            <div className="p-8 space-y-6">
+              {/* Image */}
+              {selectedProgram.image && (
+                <div className="rounded-2xl overflow-hidden">
+                  <Image
+                    src={selectedProgram.image}
+                    alt={selectedProgram.programTitle}
+                    className="w-full h-64 object-cover"
+                    width={600}
+                    height={256}
+                  />
+                </div>
+              )}
+
+              {/* Category */}
+              {selectedProgram.category && (
+                <div>
+                  <span className="inline-block bg-red-50 text-red-600 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+                    {selectedProgram.category}
+                  </span>
+                </div>
+              )}
+
+              {/* Icon and title */}
+              <div>
+                {selectedProgram.svgIconPath && selectedProgram.svgIconViewBox && (
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox={selectedProgram.svgIconViewBox} className="w-16 h-16 text-red-600 mb-4" fill="currentColor" aria-hidden="true">
+                    <path d={selectedProgram.svgIconPath} />
+                  </svg>
+                )}
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">{selectedProgram.programTitle}</h3>
+              </div>
+
+              {/* Description */}
+              <div>
+                <h4 className="text-lg font-semibold text-gray-900 mb-2">Description</h4>
+                <p className="text-gray-600 leading-relaxed">{selectedProgram.programDescription}</p>
+              </div>
+
+              {/* Call to action */}
+              {selectedProgram.callToActionUrl && selectedProgram.callToActionText && (
+                <div className="pt-4 border-t border-gray-200">
+                  <a
+                    href={selectedProgram.callToActionUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-3 rounded-lg transition-colors"
+                  >
+                    {selectedProgram.callToActionText} <ArrowRight className="w-4 h-4" />
+                  </a>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       <Footer />
     </div>
