@@ -128,7 +128,13 @@ export interface IndustryAlignedPrograms {
   _createdDate?: Date;
   _updatedDate?: Date;
   /** @wixFieldType text */
+  subtitle?: string;
+  /** @wixFieldType text */
+  loanDetails?: string;
+  /** @wixFieldType text */
   programTitle?: string;
+  /** @wixFieldType text */
+  title?: string;
   /** @wixFieldType text */
   category?: string;
   /** @wixFieldType image - Contains image URL, render with <Image> component, NOT as text */
