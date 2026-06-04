@@ -2,7 +2,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Image } from '@/components/ui/image';
 import { BaseCrudService } from '@/integrations';
-import { BlogPost, BlogCategories } from '@/entities';
+import { BlogPosts as BlogPost, BlogCategories } from '@/entities';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, ChevronDown, Eye, MessageCircle, Heart } from 'lucide-react';
@@ -195,45 +195,45 @@ const SAMPLE_POSTS: BlogPost[] = [
     _id: 'sample-1',
     title: 'How Small Businesses Can Use Asset-Backed Lending to Grow Faster',
     slug: 'sample-1',
-    excerpt: 'Traditional bank loans are slow and hard to qualify for. Asset-backed lending lets you unlock capital tied up in your existing assets  here\'s how it works and when it makes sense.',
+    summary: 'Traditional bank loans are slow and hard to qualify for. Asset-backed lending lets you unlock capital tied up in your existing assets  here\'s how it works and when it makes sense.',
     category: 'Business Finance',
-    author: 'Yosmel Gonzalez',
-    readTime: 6,
+    authorName: 'Yosmel Gonzalez',
+    readingTime: 6,
     publishedDate: '2026-04-15',
-    published: true,
+    status: 'Published',
   },
   {
     _id: 'sample-2',
     title: 'Understanding Digital Asset Collateral: A Guide for Entrepreneurs',
     slug: 'sample-2',
-    excerpt: 'Crypto and digital assets can now serve as collateral for real business loans. We break down how lenders evaluate digital holdings and what you need to know before applying.',
+    summary: 'Crypto and digital assets can now serve as collateral for real business loans. We break down how lenders evaluate digital holdings and what you need to know before applying.',
     category: 'Digital Assets',
-    author: 'Yosmel Gonzalez',
-    readTime: 5,
+    authorName: 'Yosmel Gonzalez',
+    readingTime: 5,
     publishedDate: '2026-04-02',
-    published: true,
+    status: 'Published',
   },
   {
     _id: 'sample-3',
     title: '5 Financial Mistakes New Business Owners Make (And How to Avoid Them)',
     slug: 'sample-3',
-    excerpt: 'From mixing personal and business finances to ignoring cash flow forecasting  these five common mistakes can derail even the most promising startups. Learn how to sidestep them early.',
+    summary: 'From mixing personal and business finances to ignoring cash flow forecasting  these five common mistakes can derail even the most promising startups. Learn how to sidestep them early.',
     category: 'Financial Education',
-    author: 'Yosmel Gonzalez',
-    readTime: 4,
+    authorName: 'Yosmel Gonzalez',
+    readingTime: 4,
     publishedDate: '2026-03-20',
-    published: true,
+    status: 'Published',
   },
   {
     _id: 'sample-4',
     title: 'Why Your Credit Score Isn\'t the Whole Picture When Seeking Business Funding',
     slug: 'sample-4',
-    excerpt: 'Lenders look at far more than your FICO score. Revenue trends, collateral, industry risk, and cash flow all play a role. Here\'s how to present your business in the best light.',
+    summary: 'Lenders look at far more than your FICO score. Revenue trends, collateral, industry risk, and cash flow all play a role. Here\'s how to present your business in the best light.',
     category: 'Business Finance',
-    author: 'Yosmel Gonzalez',
-    readTime: 7,
+    authorName: 'Yosmel Gonzalez',
+    readingTime: 7,
     publishedDate: '2026-03-05',
-    published: true,
+    status: 'Published',
   },
 ];
 
