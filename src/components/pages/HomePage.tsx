@@ -16,6 +16,12 @@ import {
   TrendingUp,
 } from 'lucide-react';
 
+import { Calendar as CalendarIcon } from 'lucide-react';
+import { Calendar as CalendarComponent } from '@/components/ui/calendar';
+import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
+import { format } from 'date-fns';
+import { cn } from '@/lib/utils';
+
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -173,6 +179,7 @@ export default function HomePage() {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [businessType, setBusinessType] = useState('');
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [isHeroLoaded, setIsHeroLoaded] = useState(false);
   const [youGetIndex, setYouGetIndex] = useState(0);
@@ -206,7 +213,7 @@ export default function HomePage() {
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form submitted:", { fullName, email, businessType });
+    console.log("Form submitted:", { fullName, email, businessType, selectedDate });
     navigate('/success');
   };
 
@@ -530,62 +537,98 @@ export default function HomePage() {
             </p>
           </AnimatedElement>
 
-          {/* Cards Grid  3 Steps Flex Layout */}
-          <div className="flex flex-col lg:flex-row gap-6">
+          {/* Cards Grid - Steps on Left, Platform Preview on Right */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
 
-            {/* Step 1 */}
-            <AnimatedElement direction="up" delay={0} className="flex-1">
-              <div className="h-full bg-white rounded-[2rem] p-8 flex flex-col justify-between min-h-[340px] shadow-lg shadow-gray-200/60 border border-gray-100 transition-all duration-300 hover:shadow-2xl hover:shadow-gray-300/60 hover:-translate-y-1">
-                <div className="flex justify-between items-start">
-                  <span className="text-2xl font-bold text-gray-900">Step <span className="text-gray-400">01</span></span>
-                  <div className="w-40 h-40 -mt-6 -mr-4 flex items-center justify-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" className="w-24 h-24 text-gray-900" fill="currentColor" aria-hidden="true">
-                      <path d="M128.1 0c-35.3 0-64 28.7-64 64l0 384c0 35.3 28.7 64 64 64l146.2 0 10.9-54.5c4.3-21.7 15-41.6 30.6-57.2l132.2-132.2 0-97.5c0-17-6.7-33.3-18.7-45.3L322.8 18.7C310.8 6.7 294.5 0 277.6 0L128.1 0zM389.6 176l-93.5 0c-13.3 0-24-10.7-24-24l0-93.5 117.5 117.5zM332.3 466.9l-11.9 59.6c-.2 .9-.3 1.9-.3 2.9 0 8 6.5 14.6 14.6 14.6 1 0 1.9-.1 2.9-.3l59.6-11.9c12.4-2.5 23.8-8.6 32.7-17.5l118.9-118.9-80-80-118.9 118.9c-8.9 8.9-15 20.3-17.5 32.7zm267.8-123c22.1-22.1 22.1-57.9 0-80s-57.9-22.1-80 0l-28.8 28.8 80 80 28.8-28.8z" />
-                    </svg>
+            {/* Steps Column */}
+            <div className="lg:col-span-5 flex flex-col justify-center gap-6 w-full">
+              {/* Step 1 */}
+              <AnimatedElement direction="up" delay={0} className="w-full">
+                <div className="bg-white rounded-3xl p-6 flex items-start gap-5 shadow-lg border border-gray-100 transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5">
+                  <div className="flex-shrink-0">
+                    <span className="text-sm font-bold text-gray-400 block mb-1">Step 01</span>
+                    <div className="w-12 h-12 bg-gray-50 rounded-xl flex items-center justify-center text-gray-900">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" className="w-7 h-7" fill="currentColor" aria-hidden="true">
+                        <path d="M128.1 0c-35.3 0-64 28.7-64 64l0 384c0 35.3 28.7 64 64 64l146.2 0 10.9-54.5c4.3-21.7 15-41.6 30.6-57.2l132.2-132.2 0-97.5c0-17-6.7-33.3-18.7-45.3L322.8 18.7C310.8 6.7 294.5 0 277.6 0L128.1 0zM389.6 176l-93.5 0c-13.3 0-24-10.7-24-24l0-93.5 117.5 117.5zM332.3 466.9l-11.9 59.6c-.2 .9-.3 1.9-.3 2.9 0 8 6.5 14.6 14.6 14.6 1 0 1.9-.1 2.9-.3l59.6-11.9c12.4-2.5 23.8-8.6 32.7-17.5l118.9-118.9-80-80-118.9 118.9c-8.9 8.9-15 20.3-17.5 32.7zm267.8-123c22.1-22.1 22.1-57.9 0-80s-57.9-22.1-80 0l-28.8 28.8 80 80 28.8-28.8z" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div className="flex-grow">
+                    <h3 className="text-xl font-bold text-gray-900 mb-1.5">Sign Up</h3>
+                    <p className="text-sm text-gray-500 leading-relaxed">Complete a quick application with 12 questions about your business, either for deposits or funding needs.</p>
                   </div>
                 </div>
-                <div className="mt-8">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-3">Sign Up</h3>
-                  <p className="text-sm text-gray-500 leading-relaxed">Complete a quick application with 12 questions about your business, either for deposits or funding needs.</p>
-                </div>
-              </div>
-            </AnimatedElement>
+              </AnimatedElement>
 
-            {/* Step 2 (Highlighted) */}
-            <AnimatedElement direction="up" delay={150} className="flex-[1.1]">
-              <div className="h-full bg-[#DC2626] rounded-[2rem] p-8 flex flex-col justify-between min-h-[340px] shadow-2xl shadow-red-600/30 lg:-translate-y-4 transition-all duration-300 hover:shadow-[0_32px_64px_rgb(220,38,38,0.45)] hover:lg:-translate-y-5">
-                <div className="flex justify-between items-start">
-                  <span className="text-2xl font-bold text-white">Step <span className="text-red-200">02</span></span>
-                  <div className="w-40 h-40 -mt-6 -mr-4 flex items-center justify-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-24 h-24 text-white" fill="currentColor" aria-hidden="true">
-                      <path d="M268.9 53.2L152.3 182.8c-4.6 5.1-4.4 13 .5 17.9 30.5 30.5 80 30.5 110.5 0l31.8-31.8c4.2-4.2 9.5-6.5 14.9-6.9 6.8-.6 13.8 1.7 19 6.9L505.6 344 576 288 576 0 464 64 440.2 48.1C424.4 37.6 405.9 32 386.9 32l-70.4 0c-1.1 0-2.3 0-3.4 .1-16.9 .9-32.8 8.5-44.2 21.1zM116.6 150.7L223.4 32 183.8 32c-25.5 0-49.9 10.1-67.9 28.1L0 192 0 544 144 408 156.4 418.3c23 19.2 52 29.7 81.9 29.7l15.7 0-7-7c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l41 41 9 0c19.1 0 37.8-4.3 54.8-12.3L359 409c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l32 32 17.5-17.5c8.9-8.9 11.5-21.8 7.6-33.1l-137.9-136.8-14.9 14.9c-49.3 49.3-129.1 49.3-178.4 0-23-23-23.9-59.9-2.2-84z" />
-                    </svg>
+              {/* Step 2 (Highlighted) */}
+              <AnimatedElement direction="up" delay={150} className="w-full">
+                <div className="bg-[#DC2626] rounded-3xl p-6 flex items-start gap-5 shadow-xl transition-all duration-300 hover:shadow-2xl hover:shadow-red-600/25 hover:-translate-y-0.5">
+                  <div className="flex-shrink-0">
+                    <span className="text-sm font-bold text-red-200 block mb-1">Step 02</span>
+                    <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center text-white">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-7 h-7" fill="currentColor" aria-hidden="true">
+                        <path d="M268.9 53.2L152.3 182.8c-4.6 5.1-4.4 13 .5 17.9 30.5 30.5 80 30.5 110.5 0l31.8-31.8c4.2-4.2 9.5-6.5 14.9-6.9 6.8-.6 13.8 1.7 19 6.9L505.6 344 576 288 576 0 464 64 440.2 48.1C424.4 37.6 405.9 32 386.9 32l-70.4 0c-1.1 0-2.3 0-3.4 .1-16.9 .9-32.8 8.5-44.2 21.1zM116.6 150.7L223.4 32 183.8 32c-25.5 0-49.9 10.1-67.9 28.1L0 192 0 544 144 408 156.4 418.3c23 19.2 52 29.7 81.9 29.7l15.7 0-7-7c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l41 41 9 0c19.1 0 37.8-4.3 54.8-12.3L359 409c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l32 32 17.5-17.5c8.9-8.9 11.5-21.8 7.6-33.1l-137.9-136.8-14.9 14.9c-49.3 49.3-129.1 49.3-178.4 0-23-23-23.9-59.9-2.2-84z" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div className="flex-grow">
+                    <h3 className="text-xl font-bold text-white mb-1.5">Get Connected</h3>
+                    <p className="text-sm text-red-100 leading-relaxed">Connect directly with the financial providers and other capital sources for your unique situation.</p>
                   </div>
                 </div>
-                <div className="mt-8">
-                  <h3 className="text-2xl font-bold text-white mb-3">Get Connected</h3>
-                  <p className="text-sm text-red-100 leading-relaxed max-w-sm">Connect directly with the financial providers and other capital sources for your unique situation.</p>
-                </div>
-              </div>
-            </AnimatedElement>
+              </AnimatedElement>
 
-            {/* Step 3 */}
-            <AnimatedElement direction="up" delay={300} className="flex-1">
-              <div className="h-full bg-white rounded-[2rem] p-8 flex flex-col justify-between min-h-[340px] shadow-lg shadow-gray-200/60 border border-gray-100 transition-all duration-300 hover:shadow-2xl hover:shadow-gray-300/60 hover:-translate-y-1">
-                <div className="flex justify-between items-start">
-                  <span className="text-2xl font-bold text-gray-900">Step <span className="text-gray-400">03</span></span>
-                  <div className="w-40 h-40 -mt-6 -mr-4 flex items-center justify-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-24 h-24 text-gray-900" fill="currentColor" aria-hidden="true">
-                      <path d="M288-16c-13.3 0-24 10.7-24 24l0 12-1.8 0c-36.6 0-66.2 29.7-66.2 66.2 0 33.4 24.9 61.6 58 65.7l61 7.6c5.1 .6 9 5 9 10.2 0 5.7-4.6 10.2-10.2 10.2L240 180c-15.5 0-28 12.5-28 28s12.5 28 28 28l24 0 0 12c0 13.3 10.7 24 24 24s24-10.7 24-24l0-12 1.8 0c36.6 0 66.2-29.7 66.2-66.2 0-33.4-24.9-61.6-58-65.7l-61-7.6c-5.1-.6-9-5-9-10.2 0-5.7 4.6-10.2 10.2-10.2L328 76c15.5 0 28-12.5 28-28s-12.5-28-28-28l-16 0 0-12c0-13.3-10.7-24-24-24zM109.3 341.5L66.7 384 32 384c-17.7 0-32 14.3-32 32l0 64c0 17.7 14.3 32 32 32l320.5 0c29 0 57.3-9.3 80.7-26.5l126.6-93.3c17.8-13.1 21.6-38.1 8.5-55.9s-38.1-21.6-55.9-8.5L392.6 416 280 416c-13.3 0-24-10.7-24-24s10.7-24 24-24l72 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-152.2 0c-33.9 0-66.5 13.5-90.5 37.5z" />
-                    </svg>
+              {/* Step 3 */}
+              <AnimatedElement direction="up" delay={300} className="w-full">
+                <div className="bg-white rounded-3xl p-6 flex items-start gap-5 shadow-lg border border-gray-100 transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5">
+                  <div className="flex-shrink-0">
+                    <span className="text-sm font-bold text-gray-400 block mb-1">Step 03</span>
+                    <div className="w-12 h-12 bg-gray-50 rounded-xl flex items-center justify-center text-gray-900">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-7 h-7" fill="currentColor" aria-hidden="true">
+                        <path d="M288-16c-13.3 0-24 10.7-24 24l0 12-1.8 0c-36.6 0-66.2 29.7-66.2 66.2 0 33.4 24.9 61.6 58 65.7l61 7.6c5.1 .6 9 5 9 10.2 0 5.7-4.6 10.2-10.2 10.2L240 180c-15.5 0-28 12.5-28 28s12.5 28 28 28l24 0 0 12c0 13.3 10.7 24 24 24s24-10.7 24-24l0-12 1.8 0c36.6 0 66.2-29.7 66.2-66.2 0-33.4-24.9-61.6-58-65.7l-61-7.6c-5.1-.6-9-5-9-10.2 0-5.7 4.6-10.2 10.2-10.2L328 76c15.5 0 28-12.5 28-28s-12.5-28-28-28l-16 0 0-12c0-13.3-10.7-24-24-24zM109.3 341.5L66.7 384 32 384c-17.7 0-32 14.3-32 32l0 64c0 17.7 14.3 32 32 32l320.5 0c29 0 57.3-9.3 80.7-26.5l126.6-93.3c17.8-13.1 21.6-38.1 8.5-55.9s-38.1-21.6-55.9-8.5L392.6 416 280 416c-13.3 0-24-10.7-24-24s10.7-24 24-24l72 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-152.2 0c-33.9 0-66.5 13.5-90.5 37.5z" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div className="flex-grow">
+                    <h3 className="text-xl font-bold text-gray-900 mb-1.5">Receive Funds</h3>
+                    <p className="text-sm text-gray-500 leading-relaxed">Receive funds, open a checking account, or establish a new banking relationship faster and easier than ever before.</p>
                   </div>
                 </div>
-                <div className="mt-8">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-3">Receive Funds</h3>
-                  <p className="text-sm text-gray-500 leading-relaxed">Receive funds, open a checking account, or establish a new banking relationshipfaster and easier than ever before.</p>
+              </AnimatedElement>
+            </div>
+
+            {/* Platform Preview Column */}
+            <div className="lg:col-span-7 w-full flex flex-col justify-center">
+              <AnimatedElement direction="up" delay={200} className="w-full h-full flex flex-col justify-between">
+                <div className="relative group overflow-hidden rounded-[2rem] border border-gray-150 shadow-2xl bg-gray-50 aspect-[16/10] flex items-center justify-center">
+                  <Image
+                    src="/images/newplatform.png"
+                    alt="GeeGoals Platform Preview"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px] flex items-center justify-center transition-all duration-300 group-hover:bg-black/45">
+                    <div className="bg-white/95 backdrop-blur-md text-gray-900 font-extrabold uppercase tracking-[0.2em] text-xs sm:text-sm px-6 py-3 rounded-full shadow-xl border border-white/40 transform transition-transform duration-300 group-hover:scale-105">
+                      Coming Soon
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </AnimatedElement>
+                
+                <div className="mt-8 text-center flex flex-col items-center gap-4">
+                  <p className="text-gray-500 text-sm max-w-md">
+                    Our brand new platform is coming soon! In the meantime, you can test our current live MVP platform product.
+                  </p>
+                  <a
+                    href="https://app.yeegoals.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-3 bg-gray-900 hover:bg-red-600 text-white font-semibold px-8 py-4 rounded-full transition-all duration-300 hover:scale-105 shadow-xl hover:shadow-red-600/10 active:scale-95 group text-sm sm:text-base"
+                  >
+                    Test Current Product
+                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  </a>
+                </div>
+              </AnimatedElement>
+            </div>
 
           </div>
         </div>
@@ -875,23 +918,23 @@ export default function HomePage() {
                 Start Growing Your Business Today
               </h2>
               <p className="text-lg text-white/70 mb-8 leading-relaxed">
-                Don't let financial hurdles hold you back. Connect with trusted financial providers and unlock the funding your business deserves.
+                Most companies help businesses find financing. GeeGoals helps businesses determine whether financing supports sustainable growth.
               </p>
               <div className="flex items-center gap-4 text-white/80">
                 <CheckCircle2 className="h-6 w-6 text-primary" />
-                <span>No credit check required</span>
+                <span>Get your personalized Lendability Report</span>
               </div>
               <div className="flex items-center gap-4 text-white/80 mt-4">
                 <CheckCircle2 className="h-6 w-6 text-primary" />
-                <span>100% free to apply</span>
+                <span>Free 30-minute strategic consultation</span>
               </div>
             </AnimatedElement>
 
             <AnimatedElement direction="right">
               <Card className="bg-white border-0 shadow-2xl rounded-3xl overflow-hidden">
                 <div className="bg-primary p-8 text-center">
-                  <h3 className="text-2xl font-bold text-white mb-2">Connect with a Financial Provider Today</h3>
-                  <p className="text-white/80 text-sm">Get matched with a financial expert in minutes  no fees, no hassle.</p>
+                  <h3 className="text-2xl font-bold text-white mb-2">Book a Free Consultation Today</h3>
+                  <p className="text-white/85 text-sm font-medium tracking-wide">Unlock Lendable Growth</p>
                 </div>
                 <CardContent className="p-8">
                   <form onSubmit={handleFormSubmit} className="space-y-5">
@@ -928,13 +971,44 @@ export default function HomePage() {
                         required
                       />
                     </div>
+                    <div>
+                      <label className="text-xs font-bold text-secondary/60 uppercase tracking-wider mb-2 block">Select Date</label>
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <button
+                            type="button"
+                            className={cn(
+                              "w-full rounded-xl border-2 border-secondary/10 focus:border-primary h-14 bg-background/50 px-4 text-left font-normal flex items-center justify-between text-gray-700 hover:bg-gray-50 transition-colors",
+                              !selectedDate && "text-gray-400"
+                            )}
+                          >
+                            <span>
+                              {selectedDate ? format(selectedDate, "PPP") : "Select date for your call"}
+                            </span>
+                            <CalendarIcon className="h-5 w-5 text-gray-400" />
+                          </button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0 bg-white border border-gray-200 rounded-xl shadow-xl z-[9999]" align="start">
+                          <CalendarComponent
+                            mode="single"
+                            selected={selectedDate}
+                            onSelect={setSelectedDate}
+                            initialFocus
+                            disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
+                          />
+                        </PopoverContent>
+                      </Popover>
+                    </div>
                     <Button
                       type="submit"
                       size="lg"
                       className="w-full bg-primary hover:bg-primary/90 text-white font-bold rounded-xl h-14 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 mt-4"
                     >
-                      Get Matched Now
+                      Book Free Consultation
                     </Button>
+                    <p className="text-center text-xs text-gray-500 mt-4">
+                      Or check our <a href="/services" className="text-red-600 hover:underline font-semibold">Services Page</a> for tailored programs
+                    </p>
                   </form>
                 </CardContent>
               </Card>
