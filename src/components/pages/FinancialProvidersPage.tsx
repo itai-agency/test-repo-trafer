@@ -2,6 +2,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
+import { BaseCrudService } from '@/integrations';
 
 /* ─── Scroll animation ───────────────────────────────────────────────────── */
 const AnimatedElement: React.FC<{
@@ -38,33 +39,6 @@ const HERO_BENEFITS = [
   { num: '04', title: 'Pre-Vetted Business Leads', desc: 'Receive qualified, strategic leads that are ready to act.' },
 ];
 
-const FEATURES = [
-  {
-    viewBox: '0 0 512 512',
-    path: 'M448 256A192 192 0 1 0 64 256a192 192 0 1 0 384 0zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm256 80a80 80 0 1 0 0-160 80 80 0 1 0 0 160zm0-224a144 144 0 1 1 0 288 144 144 0 1 1 0-288zM224 256a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z',
-    title: 'Targeted Alignment',
-    desc: 'Match with growth-ready businesses by sector, location, and financial need.',
-  },
-  {
-    viewBox: '0 0 640 512',
-    path: 'M320 32c-8.1 0-16.1 1.4-23.7 4.1L15.8 137.4C6.3 140.9 0 149.9 0 160s6.3 19.1 15.8 22.6l280.6 101.3c4.5 1.6 9.1 2.4 13.7 2.4s9.2-.8 13.7-2.4L624.2 182.6c9.5-3.4 15.8-12.5 15.8-22.6s-6.3-19.1-15.8-22.6L343.7 36.1C336.1 33.4 328.1 32 320 32zM128 408c0 35.3 86 72 192 72s192-36.7 192-72L496 288l-176 64-176-64 0 120z',
-    title: 'Streamlined Education',
-    desc: 'Product-specific content controlled and approved by your institution.',
-  },
-  {
-    viewBox: '0 0 448 512',
-    path: 'M349.4 44.6c5.9-13.7 1.5-29.7-10.6-38.5s-28.6-8-39.9 1.8l-256 224c-10 8.8-13.6 22.9-8.9 35.3S50.7 288 64 288l111.5 0L98.6 467.4c-5.9 13.7-1.5 29.7 10.6 38.5s28.6 8 39.9-1.8l256-224c10-8.8 13.6-22.9 8.9-35.3s-16.6-20.7-29.9-20.7l-111.5 0 75.8-179.4z',
-    title: 'Shorter Sales Cycles',
-    desc: 'Informed, pre-qualified business owners who are ready to engage.',
-  },
-  {
-    viewBox: '0 0 512 512',
-    path: 'M256 0c4.6 0 9.2 1 13.4 2.9L457.7 82.8c22 9.3 38.4 31 38.3 57.2c-.5 99.2-41.3 280.7-213.6 363.2c-16.7 8-36.1 8-52.8 0C57.3 420.7 16.5 239.2 16 140c-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.8 1 251.4 0 256 0z',
-    title: 'Digital Compliance',
-    desc: 'Strengthen your digital footprint while staying fully compliant.',
-  },
-];
-
 const INSTITUTION_TYPES = ['Bank', 'Credit Union', 'CDFI', 'SBA Lender', 'Private Lender', 'Other'];
 
 const INPUT = [
@@ -86,10 +60,27 @@ export default function FinancialProvidersPage() {
     bestDate: '', bestTime: '', institutionType: '', message: '',
   });
   const [submitted, setSubmitted] = useState(false);
+  const [features, setFeatures] = useState<any[]>([]);
+  const [isLoadingFeatures, setIsLoadingFeatures] = useState(true);
 
   useEffect(() => {
     const t = setTimeout(() => setHeroReady(true), 100);
     return () => clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    const fetchFeatures = async () => {
+      try {
+        const result = await BaseCrudService.getAll('lendingprograms');
+        setFeatures(result.items || []);
+      } catch (error) {
+        console.error('Failed to fetch lending programs:', error);
+        setFeatures([]);
+      } finally {
+        setIsLoadingFeatures(false);
+      }
+    };
+    fetchFeatures();
   }, []);
 
   useEffect(() => {
@@ -221,19 +212,27 @@ export default function FinancialProvidersPage() {
 
           {/* 4-card feature grid */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {FEATURES.map(({ viewBox, path, title, desc }, i) => (
-              <AnimatedElement key={i} direction="up" delay={i * 80}>
-                <div className="h-full rounded-[2rem] p-8 flex flex-col items-center text-center bg-white border border-gray-100 shadow-lg shadow-gray-200/60 hover:shadow-2xl hover:shadow-gray-300/60 hover:-translate-y-1 transition-all duration-300">
-                  <div className="mb-6 mt-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox={viewBox} className="w-16 h-16 text-red-600 mx-auto" fill="currentColor" aria-hidden="true">
-                      <path d={path} />
-                    </svg>
+            {isLoadingFeatures ? (
+              <div className="col-span-full text-center py-12 text-gray-500">Loading programs...</div>
+            ) : features.length > 0 ? (
+              features.map((feature, i) => (
+                <AnimatedElement key={feature._id} direction="up" delay={i * 80}>
+                  <div className="h-full rounded-[2rem] p-8 flex flex-col items-center text-center bg-white border border-gray-100 shadow-lg shadow-gray-200/60 hover:shadow-2xl hover:shadow-gray-300/60 hover:-translate-y-1 transition-all duration-300">
+                    <div className="mb-6 mt-2">
+                      {feature.programSvgIconPath && feature.programSvgIconViewBox && (
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox={feature.programSvgIconViewBox} className="w-16 h-16 text-red-600 mx-auto" fill="currentColor" aria-hidden="true">
+                          <path d={feature.programSvgIconPath} />
+                        </svg>
+                      )}
+                    </div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-3">{feature.programTitle}</h3>
+                    <p className="text-sm text-gray-500 leading-relaxed">{feature.programDescription}</p>
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">{title}</h3>
-                  <p className="text-sm text-gray-500 leading-relaxed">{desc}</p>
-                </div>
-              </AnimatedElement>
-            ))}
+                </AnimatedElement>
+              ))
+            ) : (
+              <div className="col-span-full text-center py-12 text-gray-500">No programs available</div>
+            )}
           </div>
         </div>
       </section>

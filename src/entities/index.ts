@@ -117,3 +117,30 @@ export interface Goals {
   /** @wixFieldType text */
   stepsDescription?: string;
 }
+
+
+/**
+ * Collection ID: lendingprograms
+ * Interface for LendingPrograms
+ */
+export interface LendingPrograms {
+  _id: string;
+  _createdDate?: Date;
+  _updatedDate?: Date;
+  /** @wixFieldType text */
+  programTitle?: string;
+  /** @wixFieldType text */
+  programDescription?: string;
+  /** @wixFieldType text */
+  programSvgIconPath?: string;
+  /** @wixFieldType text */
+  programSvgIconViewBox?: string;
+  /** @wixFieldType text */
+  feature1Title?: string;
+  /** @wixFieldType text */
+  feature1Description?: string;
+  /** @wixFieldType text */
+  feature1SvgIconPath?: string;
+  /** @wixFieldType text */
+  feature1SvgIconViewBox?: string;
+}

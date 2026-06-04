@@ -122,7 +122,7 @@ function renderRicosNode(node: any, key: number | string): React.ReactNode {
       const caption = node.imageData?.caption || node.imageData?.image?.captions?.plainText || '';
       return src ? (
         <figure key={key} className="my-8">
-          <img src={src} alt={alt} className="w-full h-auto rounded-2xl" loading="lazy" style={{ display: 'block' }} />
+          <Image src={src} alt={alt} className="w-full h-auto rounded-2xl" loading="lazy" style={{ display: 'block' }} />
           {caption && (
             <figcaption className="text-sm text-gray-400 text-center mt-2 italic">{caption}</figcaption>
           )}
