@@ -3,8 +3,9 @@ import Footer from '@/components/Footer';
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { BaseCrudService } from '@/integrations';
-import { LendingPrograms } from '@/entities/index';
+import { LendingPrograms, IndustryAlignedPrograms } from '@/entities/index';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
+import { Image } from '@/components/ui/image';
 
 /* ─── Scroll animation ───────────────────────────────────────────────────── */
 const AnimatedElement: React.FC<{
@@ -91,6 +92,8 @@ export default function FinancialProvidersPage() {
   const [submitted, setSubmitted] = useState(false);
   const [lendingPrograms, setLendingPrograms] = useState<LendingPrograms[]>([]);
   const [isLoadingPrograms, setIsLoadingPrograms] = useState(true);
+  const [industryPrograms, setIndustryPrograms] = useState<IndustryAlignedPrograms[]>([]);
+  const [isLoadingIndustry, setIsLoadingIndustry] = useState(true);
 
   useEffect(() => {
     const t = setTimeout(() => setHeroReady(true), 100);
@@ -109,6 +112,20 @@ export default function FinancialProvidersPage() {
       }
     };
     fetchLendingPrograms();
+  }, []);
+
+  useEffect(() => {
+    const fetchIndustryPrograms = async () => {
+      try {
+        const result = await BaseCrudService.getAll<IndustryAlignedPrograms>('industryalignedprograms');
+        setIndustryPrograms(result.items || []);
+      } catch (error) {
+        console.error('Error fetching industry programs:', error);
+      } finally {
+        setIsLoadingIndustry(false);
+      }
+    };
+    fetchIndustryPrograms();
   }, []);
 
   useEffect(() => {
@@ -257,13 +274,98 @@ export default function FinancialProvidersPage() {
         </div>
       </section>
 
-      {/* ── 3. INDUSTRY-ALIGNED LENDING PROGRAMS ────────────────────────────── */}
+      {/* ── 3. INDUSTRY-ALIGNED PROGRAMS ──────────────────────────────────────── */}
+      <section className="py-28 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <AnimatedElement className="mb-16">
+            <div className="grid lg:grid-cols-2 gap-12 items-end">
+              <div>
+                <span className="text-red-600 text-xs font-bold uppercase tracking-widest">EXPLORE OPPORTUNITIES</span>
+                <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-3 leading-tight">
+                  Industry-Aligned<br />Lending Programs
+                </h2>
+              </div>
+              <div>
+                <p className="text-gray-500 text-base leading-relaxed">
+                  Discover specialized lending programs tailored to different industries and business needs. Each program is designed to support growth and success in your sector.
+                </p>
+              </div>
+            </div>
+          </AnimatedElement>
+
+          {isLoadingIndustry ? (
+            <div className="flex justify-center py-16">
+              <LoadingSpinner />
+            </div>
+          ) : industryPrograms.length > 0 ? (
+            <div className="grid md:grid-cols-2 gap-8">
+              {industryPrograms.map((program, i) => (
+                <AnimatedElement key={program._id} direction="up" delay={i * 80}>
+                  <div className="h-full rounded-2xl overflow-hidden bg-white border border-gray-100 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    {/* Image */}
+                    {program.image && (
+                      <div className="relative h-48 overflow-hidden bg-gray-100">
+                        <Image
+                          src={program.image}
+                          alt={program.programTitle || 'Program'}
+                          width={400}
+                          height={200}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    )}
+                    
+                    {/* Content */}
+                    <div className="p-8 flex flex-col flex-grow">
+                      <div className="mb-6">
+                        <span className="text-red-600 text-xs font-bold uppercase tracking-widest">{program.category || 'Program'}</span>
+                        <h3 className="text-2xl font-bold text-gray-900 mt-2 mb-2">{program.programTitle || program.title}</h3>
+                        {program.subtitle && (
+                          <p className="text-gray-600 text-sm">{program.subtitle}</p>
+                        )}
+                      </div>
+                      
+                      {program.programDescription && (
+                        <p className="text-gray-600 text-sm leading-relaxed mb-6">{program.programDescription}</p>
+                      )}
+
+                      {program.loanDetails && (
+                        <div className="mb-6 p-4 bg-gray-50 rounded-lg border border-gray-100">
+                          <p className="text-gray-700 text-sm leading-relaxed font-medium">{program.loanDetails}</p>
+                        </div>
+                      )}
+
+                      {program.callToActionText && program.callToActionUrl && (
+                        <div className="mt-auto pt-6 border-t border-gray-100">
+                          <a
+                            href={program.callToActionUrl}
+                            className="inline-flex items-center gap-2 text-red-600 hover:text-red-700 font-semibold text-sm transition-colors"
+                          >
+                            {program.callToActionText}
+                            <ArrowRight className="w-4 h-4" />
+                          </a>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </AnimatedElement>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-16">
+              <p className="text-gray-500 text-base">No industry programs available at this time.</p>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ── 4. LENDING PROGRAMS ────────────────────────────────────────────────── */}
       <section className="py-28 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6">
           <AnimatedElement className="mb-16">
             <div className="grid lg:grid-cols-2 gap-12 items-end">
               <div>
-                <span className="text-red-600 text-xs font-bold uppercase tracking-widest">Industry-Aligned Programs</span>
+                <span className="text-red-600 text-xs font-bold uppercase tracking-widest">Lending Solutions</span>
                 <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-3 leading-tight">
                   Lending Programs
                 </h2>
