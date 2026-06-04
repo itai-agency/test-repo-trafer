@@ -155,7 +155,13 @@ export interface LendingPrograms {
   _createdDate?: Date;
   _updatedDate?: Date;
   /** @wixFieldType text */
+  subtitle?: string;
+  /** @wixFieldType text */
+  loanDetails?: string;
+  /** @wixFieldType text */
   programTitle?: string;
+  /** @wixFieldType text */
+  title?: string;
   /** @wixFieldType text */
   programDescription?: string;
   /** @wixFieldType text */
