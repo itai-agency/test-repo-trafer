@@ -3,28 +3,8 @@ import Footer from '@/components/Footer';
 import { Image } from '@/components/ui/image';
 import { BaseCrudService } from '@/integrations';
 import { IndustryAlignedPrograms } from '@/entities';
-import { LoadingSpinner } from '@/components/ui/loading-spinner';
-
-export interface LoanProgram {
-  _id: string;
-  _createdDate?: Date;
-  _updatedDate?: Date;
-  title?: string;
-  subtitle?: string;
-  coverImage?: string;
-  eligibility?: string;
-  loanDetails?: string;
-  bestFor?: string;
-  notFor?: string;
-  requirements?: string;
-  documentation?: string;
-  limitations?: string;
-  financialInstitution?: string;
-  paymentLink?: string;
-  published?: boolean;
-}
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, X, Download, Check, XCircle } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Download, Check } from 'lucide-react';
 
 /* ─── Scroll animation ───────────────────────────────────────────────────── */
 const AnimatedElement: React.FC<{
@@ -59,89 +39,7 @@ function parseList(text?: string): string[] {
   return text.split('\n').map(s => s.trim()).filter(Boolean);
 }
 
-/* ─── Sample programs (shown until CMS loanPrograms collection is populated) */
-const SAMPLE_PROGRAMS: LoanProgram[] = [
-  {
-    _id: 'prog-1',
-    title: '$1K Startup Loan Program',
-    subtitle: 'For Startups',
-    eligibility: 'Must be a US Citizen\nNo felony or malfeasance convictions\nNo bankruptcies in the last 5 years\nNo Tax or Judgment Liens within the last 5 years\nAnnual Sales under $1M\nNo minimum FICO required',
-    loanDetails: 'Loan Amount: $1,000\nRate: 0%\nMonthly Payments: $10\nTerm: 7+ years\nNo Prepayment Penalty\nTurnaround Time: 3–4 weeks',
-    bestFor: 'Home-based businesses\nStart-ups',
-    notFor: 'Established businesses seeking large capital\nBusinesses with complex revenue structures',
-    requirements: 'Completed application\nProof of US Citizenship\nBasic business documentation',
-    documentation: 'Government-issued ID\nBusiness formation documents\nBank statements (last 3 months)',
-    limitations: 'Maximum loan amount: $1,000\nMust maintain active business status',
-    financialInstitution: 'Royal Business Bank',
-    published: true,
-  },
-  {
-    _id: 'prog-2',
-    title: 'SBA Microloan',
-    subtitle: 'Working Capital & Equipment',
-    eligibility: 'Must be a US Citizen or Permanent Resident\nBusiness must be for-profit\nMust meet SBA size standards\nMinimum FICO: 620',
-    loanDetails: 'Loan Amount: Up to $50,000\nRate: 8–13%\nTerm: Up to 6 years\nTurnaround Time: 4–6 weeks',
-    bestFor: 'Emerging small businesses\nWomen and minority-owned businesses\nNon-profits with commercial activity',
-    notFor: 'Large-scale real estate purchases\nBusinesses in restricted industries',
-    financialInstitution: 'SBA-Approved Microlender',
-    published: true,
-  },
-  {
-    _id: 'prog-3',
-    title: 'Business Line of Credit',
-    subtitle: 'Revolving Working Capital',
-    eligibility: 'Minimum 1 year in business\nMinimum annual revenue: $120,000\nMinimum FICO: 650\nNo major derogatory credit events in last 2 years',
-    loanDetails: 'Credit Limit: $10K–$250K\nRate: Prime + 2–6%\nRevolving credit line\nTurnaround Time: 1–2 weeks',
-    bestFor: 'Seasonal businesses\nCompanies managing cash flow gaps\nFreelancers and contractors',
-    notFor: 'Start-ups under 1 year\nBusinesses with annual revenue under $120K',
-    financialInstitution: 'Multiple Financial Partners',
-    published: true,
-  },
-  {
-    _id: 'prog-4',
-    title: 'Equipment Financing',
-    subtitle: 'Asset-Backed Lending',
-    eligibility: 'Minimum 2 years in business\nMinimum FICO: 630\nEquipment must be for business use\nNo recent bankruptcies',
-    loanDetails: 'Loan Amount: Up to $500,000\nRate: 5–15%\nTerm: 2–7 years\nTurnaround Time: 5–10 business days',
-    bestFor: 'Construction companies\nManufacturers\nRestaurants and food service\nHealthcare providers',
-    notFor: 'Purely speculative purchases\nPersonal-use equipment',
-    financialInstitution: 'Multiple Equipment Lenders',
-    published: true,
-  },
-  {
-    _id: 'prog-5',
-    title: 'Commercial Real Estate',
-    subtitle: 'Property Purchase & Refinance',
-    eligibility: 'Must be a US Citizen or Permanent Resident\nMinimum FICO: 680\nDebt Service Coverage Ratio ≥ 1.25\nMinimum 20% down payment',
-    loanDetails: 'Loan Amount: $500K–$5M\nRate: 5.5–8.5%\nTerm: 10–25 years\nTurnaround Time: 6–10 weeks',
-    bestFor: 'Business property purchases\nOwner-occupied commercial buildings\nInvestment properties',
-    notFor: 'Residential properties\nShort-term flipping strategies',
-    financialInstitution: 'Hanmi Bank / Eagle Community Credit Union',
-    published: true,
-  },
-  {
-    _id: 'prog-6',
-    title: 'Invoice Factoring',
-    subtitle: 'Accounts Receivable Financing',
-    eligibility: 'Must have outstanding B2B invoices\nNo minimum FICO required\nInvoices must be from creditworthy customers\nMinimum invoice value: $10,000',
-    loanDetails: 'Advance Rate: 80–95% of invoice value\nFee: 1–5% per month\nNo fixed repayment term\nTurnaround Time: 24–72 hours',
-    bestFor: 'B2B service providers\nManufacturers with net-30/60/90 terms\nFreight and logistics companies',
-    notFor: 'B2C businesses\nBusinesses with disputed invoices',
-    financialInstitution: 'TMC Community Capital',
-    published: true,
-  },
-  {
-    _id: 'prog-7',
-    title: 'Merchant Cash Advance',
-    subtitle: 'Revenue-Based Financing',
-    eligibility: 'Must process credit card sales\nMinimum 6 months in business\nMinimum monthly revenue: $10,000\nNo minimum FICO required',
-    loanDetails: 'Advance: $5K–$500K\nFactor Rate: 1.15–1.50\nRepayment: % of daily sales\nTurnaround Time: 1–3 business days',
-    bestFor: 'Retail businesses\nRestaurants\nE-commerce stores\nEmergency capital needs',
-    notFor: 'Businesses with low card volume\nThose seeking the lowest-cost financing',
-    financialInstitution: 'Multiple Merchant Lenders',
-    published: true,
-  },
-];
+
 
 const CARD_GRADIENTS = [
   'from-red-600 via-red-800 to-gray-900',
@@ -153,193 +51,71 @@ const CARD_GRADIENTS = [
   'from-red-700 via-gray-800 to-black',
 ];
 
-/* ─── Program Modal ──────────────────────────────────────────────────────── */
-function ProgramModal({ program, onClose }: { program: LoanProgram; onClose: () => void }) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    document.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
-    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = ''; };
-  }, [onClose]);
 
-  const Section = ({ title, items, icon }: { title: string; items: string[]; icon: 'check' | 'x' }) => (
-    items.length === 0 ? null : (
-      <div className="mb-6">
-        <h4 className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">{title}</h4>
-        <ul className="space-y-2">
-          {items.map((item, i) => (
-            <li key={i} className="flex items-start gap-2.5 text-sm text-gray-700">
-              {icon === 'check'
-                ? <Check className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
-                : <XCircle className="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5" />
-              }
-              {item}
-            </li>
-          ))}
-        </ul>
-      </div>
-    )
-  );
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-end md:items-center justify-center p-0 md:p-6" onClick={onClose}>
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
-      <div
-        className="relative bg-white w-full md:max-w-2xl max-h-[92vh] md:rounded-3xl rounded-t-3xl overflow-y-auto shadow-2xl"
-        onClick={e => e.stopPropagation()}
-      >
-        {/* Header */}
-        <div className="sticky top-0 bg-white border-b border-gray-100 px-6 py-5 flex items-start justify-between z-10">
-          <div>
-            {program.subtitle && <p className="text-xs font-bold uppercase tracking-widest text-red-600 mb-1">{program.subtitle}</p>}
-            <h3 className="text-xl font-bold text-gray-900 leading-tight">{program.title}</h3>
-          </div>
-          <button onClick={onClose} className="ml-4 flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 transition-colors">
-            <X className="w-4 h-4 text-gray-600" />
-          </button>
-        </div>
-
-        {/* Body */}
-        <div className="px-6 py-6">
-          <Section title="Eligibility" items={parseList(program.eligibility)} icon="check" />
-          <Section title="Loan Details" items={parseList(program.loanDetails)} icon="check" />
-
-          {parseList(program.bestFor).length > 0 && (
-            <div className="mb-6">
-              <h4 className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">Best For</h4>
-              <ul className="space-y-2">
-                {parseList(program.bestFor).map((item, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-sm text-gray-700">
-                    <Check className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" /> {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          <Section title="Not For" items={parseList(program.notFor)} icon="x" />
-          <Section title="Requirements" items={parseList(program.requirements)} icon="check" />
-          <Section title="Possible Documentation" items={parseList(program.documentation)} icon="check" />
-          <Section title="Limitations" items={parseList(program.limitations)} icon="x" />
-
-          {program.financialInstitution && (
-            <div className="mb-8 p-4 bg-gray-50 rounded-2xl border border-gray-100">
-              <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-1">Financial Institution</p>
-              <p className="text-gray-900 font-semibold">{program.financialInstitution}</p>
-            </div>
-          )}
-
-          {/* Assistance CTA */}
-          <div className="border-t border-gray-100 pt-6">
-            <p className="text-gray-600 text-sm mb-4 leading-relaxed">
-              Need help navigating your options? Our lending specialists will guide you through the application process.
-            </p>
-            <a
-              href={program.paymentLink || '#'}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between w-full bg-gray-900 hover:bg-red-600 text-white px-6 py-4 rounded-2xl font-semibold transition-all duration-300 group"
-            >
-              <span>Need Help Navigating Options  $50 Loan Assistance Fee</span>
-              <ArrowRight className="w-5 h-5 flex-shrink-0 ml-3 group-hover:translate-x-1 transition-transform duration-200" />
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ProgramCard({ program, index, onViewDetails }: { program: LoanProgram; index: number; onViewDetails: () => void }) {
-  return (
-    <div className="group rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
-        <div className="aspect-[3/4] relative">
-          {program.coverImage ? (
-            <Image src={program.coverImage} alt={program.title || ''} className="w-full h-full object-cover" />
-          ) : (
-            <div className={`w-full h-full bg-gradient-to-br ${CARD_GRADIENTS[index % CARD_GRADIENTS.length]} flex flex-col items-start justify-end p-6`}>
-              <span className="text-white/60 text-xs font-bold uppercase tracking-widest mb-2">{program.subtitle}</span>
-              <h3 className="text-white text-xl font-bold leading-tight">{program.title}</h3>
-              {parseList(program.loanDetails).slice(0, 2).map((d, i) => (
-                <p key={i} className="text-white/50 text-xs mt-1">{d}</p>
-              ))}
-            </div>
-          )}
-        </div>
-        <div className="bg-white border border-t-0 border-gray-100 p-4">
-          <p className="text-xs font-bold uppercase tracking-wider text-red-600 mb-0.5">{program.subtitle}</p>
-          <p className="text-gray-900 font-bold text-sm mb-3 leading-snug">{program.title}</p>
-          <button
-            onClick={onViewDetails}
-            className="w-full flex items-center justify-center gap-2 bg-gray-900 hover:bg-red-600 text-white text-xs font-semibold py-2.5 rounded-full transition-all duration-300"
-          >
-            View Program Details <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
-    </div>
-  );
-}
 
 /* ─── Page ───────────────────────────────────────────────────────────────── */
 export default function ServicesPage() {
-  const [programs, setPrograms] = useState<LoanProgram[]>([]);
-  const [loadingPrograms, setLoadingPrograms] = useState(true);
-  const [selectedProgram, setSelectedProgram] = useState<LoanProgram | null>(null);
   const [industryPrograms, setIndustryPrograms] = useState<IndustryAlignedPrograms[]>([]);
   const [loadingIndustry, setLoadingIndustry] = useState(true);
   const [heroReady, setHeroReady] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const carouselRef = useRef<HTMLDivElement>(null);
-  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  // Industry Programs Carousel
+  const [activeIndustryIndex, setActiveIndustryIndex] = useState(0);
+  const [isIndustryPaused, setIsIndustryPaused] = useState(false);
+  const industryCarouselRef = useRef<HTMLDivElement>(null);
+  const industryCardRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  /* Helper: compute the max scrollable index for a carousel */
+  const getMaxIndex = (containerRef: React.RefObject<HTMLDivElement | null>, refs: React.MutableRefObject<(HTMLDivElement | null)[]>, total: number) => {
+    const container = containerRef.current;
+    if (!container || total === 0) return 0;
+    const firstCard = refs.current[0];
+    if (!firstCard) return total - 1;
+    const cardWidth = firstCard.offsetWidth;
+    const gap = 24; // gap-6 = 1.5rem = 24px
+    const visibleCards = Math.floor((container.clientWidth + gap) / (cardWidth + gap));
+    return Math.max(0, total - visibleCards);
+  };
 
   useEffect(() => {
     const t = setTimeout(() => setHeroReady(true), 100);
     return () => clearTimeout(t);
   }, []);
 
-  /* Auto-advance every 3 seconds  stop at last scrollable index, then loop */
+  /* Auto-advance every 3 seconds for industry carousel */
   useEffect(() => {
-    if (isPaused || programs.length === 0) return;
+    if (isIndustryPaused || industryPrograms.length === 0) return;
     const timer = setInterval(() => {
-      setActiveIndex(prev => {
-        const container = carouselRef.current;
-        const maxScroll = container ? container.scrollWidth - container.clientWidth : Infinity;
-        const lastScrollable = cardRefs.current.findLastIndex(
-          c => c && c.offsetLeft <= maxScroll
-        );
-        const limit = lastScrollable >= 0 ? lastScrollable : programs.length - 1;
-        return prev >= limit ? 0 : prev + 1;
+      setActiveIndustryIndex(prev => {
+        const maxIdx = getMaxIndex(industryCarouselRef, industryCardRefs, industryPrograms.length);
+        return prev >= maxIdx ? 0 : prev + 1;
       });
     }, 3000);
     return () => clearInterval(timer);
-  }, [isPaused, programs.length]);
+  }, [isIndustryPaused, industryPrograms.length]);
 
-  /* Scroll to active card  clamp so we never scroll past the last real card */
+  /* Scroll to active industry card */
   useEffect(() => {
-    const container = carouselRef.current;
-    const card = cardRefs.current[activeIndex];
-    if (!card || !container) return;
+    const container = industryCarouselRef.current;
+    if (!container) return;
+    if (activeIndustryIndex === 0) {
+      container.scrollTo({ left: 0, behavior: 'smooth' });
+      return;
+    }
+    const firstCard = industryCardRefs.current[0];
+    if (!firstCard) return;
+    const cardWidth = firstCard.offsetWidth;
+    const gap = 24;
+    const scrollTarget = activeIndustryIndex * (cardWidth + gap);
     const maxScroll = container.scrollWidth - container.clientWidth;
-    const target = Math.min(card.offsetLeft, maxScroll);
-    container.scrollTo({ left: target, behavior: 'smooth' });
-  }, [activeIndex]);
+    container.scrollTo({ left: Math.min(scrollTarget, maxScroll), behavior: 'smooth' });
+  }, [activeIndustryIndex]);
 
   useEffect(() => {
     BaseCrudService.getAll('industryalignedprograms')
       .then(res => setIndustryPrograms(res.items || []))
       .catch(() => setIndustryPrograms([]))
       .finally(() => setLoadingIndustry(false));
-  }, []);
-
-  useEffect(() => {
-    BaseCrudService.getAll<LoanProgram>('loanPrograms')
-      .then(res => {
-        const live = (res.items || []).filter(p => p.published !== false && p.title);
-        setPrograms(live.length > 0 ? live : SAMPLE_PROGRAMS);
-      })
-      .catch(() => setPrograms(SAMPLE_PROGRAMS))
-      .finally(() => setLoadingPrograms(false));
   }, []);
 
   const heroItem = (delay: number): React.CSSProperties => ({
@@ -349,12 +125,12 @@ export default function ServicesPage() {
     transform: heroReady ? 'translateY(0)' : 'translateY(24px)',
   });
 
-  const scrollCarousel = (dir: 'left' | 'right') => {
-    setActiveIndex(prev =>
-      dir === 'right'
-        ? (prev + 1) % programs.length
-        : (prev - 1 + programs.length) % programs.length
-    );
+  const scrollIndustryCarousel = (dir: 'left' | 'right') => {
+    setActiveIndustryIndex(prev => {
+      const maxIdx = getMaxIndex(industryCarouselRef, industryCardRefs, industryPrograms.length);
+      if (dir === 'right') return prev >= maxIdx ? 0 : prev + 1;
+      return prev <= 0 ? maxIdx : prev - 1;
+    });
   };
 
   return (
@@ -590,26 +366,26 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* ── 5. LOAN PROGRAMS CAROUSEL ────────────────────────────────── */}
-      <section className="py-24 bg-[#F9FAFB]">
+      {/* ── 5. INDUSTRY-ALIGNED LENDING PROGRAMS ────────────────────── */}
+      <section className="py-28 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <AnimatedElement className="flex items-end justify-between mb-12 flex-wrap gap-6">
             <div>
-              <span className="text-red-600 text-xs font-bold uppercase tracking-widest">Lending Programs</span>
+              <span className="text-red-600 text-xs font-bold uppercase tracking-widest">EXPLORE OPPORTUNITIES</span>
               <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-2 leading-tight">
-                Explore Industry-Aligned<br />Lending Programs
+                Industry-Aligned<br />Lending Programs
               </h2>
             </div>
             {/* Carousel nav */}
             <div className="flex items-center gap-3">
               <button
-                onClick={() => scrollCarousel('left')}
+                onClick={() => scrollIndustryCarousel('left')}
                 className="w-11 h-11 rounded-full border border-gray-200 bg-white flex items-center justify-center hover:bg-gray-900 hover:border-gray-900 hover:text-white transition-all duration-200"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <button
-                onClick={() => scrollCarousel('right')}
+                onClick={() => scrollIndustryCarousel('right')}
                 className="w-11 h-11 rounded-full border border-gray-200 bg-white flex items-center justify-center hover:bg-gray-900 hover:border-gray-900 hover:text-white transition-all duration-200"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -617,135 +393,81 @@ export default function ServicesPage() {
             </div>
           </AnimatedElement>
 
-          {loadingPrograms ? (
+          {loadingIndustry ? (
             <div className="flex gap-6">
               {[...Array(4)].map((_, i) => (
                 <div key={i} className="flex-shrink-0 w-72 rounded-2xl bg-gray-200 animate-pulse aspect-[3/4]" />
               ))}
             </div>
-          ) : (
+          ) : industryPrograms.length > 0 ? (
             <>
-              <style>{`#loan-carousel::-webkit-scrollbar { display: none; }`}</style>
+              <style>{`#industry-carousel::-webkit-scrollbar { display: none; }`}</style>
               <div
-                id="loan-carousel"
-                ref={carouselRef}
-                className="flex gap-6 overflow-x-auto pb-4 scroll-smooth"
-                style={{ scrollSnapType: 'x mandatory', scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-                onMouseEnter={() => setIsPaused(true)}
-                onMouseLeave={() => setIsPaused(false)}
+                id="industry-carousel"
+                ref={industryCarouselRef}
+                className="flex gap-6 overflow-x-auto pb-4"
+                style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+                onMouseEnter={() => setIsIndustryPaused(true)}
+                onMouseLeave={() => setIsIndustryPaused(false)}
               >
-                {programs.map((program, i) => (
+                {industryPrograms.map((program, i) => (
                   <div
                     key={program._id}
-                    ref={el => { cardRefs.current[i] = el; }}
-                    className="flex-shrink-0 w-64 md:w-72 snap-start"
+                    ref={el => { industryCardRefs.current[i] = el; }}
+                    className="flex-shrink-0 w-64 md:w-72"
                   >
-                    <ProgramCard
-                      program={program}
-                      index={i}
-                      onViewDetails={() => setSelectedProgram(program)}
-                    />
+                    <div className="group rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col h-full text-left">
+                      <div className="aspect-[3/4] relative flex-shrink-0 flex flex-col items-start justify-end p-6 overflow-hidden">
+                        {program.image ? (
+                          <>
+                            <Image src={program.image} alt={program.programTitle || ''} className="absolute inset-0 w-full h-full object-cover z-0" />
+                            <div className="absolute inset-0 bg-black/45 z-10" />
+                          </>
+                        ) : (
+                          <div className={`absolute inset-0 bg-gradient-to-br ${CARD_GRADIENTS[i % CARD_GRADIENTS.length]} z-0`} />
+                        )}
+                        <div className="relative z-20 w-full">
+                          <span className="text-white/60 text-xs font-bold uppercase tracking-widest mb-2 block">{program.subtitle || program.category || 'Program'}</span>
+                          <h3 className="text-white text-xl font-bold leading-tight mb-2">{program.programTitle || program.title}</h3>
+                          {program.loanDetails && parseList(program.loanDetails).slice(0, 2).map((d, idx) => (
+                            <p key={idx} className="text-white/50 text-xs mt-1">{d}</p>
+                          ))}
+                        </div>
+                      </div>
+                      <div className="bg-white border border-t-0 border-gray-100 p-4 flex flex-col flex-grow justify-between">
+                        <div>
+                          <p className="text-xs font-bold uppercase tracking-wider text-red-600 mb-0.5">{program.subtitle || program.category || 'Program'}</p>
+                          <p className="text-gray-900 font-bold text-sm mb-3 leading-snug">{program.programTitle || program.title}</p>
+                        </div>
+                        {program.callToActionUrl && program.callToActionText && (
+                          <a
+                            href={program.callToActionUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="w-full flex items-center justify-center gap-2 bg-gray-900 hover:bg-red-600 text-white text-xs font-semibold py-2.5 rounded-full transition-all duration-300"
+                          >
+                            {program.callToActionText} <ArrowRight className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
                   </div>
                 ))}
               </div>
 
-              {/* Dot indicators  only show indices that actually scroll the carousel */}
+              {/* Dot indicators */}
               <div className="flex justify-center gap-2 mt-6">
-                {programs.map((_, i) => {
-                  const container = carouselRef.current;
-                  const card = cardRefs.current[i];
-                  if (container && card) {
-                    const maxScroll = container.scrollWidth - container.clientWidth;
-                    if (card.offsetLeft > maxScroll) return null;
-                  }
-                  return (
-                    <button
-                      key={i}
-                      onClick={() => setActiveIndex(i)}
-                      className={`rounded-full transition-all duration-300 ${
-                        i === activeIndex ? 'w-6 h-2 bg-red-600' : 'w-2 h-2 bg-gray-300 hover:bg-gray-400'
-                      }`}
-                    />
-                  );
-                })}
+                {Array.from({ length: getMaxIndex(industryCarouselRef, industryCardRefs, industryPrograms.length) + 1 }, (_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActiveIndustryIndex(i)}
+                    className={`rounded-full transition-all duration-300 ${
+                      i === activeIndustryIndex ? 'w-6 h-2 bg-red-600' : 'w-2 h-2 bg-gray-300 hover:bg-gray-400'
+                    }`}
+                  />
+                ))}
               </div>
             </>
-          )}
-
-          <AnimatedElement className="mt-12 text-center">
-            <p className="text-gray-400 text-sm">
-              Programs and eligibility requirements are subject to change. Contact us to confirm current availability.
-            </p>
-          </AnimatedElement>
-        </div>
-      </section>
-
-      {/* ── 6. INDUSTRY-ALIGNED LENDING PROGRAMS ────────────────────── */}
-      <section className="py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <AnimatedElement className="mb-16">
-            <div className="grid lg:grid-cols-2 gap-12 items-end">
-              <div>
-                <span className="text-red-600 text-xs font-bold uppercase tracking-widest">EXPLORE OPPORTUNITIES</span>
-                <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-3 leading-tight">
-                  Industry-Aligned<br />Lending Programs
-                </h2>
-              </div>
-              <div>
-                <p className="text-gray-500 text-base leading-relaxed">
-                  Discover specialized lending programs tailored to different industries and business needs. Each program is designed to support growth and success in your sector.
-                </p>
-              </div>
-            </div>
-          </AnimatedElement>
-
-          {loadingIndustry ? (
-            <div className="flex justify-center py-16">
-              <LoadingSpinner />
-            </div>
-          ) : industryPrograms.length > 0 ? (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {industryPrograms.map((program, i) => (
-                <AnimatedElement key={program._id} direction="up" delay={i * 80}>
-                  <div className="group rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col h-full text-left">
-                    <div className="aspect-[3/4] relative flex-shrink-0 flex flex-col items-start justify-end p-6 overflow-hidden">
-                      {program.image ? (
-                        <>
-                          <Image src={program.image} alt={program.programTitle || ''} className="absolute inset-0 w-full h-full object-cover z-0" />
-                          <div className="absolute inset-0 bg-black/45 z-10" />
-                        </>
-                      ) : (
-                        <div className={`absolute inset-0 bg-gradient-to-br ${CARD_GRADIENTS[i % CARD_GRADIENTS.length]} z-0`} />
-                      )}
-                      <div className="relative z-20 w-full">
-                        <span className="text-white/60 text-xs font-bold uppercase tracking-widest mb-2 block">{program.category || 'Program'}</span>
-                        <h3 className="text-white text-xl font-bold leading-tight mb-2">{program.programTitle || program.title}</h3>
-                        {program.loanDetails && parseList(program.loanDetails).slice(0, 2).map((d, idx) => (
-                          <p key={idx} className="text-white/50 text-xs mt-1">{d}</p>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="bg-white border border-t-0 border-gray-100 p-4 flex flex-col flex-grow justify-between">
-                      <div>
-                        <p className="text-xs font-bold uppercase tracking-wider text-red-600 mb-0.5">{program.category || 'Program'}</p>
-                        <p className="text-gray-900 font-bold text-sm mb-3 leading-snug">{program.programTitle || program.title}</p>
-                      </div>
-                      
-                      {program.callToActionUrl && program.callToActionText && (
-                        <a
-                          href={program.callToActionUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="w-full flex items-center justify-center gap-2 bg-gray-900 hover:bg-red-600 text-white text-xs font-semibold py-2.5 rounded-full transition-all duration-300"
-                        >
-                          {program.callToActionText} <ArrowRight className="w-3.5 h-3.5" />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </AnimatedElement>
-              ))}
-            </div>
           ) : (
             <div className="text-center py-16">
               <p className="text-gray-500 text-base">No industry programs available at this time.</p>
@@ -755,11 +477,6 @@ export default function ServicesPage() {
       </section>
 
       <Footer />
-
-      {/* Loan program modal */}
-      {selectedProgram && (
-        <ProgramModal program={selectedProgram} onClose={() => setSelectedProgram(null)} />
-      )}
     </div>
   );
 }

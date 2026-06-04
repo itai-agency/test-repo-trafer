@@ -133,19 +133,19 @@ const AnimatedElement: React.FC<{children: React.ReactNode; className?: string; 
 };
 
 const YOU_GET_ITEMS = [
-  { text: 'Higher Loan Approvals', Icon: TrendingUp },
-  { text: 'More Competitive Rates', Icon: Percent },
-  { text: 'Personalized Industry Expertise', Icon: Award },
+  { text: 'Improve Cash Flow', Icon: TrendingUp },
+  { text: 'Strengthen Operations', Icon: Percent },
+  { text: 'Build Lender Confidence', Icon: Award },
 ];
 
 const HERO_SEQUENCE: (string | number)[] = [
   600,
-  'Does Your Bank Actually\nUnderstand Your Business?',
+  'Become a Business\nBanks want to Lend To™',
 ];
 
 const FAQItem: React.FC<{
   question: string;
-  answer: string;
+  answer: React.ReactNode;
   isOpen: boolean;
   onClick: () => void;
   onMouseEnter: () => void;
@@ -161,8 +161,8 @@ const FAQItem: React.FC<{
         <ChevronDown className="w-4 h-4" />
       </div>
     </div>
-    <div className={`overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0'}`}>
-      <p className="px-6 pb-6 text-gray-500 text-sm leading-relaxed">{answer}</p>
+    <div className={`overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'}`}>
+      <div className="px-6 pb-6 text-gray-500 text-sm leading-relaxed">{answer}</div>
     </div>
   </div>
 );
@@ -211,10 +211,64 @@ export default function HomePage() {
   };
 
 
-  const faqs = [
-    { question: "How do I apply for a loan through this platform?", answer: "Simply click the 'Apply Online' button and fill out our quick 12-question form. It takes less than 5 minutes." },
-    { question: "How long does it take to get connected with a financial provider?", answer: "Most businesses are matched with a qualified banking partner within 24-48 hours of submitting their application." },
-    { question: "Is my personal and business information secure?", answer: "Yes, we use bank-level encryption to ensure all your data is kept strictly confidential and secure." }
+  const faqs: { question: string; answer: React.ReactNode }[] = [
+    {
+      question: "How much does the Lendability Report cost?",
+      answer: "$500"
+    },
+    {
+      question: "How long does it take?",
+      answer: "One week if you have all your documents organized and ready to share."
+    },
+    {
+      question: "Do you also help access capital?",
+      answer: "Yes"
+    },
+    {
+      question: "What is Lendability?",
+      answer: (
+        <>
+          <p className="mb-3">Lendability is a business's ability to responsibly use debt to support growth.</p>
+          <p className="mb-2">It is influenced by:</p>
+          <ul className="list-disc list-inside space-y-1 mb-3 pl-1">
+            <li>Cash flow</li>
+            <li>Operational performance</li>
+            <li>Capital structure</li>
+            <li>Industry conditions</li>
+            <li>Lender confidence</li>
+          </ul>
+          <p>Our Lendability Report™ helps you understand and improve these factors before applying for financing.</p>
+        </>
+      )
+    },
+    {
+      question: "Is your platform live?",
+      answer: (
+        <>
+          <p className="mb-4">We are currently building it, the current version is still in development, is free to use and we appreciate constructive feedback. We want to build a world where access to debt financing for small businesses is transparent, fair and personalized but most important that leads to sustainable growth.</p>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="https://app.geegoals.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-gray-900 hover:bg-red-600 text-white text-xs font-semibold px-5 py-2.5 rounded-full transition-all duration-300"
+              onClick={(e) => e.stopPropagation()}
+            >
+              Sign up to test MVP <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="https://app.geegoals.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-5 py-2.5 rounded-full transition-all duration-300"
+              onClick={(e) => e.stopPropagation()}
+            >
+              Join Waiting List <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </>
+      )
+    },
   ];
 
   return (
@@ -282,7 +336,7 @@ export default function HomePage() {
               />
             </h1>
             <p className="text-white/80 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed drop-shadow-md" style={{ fontWeight: 400 }}>
-              Most don't. We connect small businesses with financial providers who know your industry, speak your language, and want to see you achieve{' '}
+              Before you borrow, understand how debt can impact your business. <br></br>Our Lendability Report helps small businesses{' '}
               <span className="italic text-white">Lendable Growth™</span>
             </p>
 
@@ -348,7 +402,8 @@ export default function HomePage() {
             </AnimatedElement>
           </div>
 
-          {/* Bottom row: 3 bento cards  equal height */}
+          {/* Bottom row: 3 bento cards — HIDDEN (kept for reference) */}
+          {false && (
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 items-stretch">
 
             {/* Card 1  red bg + profile photo pinned right */}
@@ -457,6 +512,7 @@ export default function HomePage() {
             </AnimatedElement>
 
           </div>
+          )}
         </div>
       </section>
 
@@ -693,7 +749,7 @@ export default function HomePage() {
               Trusted by Business Owners
             </h2>
             <p className="text-lg text-secondary/60">
-              See what our clients are saying.
+              Focused on Growth.
             </p>
           </AnimatedElement>
 
@@ -775,6 +831,13 @@ export default function HomePage() {
               <p className="text-gray-500 text-lg leading-relaxed">
                 Everything you need to know about our platform and process. Can't find the answer you're looking for? Chat with our team.
               </p>
+              <Image
+                src="/images/4804-Photoroom.png"
+                alt="FAQ illustration"
+                width={600}
+                height={600}
+                className="w-full rounded-2xl -mt-16 md:-mt-30"
+              />
             </AnimatedElement>
 
             {/* Right Column: Accordion */}

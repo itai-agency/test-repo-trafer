@@ -285,8 +285,7 @@ export default function AboutPage() {
               <span className="text-red-600">Lendable Growth™</span>
             </h2>
             <p className="text-gray-500 text-lg mt-4 max-w-2xl mx-auto">
-              We believe the right banking relationship is not a luxury. Through our platform and
-              consulting services, we help small businesses:
+              Is To Help small businesses determine whether debt creates sustainable growth
             </p>
           </AnimatedElement>
 
