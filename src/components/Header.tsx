@@ -12,7 +12,6 @@ const MAIN_LINKS = [
 
 const MORE_LINKS = [
   { label: 'Blog', to: '/blog' },
-  { label: 'Blog CMS', to: '/blog-cms' },
 ];
 
 export default function Header({ forceDark = false }: { forceDark?: boolean }) {
@@ -84,7 +83,7 @@ export default function Header({ forceDark = false }: { forceDark?: boolean }) {
 
                 {/* Invisible bridge so dropdown doesn't close on mouse gap */}
                 <div className="absolute top-full left-1/2 -translate-x-1/2 w-40 pt-3 opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition-all duration-200 translate-y-1 group-hover:translate-y-0">
-                  <div className="bg-white rounded-xl shadow-xl border border-gray-100 py-1.5 overflow-hidden">
+                  <div className="bg-white rounded-xl shadow-xl border border-gray-150 py-1.5 overflow-hidden">
                     {MORE_LINKS.map(({ label, to }) => (
                       <Link
                         key={to}

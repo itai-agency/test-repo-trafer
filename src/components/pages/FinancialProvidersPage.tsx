@@ -2,9 +2,6 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
-import { BaseCrudService } from '@/integrations';
-import { LendingPrograms } from '@/entities/index';
-import { LoadingSpinner } from '@/components/ui/loading-spinner';
 import { Image } from '@/components/ui/image';
 
 /* ─── Scroll animation ───────────────────────────────────────────────────── */
@@ -90,26 +87,10 @@ export default function FinancialProvidersPage() {
     bestDate: '', bestTime: '', institutionType: '', message: '',
   });
   const [submitted, setSubmitted] = useState(false);
-  const [lendingPrograms, setLendingPrograms] = useState<LendingPrograms[]>([]);
-  const [isLoadingPrograms, setIsLoadingPrograms] = useState(true);
 
   useEffect(() => {
     const t = setTimeout(() => setHeroReady(true), 100);
     return () => clearTimeout(t);
-  }, []);
-
-  useEffect(() => {
-    const fetchLendingPrograms = async () => {
-      try {
-        const result = await BaseCrudService.getAll<LendingPrograms>('lendingprograms');
-        setLendingPrograms(result.items || []);
-      } catch (error) {
-        console.error('Error fetching lending programs:', error);
-      } finally {
-        setIsLoadingPrograms(false);
-      }
-    };
-    fetchLendingPrograms();
   }, []);
 
 
@@ -260,70 +241,7 @@ export default function FinancialProvidersPage() {
       </section>
 
 
-      {/* ── 4. LENDING PROGRAMS ────────────────────────────────────────────────── */}
-      <section className="py-28 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-6">
-          <AnimatedElement className="mb-16">
-            <div className="grid lg:grid-cols-2 gap-12 items-end">
-              <div>
-                <span className="text-red-600 text-xs font-bold uppercase tracking-widest">Lending Solutions</span>
-                <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-3 leading-tight">
-                  Lending Programs
-                </h2>
-              </div>
-              <div>
-                <p className="text-gray-500 text-base leading-relaxed">
-                  Explore our curated selection of lending programs designed to support businesses at every stage of growth.
-                </p>
-              </div>
-            </div>
-          </AnimatedElement>
 
-          {isLoadingPrograms ? (
-            <div className="flex justify-center py-16">
-              <LoadingSpinner />
-            </div>
-          ) : lendingPrograms.length > 0 ? (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {lendingPrograms.map((program, i) => (
-                <AnimatedElement key={program._id} direction="up" delay={i * 80}>
-                  <div className="h-full rounded-2xl p-8 bg-white border border-gray-100 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
-                    <div className="mb-6">
-                      <h3 className="text-2xl font-bold text-gray-900 mb-2">{program.title || program.programTitle}</h3>
-                      {program.subtitle && (
-                        <p className="text-red-600 font-semibold text-sm">{program.subtitle}</p>
-                      )}
-                    </div>
-                    
-                    {program.programDescription && (
-                      <p className="text-gray-600 text-sm leading-relaxed mb-6">{program.programDescription}</p>
-                    )}
-
-                    {program.loanDetails && (
-                      <div className="mb-6 p-4 bg-gray-50 rounded-lg border border-gray-100">
-                        <p className="text-gray-700 text-sm leading-relaxed">{program.loanDetails}</p>
-                      </div>
-                    )}
-
-                    {program.feature1Title && (
-                      <div className="mt-auto pt-6 border-t border-gray-100">
-                        <h4 className="font-semibold text-gray-900 mb-2">{program.feature1Title}</h4>
-                        {program.feature1Description && (
-                          <p className="text-gray-600 text-sm">{program.feature1Description}</p>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                </AnimatedElement>
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-16">
-              <p className="text-gray-500 text-base">No lending programs available at this time.</p>
-            </div>
-          )}
-        </div>
-      </section>
 
       {/* ── 4. PLATFORM VIDEO ──────────────────────────────────────────────── */}
       <section className="py-28 bg-white">

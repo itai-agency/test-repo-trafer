@@ -9,11 +9,21 @@ import {
   ArrowRight,
   Award,
   BarChart3,
+  Briefcase,
   CheckCircle2,
   ChevronDown,
+  Eye,
+  Lock,
+  MapPin,
   Percent,
+  ShieldAlert,
+  ShieldCheck,
   Star,
   TrendingUp,
+  Zap,
+  UserPlus,
+  Users,
+  Coins,
 } from 'lucide-react';
 
 import { Calendar as CalendarIcon } from 'lucide-react';
@@ -173,6 +183,44 @@ const FAQItem: React.FC<{
   </div>
 );
 
+const WHY_CHOOSE_ITEMS = [
+  {
+    title: "Industry Expertise",
+    description: "Connect with financial providers who understand your industry, business model, and growth challenges.",
+    icon: Briefcase,
+  },
+  {
+    title: "Financial Provider Ratings",
+    description: "Work with financial providers rated and reviewed by business owners, promoting accountability and service excellence.",
+    icon: Star,
+  },
+  {
+    title: "Local Financial Providers",
+    description: "Build meaningful relationships with local financial professionals through online or in-person meetings.",
+    icon: MapPin,
+  },
+  {
+    title: "Privacy",
+    description: "No credit checks or sensitive personal information are shared unless you choose to provide them directly to a financial provider.",
+    icon: Lock,
+  },
+  {
+    title: "Efficiency Matching",
+    description: "Answer only 12 strategic questions to connect with financial providers aligned with your business needs.",
+    icon: Zap,
+  },
+  {
+    title: "Transparency",
+    description: "Access estimated rates, financing options, and turnaround expectations upfront to make more informed decisions.",
+    icon: Eye,
+  },
+  {
+    title: "No Spam",
+    description: "Communicate with multiple financial providers through one centralized chat, without the unwanted calls, texts, or emails.",
+    icon: ShieldAlert,
+  }
+];
+
 export default function HomePage() {
   const navigate = useNavigate();
   const [, setIsLoading] = useState(true);
@@ -194,6 +242,15 @@ export default function HomePage() {
         setYouGetVisible(true);
       }, 300);
     }, 2800);
+    return () => clearInterval(id);
+  }, []);
+
+  const [activeStep, setActiveStep] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setActiveStep(prev => (prev + 1) % 3);
+    }, 3000);
     return () => clearInterval(id);
   }, []);
 
@@ -303,7 +360,20 @@ export default function HomePage() {
             }`}
             style={{ transitionDelay: '200ms' }}
           >
-            {/* You Get  rotating badge (above title) */}
+            <h1 className="text-white text-4xl md:text-7xl font-bold tracking-tight mb-6 drop-shadow-lg" style={{ whiteSpace: 'pre-line' }}>
+              <TypeAnimation
+                sequence={HERO_SEQUENCE}
+                wrapper="span"
+                cursor={true}
+                speed={45}
+                className="inline-block"
+              />
+            </h1>
+            <p className="text-white/80 text-base md:text-lg max-w-2xl mx-auto mb-6 leading-relaxed drop-shadow-md" style={{ fontWeight: 400 }}>
+              Before you borrow, understand how debt can impact your business. <br></br>Our Lendability Report helps small businesses.
+            </p>
+
+            {/* You Get  rotating badge (below description) */}
             <div className="flex justify-center mb-8">
               <div className="inline-flex items-center gap-3 bg-white/15 backdrop-blur-sm border border-white/25 text-white px-6 py-3 rounded-full">
                 <div
@@ -333,26 +403,12 @@ export default function HomePage() {
               </div>
             </div>
 
-            <h1 className="text-white text-4xl md:text-7xl font-bold tracking-tight mb-6 drop-shadow-lg" style={{ whiteSpace: 'pre-line' }}>
-              <TypeAnimation
-                sequence={HERO_SEQUENCE}
-                wrapper="span"
-                cursor={true}
-                speed={45}
-                className="inline-block"
-              />
-            </h1>
-            <p className="text-white/80 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed drop-shadow-md" style={{ fontWeight: 400 }}>
-              Before you borrow, understand how debt can impact your business. <br></br>Our Lendability Report helps small businesses{' '}
-              <span className="italic text-white">Lendable Growth™</span>
-            </p>
-
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <button 
-                onClick={handleGetStarted}
+                onClick={() => document.getElementById('lendability-report')?.scrollIntoView({ behavior: 'smooth' })}
                 className="bg-red-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-red-700 transition-all hover:scale-105 flex items-center gap-2 group shadow-xl shadow-red-600/30"
               >
-                Sign up Now!
+                Check Our Lendability Report
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </button>
               <button 
@@ -362,6 +418,259 @@ export default function HomePage() {
                 Learn More
               </button>
             </div>
+          </div>
+        </div>
+      </section>      {/* Why Business Owners Choose GeeGoals */}
+      <section id="lendability-report" className="py-24 bg-white relative border-b border-gray-100 overflow-hidden">
+        {/* Decorative background gradients */}
+        <div className="absolute top-1/2 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+          <div className="absolute top-0 -left-[10%] w-[35%] h-[35%] rounded-full bg-red-50/40 blur-[120px]" />
+          <div className="absolute bottom-0 right-0 w-[30%] h-[30%] rounded-full bg-red-50/30 blur-[100px]" />
+        </div>
+
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            {/* Left: Content */}
+            <div className="lg:col-span-7 flex flex-col items-start">
+              <AnimatedElement direction="left">
+                <h2 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tight leading-tight mb-6">
+                  Why your business should get a <br />
+                  <span className="text-red-600">Lendability Report™</span>?
+                </h2>
+                
+                <p className="text-lg text-gray-600 leading-relaxed font-normal mb-8 border-l-4 border-red-500 pl-4">
+                  The Lendability Report™ helps you understand how lenders view your business and what steps can improve financing outcomes.
+                </p>
+                
+                <div className="w-full">
+                  <h4 className="text-sm font-black text-gray-400 uppercase tracking-widest mb-6">
+                    Our data-driven assessment is designed to help small businesses understand:
+                  </h4>
+                  
+                  <ul className="flex flex-col gap-4">
+                    {[
+                      { bold: "How much debt", normal: " their business can support" },
+                      { bold: "What type of financing", normal: " aligns with their goals" },
+                      { bold: "What operational improvements", normal: " increase lendability" },
+                      { bold: "What lenders", normal: " are likely to evaluate" },
+                      { bold: "How to improve", normal: " financing outcomes" }
+                    ].map((point, idx) => (
+                      <li key={idx} className="flex items-start gap-3 text-gray-700 text-base md:text-lg">
+                        <CheckCircle2 className="h-6 w-6 text-red-600 flex-shrink-0 mt-1" />
+                        <span className="font-normal leading-normal">
+                          <strong className="font-bold text-gray-900">{point.bold}</strong>{point.normal}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </AnimatedElement>
+            </div>
+
+            {/* Right: Premium Interactive UI Mockup */}
+            <div className="lg:col-span-5 w-full">
+              <AnimatedElement direction="right" delay={200}>
+                <div className="bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-[2.5rem] p-8 shadow-[0_25px_60px_rgba(0,0,0,0.06),_inset_0_2px_4px_rgba(255,255,255,0.8)] relative overflow-hidden flex flex-col gap-6 md:scale-105 transform transition-transform hover:scale-[1.07] duration-500 group">
+                  {/* Decorative background glows */}
+                  <div className="absolute -right-20 -top-20 w-48 h-48 bg-red-100/30 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                  
+                  {/* Mockup Header */}
+                  <div className="flex justify-between items-center pb-4 border-b border-gray-100">
+                    <div>
+                      <div className="text-[10px] uppercase tracking-widest font-black text-gray-400">GeeGoals Dashboard</div>
+                      <h4 className="text-base font-bold text-gray-900">Lendability Assessment</h4>
+                    </div>
+                    <span className="bg-emerald-50 text-emerald-600 text-xs font-bold px-3 py-1 rounded-full border border-emerald-100/50">
+                      Report Complete
+                    </span>
+                  </div>
+
+                  {/* Circular Score representation */}
+                  <div className="flex flex-col items-center justify-center py-4 relative">
+                    <div className="w-36 h-36 rounded-full border-[10px] border-gray-100 flex flex-col items-center justify-center relative shadow-inner">
+                      {/* Animated circular progress border using SVG */}
+                      <svg className="absolute -top-[6px] -left-[6px] w-[156px] h-[156px] transform -rotate-90">
+                        <circle
+                          cx="78"
+                          cy="78"
+                          r="68"
+                          className="stroke-emerald-500"
+                          strokeWidth="10"
+                          fill="transparent"
+                          strokeDasharray="427"
+                          strokeDashoffset="75"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                      <span className="text-4xl font-black text-gray-900 tracking-tight">785</span>
+                      <span className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-1">Lendability Score</span>
+                    </div>
+                    <div className="mt-4 text-sm font-bold text-emerald-500 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100/30 flex items-center gap-1.5 shadow-sm">
+                      <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                      Strong Debt Capacity
+                    </div>
+                  </div>
+
+                  {/* Metrics List */}
+                  <div className="flex flex-col gap-3">
+                    {[
+                      { label: "Optimal Debt Capacity", value: "$250k - $500k", status: "Optimal", color: "text-emerald-500 bg-emerald-50 border-emerald-100/50" },
+                      { label: "Lender Match Index", value: "88% Match Rate", status: "High", color: "text-red-600 bg-red-50 border-red-100/50" },
+                      { label: "Key Operational Strength", value: "Stable Cashflow", status: "Excellent", color: "text-emerald-500 bg-emerald-50 border-emerald-100/50" }
+                    ].map((metric, idx) => (
+                      <div key={idx} className="flex justify-between items-center p-3.5 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+                        <span className="text-xs font-semibold text-gray-500">{metric.label}</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-bold text-gray-900">{metric.value}</span>
+                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${metric.color}`}>
+                            {metric.status}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* CTA button */}
+                  <button 
+                    onClick={() => navigate('/services#download-report')}
+                    className="w-full bg-red-600 text-white py-3.5 rounded-2xl text-sm font-bold hover:bg-red-700 transition-all hover:scale-[1.02] shadow-lg shadow-red-600/20 flex items-center justify-center gap-2 group-hover:translate-y-[-2px]"
+                  >
+                    Generate Your Report
+                    <span>→</span>
+                  </button>
+                </div>
+              </AnimatedElement>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* Your Immediate Benefits Section */}
+      <section className="py-24 bg-gradient-to-b from-white to-gray-50/50 border-b border-gray-100 relative overflow-hidden">
+        {/* Subtle background glow */}
+        <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-red-50/20 rounded-full blur-[100px] pointer-events-none" />
+        
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+          <AnimatedElement className="text-center mb-16 max-w-3xl mx-auto">
+            <h2 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tight leading-none mb-6">
+              Your Immediate Benefits
+            </h2>
+            <p className="text-gray-500/80 text-lg md:text-xl !font-normal leading-relaxed max-w-2xl mx-auto">
+              Our assessment equips you with the insights and tools to drive growth, prepare for expansion, and boost lender confidence.
+            </p>
+          </AnimatedElement>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            {/* Card 1: Growth Decisions */}
+            <AnimatedElement direction="up" delay={0} className="h-full">
+              <div className="bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-[2rem] p-8 h-full flex flex-col justify-between transition-all duration-500 hover:-translate-y-3 hover:scale-[1.01] shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] group relative overflow-hidden">
+                {/* Subtle background glow on hover */}
+                <div className="absolute -right-10 -bottom-10 w-40 h-40 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-red-50/50" />
+                
+                {/* Large modern outline watermark icon in the top-right corner, half-hidden/cropped */}
+                <div className="absolute -top-10 -right-10 transition-all duration-500 w-36 h-36 flex items-center justify-center pointer-events-none z-10 text-red-600/[0.12] group-hover:text-red-600/[0.24] group-hover:scale-105 group-hover:rotate-12">
+                  <TrendingUp className="w-full h-full stroke-[1]" />
+                </div>
+
+                <div className="flex flex-col items-start w-full h-full relative z-10">
+                  <h3 className="text-2xl font-black tracking-tight leading-tight transition-colors duration-300 pr-16 mb-4 text-gray-900 group-hover:text-red-600">
+                    Make Better Growth Decisions
+                  </h3>
+                  
+                  <p className="text-sm text-gray-500 leading-relaxed font-normal pr-4 mb-6">
+                    Leverage data to map out your strategic roadmap and deploy resources when they yield maximum return.
+                  </p>
+                  
+                  <ul className="flex flex-col gap-3">
+                    {[
+                      "Expand at the right time",
+                      "Prepare for acquisitions",
+                      "Anticipate future capital needs"
+                    ].map((item, idx) => (
+                      <li key={idx} className="flex items-center gap-2.5 text-gray-700 text-sm">
+                        <span className="w-1.5 h-1.5 rounded-full bg-red-600" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </AnimatedElement>
+
+            {/* Card 2: Financial Readiness */}
+            <AnimatedElement direction="up" delay={100} className="h-full">
+              <div className="bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-[2rem] p-8 h-full flex flex-col justify-between transition-all duration-500 hover:-translate-y-3 hover:scale-[1.01] shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] group relative overflow-hidden">
+                {/* Subtle background glow on hover */}
+                <div className="absolute -right-10 -bottom-10 w-40 h-40 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-red-50/50" />
+                
+                {/* Large modern outline watermark icon in the top-right corner, half-hidden/cropped */}
+                <div className="absolute -top-10 -right-10 transition-all duration-500 w-36 h-36 flex items-center justify-center pointer-events-none z-10 text-red-600/[0.12] group-hover:text-red-600/[0.24] group-hover:scale-105 group-hover:rotate-12">
+                  <ShieldCheck className="w-full h-full stroke-[1]" />
+                </div>
+
+                <div className="flex flex-col items-start w-full h-full relative z-10">
+                  <h3 className="text-2xl font-black tracking-tight leading-tight transition-colors duration-300 pr-16 mb-4 text-gray-900 group-hover:text-red-600">
+                    Strengthen Financial Readiness
+                  </h3>
+                  
+                  <p className="text-sm text-gray-500 leading-relaxed font-normal pr-4 mb-6">
+                    Identify vulnerabilities and structure your financials proactively to maximize approval likelihood.
+                  </p>
+                  
+                  <ul className="flex flex-col gap-3">
+                    {[
+                      "Restructure debt proactively",
+                      "Identify hidden financial risks",
+                      "Improve lender confidence"
+                    ].map((item, idx) => (
+                      <li key={idx} className="flex items-center gap-2.5 text-gray-700 text-sm">
+                        <span className="w-1.5 h-1.5 rounded-full bg-red-600" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </AnimatedElement>
+
+            {/* Card 3: Business Value */}
+            <AnimatedElement direction="up" delay={200} className="h-full">
+              <div className="bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-[2rem] p-8 h-full flex flex-col justify-between transition-all duration-500 hover:-translate-y-3 hover:scale-[1.01] shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] group relative overflow-hidden">
+                {/* Subtle background glow on hover */}
+                <div className="absolute -right-10 -bottom-10 w-40 h-40 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-red-50/50" />
+                
+                {/* Large modern outline watermark icon in the top-right corner, half-hidden/cropped */}
+                <div className="absolute -top-10 -right-10 transition-all duration-500 w-36 h-36 flex items-center justify-center pointer-events-none z-10 text-red-600/[0.12] group-hover:text-red-600/[0.24] group-hover:scale-105 group-hover:rotate-12">
+                  <Award className="w-full h-full stroke-[1]" />
+                </div>
+
+                <div className="flex flex-col items-start w-full h-full relative z-10">
+                  <h3 className="text-2xl font-black tracking-tight leading-tight transition-colors duration-300 pr-16 mb-4 text-gray-900 group-hover:text-red-600">
+                    Increase Business Value
+                  </h3>
+                  
+                  <p className="text-sm text-gray-500 leading-relaxed font-normal pr-4 mb-6">
+                    Build a more resilient, highly-valued organization by focusing effort on key value drivers.
+                  </p>
+                  
+                  <ul className="flex flex-col gap-3">
+                    {[
+                      "Prioritize high-impact initiatives",
+                      "Double down on value-added activities"
+                    ].map((item, idx) => (
+                      <li key={idx} className="flex items-center gap-2.5 text-gray-700 text-sm">
+                        <span className="w-1.5 h-1.5 rounded-full bg-red-600" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </AnimatedElement>
+
           </div>
         </div>
       </section>
@@ -375,7 +684,8 @@ export default function HomePage() {
             {/* Left: headline */}
             <AnimatedElement direction="left">
               <h2 className="text-4xl md:text-5xl font-bold leading-tight tracking-tight mb-6">
-                Connect Your Business with <span className="text-red-600">Top-Tier Financial Providers</span>
+                Once you’re<br />
+                <span className="text-red-600">Ready To Borrow</span>
               </h2>
               <p className="text-gray-500 text-lg max-w-sm mb-8 leading-relaxed">
                 We connect small businesses with the financial providers who understand your industry and want to see you thrive.
@@ -541,57 +851,105 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
 
             {/* Steps Column */}
-            <div className="lg:col-span-5 flex flex-col justify-center gap-6 w-full">
+            <div className="lg:col-span-5 flex flex-col gap-6 w-full">
               {/* Step 1 */}
-              <AnimatedElement direction="up" delay={0} className="w-full">
-                <div className="bg-white rounded-3xl p-6 flex items-start gap-5 shadow-lg border border-gray-100 transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5">
-                  <div className="flex-shrink-0">
-                    <span className="text-sm font-bold text-gray-400 block mb-1">Step 01</span>
-                    <div className="w-12 h-12 bg-gray-50 rounded-xl flex items-center justify-center text-gray-900">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" className="w-7 h-7" fill="currentColor" aria-hidden="true">
-                        <path d="M128.1 0c-35.3 0-64 28.7-64 64l0 384c0 35.3 28.7 64 64 64l146.2 0 10.9-54.5c4.3-21.7 15-41.6 30.6-57.2l132.2-132.2 0-97.5c0-17-6.7-33.3-18.7-45.3L322.8 18.7C310.8 6.7 294.5 0 277.6 0L128.1 0zM389.6 176l-93.5 0c-13.3 0-24-10.7-24-24l0-93.5 117.5 117.5zM332.3 466.9l-11.9 59.6c-.2 .9-.3 1.9-.3 2.9 0 8 6.5 14.6 14.6 14.6 1 0 1.9-.1 2.9-.3l59.6-11.9c12.4-2.5 23.8-8.6 32.7-17.5l118.9-118.9-80-80-118.9 118.9c-8.9 8.9-15 20.3-17.5 32.7zm267.8-123c22.1-22.1 22.1-57.9 0-80s-57.9-22.1-80 0l-28.8 28.8 80 80 28.8-28.8z" />
-                      </svg>
-                    </div>
+              <AnimatedElement direction="up" delay={0} className="w-full flex-1 flex flex-col">
+                <div 
+                  onClick={() => setActiveStep(0)}
+                  className={`rounded-[2rem] p-8 flex items-center gap-6 transition-all duration-500 cursor-pointer flex-1 w-full relative overflow-hidden group ${
+                    activeStep === 0 
+                      ? 'bg-gradient-to-br from-[#EF4444] to-[#C81E1E] border border-red-500/20 border-b-[5px] border-b-[#991B1B] shadow-[0_35px_70px_rgba(220,38,38,0.38),_inset_0_2px_4px_rgba(255,255,255,0.4)] text-white scale-[1.06] -translate-y-2 opacity-100 z-20' 
+                      : 'bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] text-gray-900 scale-[0.96] opacity-70 z-10 hover:opacity-95 hover:scale-[0.98] hover:-translate-y-1 hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] hover:border-gray-300'
+                  }`}
+                >
+                  {/* Large outline watermark icon matching "Why Choose" */}
+                  <div className={`absolute -top-10 -right-10 transition-all duration-500 w-36 h-36 flex items-center justify-center pointer-events-none z-10 ${
+                    activeStep === 0 
+                      ? 'text-white/90 scale-105 rotate-12' 
+                      : 'text-red-600/[0.12] group-hover:text-red-600/[0.24] group-hover:scale-105 group-hover:rotate-12'
+                  }`}>
+                    <UserPlus className="w-full h-full stroke-[1]" />
                   </div>
-                  <div className="flex-grow">
-                    <h3 className="text-xl font-bold text-gray-900 mb-1.5">Sign Up</h3>
-                    <p className="text-sm text-gray-500 leading-relaxed">Complete a quick application with 12 questions about your business, either for deposits or funding needs.</p>
+
+                  <div className="flex items-start gap-5 w-full relative z-10">
+                    <div className="flex-shrink-0">
+                      <span className={`text-sm font-bold block mb-1 transition-colors duration-500 ${activeStep === 0 ? 'text-red-200' : 'text-gray-400'}`}>Step 01</span>
+                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-colors duration-500 ${activeStep === 0 ? 'bg-white/10 text-white' : 'bg-gray-50 text-gray-900'}`}>
+                        <UserPlus className="w-6 h-6" />
+                      </div>
+                    </div>
+                    <div className="flex-grow">
+                      <h3 className={`text-xl font-bold mb-1.5 transition-colors duration-500 pr-16 ${activeStep === 0 ? 'text-white' : 'text-gray-900'}`}>Sign Up</h3>
+                      <p className={`text-sm leading-relaxed transition-colors duration-500 ${activeStep === 0 ? 'text-red-100' : 'text-gray-500'}`}>Complete a quick application with 12 questions about your business, either for deposits or funding needs.</p>
+                    </div>
                   </div>
                 </div>
               </AnimatedElement>
 
-              {/* Step 2 (Highlighted) */}
-              <AnimatedElement direction="up" delay={150} className="w-full">
-                <div className="bg-[#DC2626] rounded-3xl p-6 flex items-start gap-5 shadow-xl transition-all duration-300 hover:shadow-2xl hover:shadow-red-600/25 hover:-translate-y-0.5">
-                  <div className="flex-shrink-0">
-                    <span className="text-sm font-bold text-red-200 block mb-1">Step 02</span>
-                    <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center text-white">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-7 h-7" fill="currentColor" aria-hidden="true">
-                        <path d="M268.9 53.2L152.3 182.8c-4.6 5.1-4.4 13 .5 17.9 30.5 30.5 80 30.5 110.5 0l31.8-31.8c4.2-4.2 9.5-6.5 14.9-6.9 6.8-.6 13.8 1.7 19 6.9L505.6 344 576 288 576 0 464 64 440.2 48.1C424.4 37.6 405.9 32 386.9 32l-70.4 0c-1.1 0-2.3 0-3.4 .1-16.9 .9-32.8 8.5-44.2 21.1zM116.6 150.7L223.4 32 183.8 32c-25.5 0-49.9 10.1-67.9 28.1L0 192 0 544 144 408 156.4 418.3c23 19.2 52 29.7 81.9 29.7l15.7 0-7-7c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l41 41 9 0c19.1 0 37.8-4.3 54.8-12.3L359 409c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l32 32 17.5-17.5c8.9-8.9 11.5-21.8 7.6-33.1l-137.9-136.8-14.9 14.9c-49.3 49.3-129.1 49.3-178.4 0-23-23-23.9-59.9-2.2-84z" />
-                      </svg>
-                    </div>
+              {/* Step 2 */}
+              <AnimatedElement direction="up" delay={150} className="w-full flex-1 flex flex-col">
+                <div 
+                  onClick={() => setActiveStep(1)}
+                  className={`rounded-[2rem] p-8 flex items-center gap-6 transition-all duration-500 cursor-pointer flex-1 w-full relative overflow-hidden group ${
+                    activeStep === 1 
+                      ? 'bg-gradient-to-br from-[#EF4444] to-[#C81E1E] border border-red-500/20 border-b-[5px] border-b-[#991B1B] shadow-[0_35px_70px_rgba(220,38,38,0.38),_inset_0_2px_4px_rgba(255,255,255,0.4)] text-white scale-[1.06] -translate-y-2 opacity-100 z-20' 
+                      : 'bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] text-gray-900 scale-[0.96] opacity-70 z-10 hover:opacity-95 hover:scale-[0.98] hover:-translate-y-1 hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] hover:border-gray-300'
+                  }`}
+                >
+                  {/* Large outline watermark icon matching "Why Choose" */}
+                  <div className={`absolute -top-10 -right-10 transition-all duration-500 w-36 h-36 flex items-center justify-center pointer-events-none z-10 ${
+                    activeStep === 1 
+                      ? 'text-white/90 scale-105 rotate-12' 
+                      : 'text-red-600/[0.12] group-hover:text-red-600/[0.24] group-hover:scale-105 group-hover:rotate-12'
+                  }`}>
+                    <Users className="w-full h-full stroke-[1]" />
                   </div>
-                  <div className="flex-grow">
-                    <h3 className="text-xl font-bold text-white mb-1.5">Get Connected</h3>
-                    <p className="text-sm text-red-100 leading-relaxed">Connect directly with the financial providers and other capital sources for your unique situation.</p>
+
+                  <div className="flex items-start gap-5 w-full relative z-10">
+                    <div className="flex-shrink-0">
+                      <span className={`text-sm font-bold block mb-1 transition-colors duration-500 ${activeStep === 1 ? 'text-red-200' : 'text-gray-400'}`}>Step 02</span>
+                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-colors duration-500 ${activeStep === 1 ? 'bg-white/10 text-white' : 'bg-gray-50 text-gray-900'}`}>
+                        <Users className="w-6 h-6" />
+                      </div>
+                    </div>
+                    <div className="flex-grow">
+                      <h3 className={`text-xl font-bold mb-1.5 transition-colors duration-500 pr-16 ${activeStep === 1 ? 'text-white' : 'text-gray-900'}`}>Get Connected</h3>
+                      <p className={`text-sm leading-relaxed transition-colors duration-500 ${activeStep === 1 ? 'text-red-100' : 'text-gray-500'}`}>Connect directly with the financial providers and other capital sources for your unique situation.</p>
+                    </div>
                   </div>
                 </div>
               </AnimatedElement>
 
               {/* Step 3 */}
-              <AnimatedElement direction="up" delay={300} className="w-full">
-                <div className="bg-white rounded-3xl p-6 flex items-start gap-5 shadow-lg border border-gray-100 transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5">
-                  <div className="flex-shrink-0">
-                    <span className="text-sm font-bold text-gray-400 block mb-1">Step 03</span>
-                    <div className="w-12 h-12 bg-gray-50 rounded-xl flex items-center justify-center text-gray-900">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-7 h-7" fill="currentColor" aria-hidden="true">
-                        <path d="M288-16c-13.3 0-24 10.7-24 24l0 12-1.8 0c-36.6 0-66.2 29.7-66.2 66.2 0 33.4 24.9 61.6 58 65.7l61 7.6c5.1 .6 9 5 9 10.2 0 5.7-4.6 10.2-10.2 10.2L240 180c-15.5 0-28 12.5-28 28s12.5 28 28 28l24 0 0 12c0 13.3 10.7 24 24 24s24-10.7 24-24l0-12 1.8 0c36.6 0 66.2-29.7 66.2-66.2 0-33.4-24.9-61.6-58-65.7l-61-7.6c-5.1-.6-9-5-9-10.2 0-5.7 4.6-10.2 10.2-10.2L328 76c15.5 0 28-12.5 28-28s-12.5-28-28-28l-16 0 0-12c0-13.3-10.7-24-24-24zM109.3 341.5L66.7 384 32 384c-17.7 0-32 14.3-32 32l0 64c0 17.7 14.3 32 32 32l320.5 0c29 0 57.3-9.3 80.7-26.5l126.6-93.3c17.8-13.1 21.6-38.1 8.5-55.9s-38.1-21.6-55.9-8.5L392.6 416 280 416c-13.3 0-24-10.7-24-24s10.7-24 24-24l72 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-152.2 0c-33.9 0-66.5 13.5-90.5 37.5z" />
-                      </svg>
-                    </div>
+              <AnimatedElement direction="up" delay={300} className="w-full flex-1 flex flex-col">
+                <div 
+                  onClick={() => setActiveStep(2)}
+                  className={`rounded-[2rem] p-8 flex items-center gap-6 transition-all duration-500 cursor-pointer flex-1 w-full relative overflow-hidden group ${
+                    activeStep === 2 
+                      ? 'bg-gradient-to-br from-[#EF4444] to-[#C81E1E] border border-red-500/20 border-b-[5px] border-b-[#991B1B] shadow-[0_35px_70px_rgba(220,38,38,0.22),_inset_0_2px_4px_rgba(255,255,255,0.3)] text-white scale-[1.06] -translate-y-2 opacity-100 z-20' 
+                      : 'bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] text-gray-900 scale-[0.96] opacity-70 z-10 hover:opacity-95 hover:scale-[0.98] hover:-translate-y-1 hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] hover:border-gray-300'
+                  }`}
+                >
+                  {/* Large outline watermark icon matching "Why Choose" */}
+                  <div className={`absolute -top-10 -right-10 transition-all duration-500 w-36 h-36 flex items-center justify-center pointer-events-none z-10 ${
+                    activeStep === 2 
+                      ? 'text-white/90 scale-105 rotate-12' 
+                      : 'text-red-600/[0.12] group-hover:text-red-600/[0.24] group-hover:scale-105 group-hover:rotate-12'
+                  }`}>
+                    <Coins className="w-full h-full stroke-[1]" />
                   </div>
-                  <div className="flex-grow">
-                    <h3 className="text-xl font-bold text-gray-900 mb-1.5">Receive Funds</h3>
-                    <p className="text-sm text-gray-500 leading-relaxed">Receive funds, open a checking account, or establish a new banking relationship faster and easier than ever before.</p>
+
+                  <div className="flex items-start gap-5 w-full relative z-10">
+                    <div className="flex-shrink-0">
+                      <span className={`text-sm font-bold block mb-1 transition-colors duration-500 ${activeStep === 2 ? 'text-red-200' : 'text-gray-400'}`}>Step 03</span>
+                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-colors duration-500 ${activeStep === 2 ? 'bg-white/10 text-white' : 'bg-gray-50 text-gray-900'}`}>
+                        <Coins className="w-6 h-6" />
+                      </div>
+                    </div>
+                    <div className="flex-grow">
+                      <h3 className={`text-xl font-bold mb-1.5 transition-colors duration-500 pr-16 ${activeStep === 2 ? 'text-white' : 'text-gray-900'}`}>Receive Funds</h3>
+                      <p className={`text-sm leading-relaxed transition-colors duration-500 ${activeStep === 2 ? 'text-red-100' : 'text-gray-500'}`}>Receive funds, open a checking account, or establish a new banking relationship faster and easier than ever before.</p>
+                    </div>
                   </div>
                 </div>
               </AnimatedElement>
@@ -599,8 +957,8 @@ export default function HomePage() {
 
             {/* Platform Preview Column */}
             <div className="lg:col-span-7 w-full flex flex-col justify-center">
-              <AnimatedElement direction="up" delay={200} className="w-full h-full flex flex-col justify-between">
-                <div className="relative group overflow-hidden rounded-[2rem] border border-gray-150 shadow-2xl bg-gray-50 aspect-[16/10] flex items-center justify-center">
+              <AnimatedElement direction="up" delay={200} className="w-full h-full flex flex-col justify-center">
+                <div className="relative group overflow-hidden rounded-[2rem] border border-gray-150 shadow-2xl bg-gray-50 aspect-[16/10] flex items-center justify-center w-full h-full">
                   <Image
                     src="/images/newplatform.png"
                     alt="GeeGoals Platform Preview"
@@ -612,24 +970,25 @@ export default function HomePage() {
                     </div>
                   </div>
                 </div>
-                
-                <div className="mt-8 text-center flex flex-col items-center gap-4">
-                  <p className="text-gray-500 text-sm max-w-md">
-                    Our brand new platform is coming soon! In the meantime, you can test our current live MVP platform product.
-                  </p>
-                  <a
-                    href="https://app.yeegoals.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-3 bg-gray-900 hover:bg-red-600 text-white font-semibold px-8 py-4 rounded-full transition-all duration-300 hover:scale-105 shadow-xl hover:shadow-red-600/10 active:scale-95 group text-sm sm:text-base"
-                  >
-                    Test Current Product
-                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                  </a>
-                </div>
               </AnimatedElement>
             </div>
 
+          </div>
+
+          {/* Bottom text & CTA button (outside grid to allow exact height match above) */}
+          <div className="mt-12 text-center flex flex-col items-center gap-4">
+            <p className="text-gray-500 text-sm max-w-md">
+              Our brand new platform is coming soon! In the meantime, you can test our current live MVP platform product.
+            </p>
+            <a
+              href="https://app.yeegoals.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 bg-gray-900 hover:bg-red-600 text-white font-semibold px-8 py-4 rounded-full transition-all duration-300 hover:scale-105 shadow-xl hover:shadow-red-600/10 active:scale-95 group text-sm sm:text-base"
+            >
+              Test Current Product
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </a>
           </div>
         </div>
       </section>
@@ -695,91 +1054,81 @@ export default function HomePage() {
       </section>
 
       {/* Why Gee Goals Section */}
-      <section className="py-24 bg-white relative border-y border-gray-100">
-        <div className="max-w-7xl mx-auto px-6">
-          <AnimatedElement className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight">
-              Where Goals Gain the Power of 5<span className="text-red-600">★</span>
+      <section className="py-24 bg-white border-b border-gray-100 relative overflow-hidden">
+        {/* Decorative corner glows */}
+        <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+          <div className="absolute top-[10%] -left-[10%] w-[30%] h-[30%] rounded-full bg-red-100/30 blur-[100px]" />
+          <div className="absolute bottom-[10%] -right-[10%] w-[30%] h-[30%] rounded-full bg-red-100/20 blur-[100px]" />
+        </div>
+
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+          <AnimatedElement className="text-center mb-20 max-w-3xl mx-auto">
+            <h2 className="text-4xl md:text-6xl font-black text-gray-900 tracking-tight leading-none mb-6">
+              Why Business Owners <br className="hidden sm:inline" />
+              <span className="text-red-600">Choose GeeGoals</span>
             </h2>
+            <p className="text-gray-500/80 text-lg md:text-xl !font-normal leading-relaxed max-w-2xl mx-auto">
+              We empower entrepreneurs by connecting them with vetted financial providers, protecting their privacy, and optimizing the match for sustainable growth.
+            </p>
           </AnimatedElement>
 
-          <div className="flex flex-col gap-6">
-
-            {/* Row 1: red · white · red */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-              <AnimatedElement direction="up" delay={0} className="h-full">
-                <div className="h-full rounded-[2rem] p-10 flex flex-col items-center text-center bg-red-600 transition-all duration-300 hover:shadow-xl hover:shadow-red-300/40 hover:-translate-y-1">
-                  <div className="mb-6 mt-2">
-                    <div className="flex justify-center items-end gap-1 mb-2">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-3.5 h-3.5 text-white" fill="currentColor" aria-hidden="true"><path d="M309.5-18.9c-4.1-8-12.4-13.1-21.4-13.1s-17.3 5.1-21.4 13.1L193.1 125.3 33.2 150.7c-8.9 1.4-16.3 7.7-19.1 16.3s-.5 18 5.8 24.4l114.4 114.5-25.2 159.9c-1.4 8.9 2.3 17.9 9.6 23.2s16.9 6.1 25 2L288.1 417.6 432.4 491c8 4.1 17.7 3.3 25-2s11-14.2 9.6-23.2L441.7 305.9 556.1 191.4c6.4-6.4 8.6-15.8 5.8-24.4s-10.1-14.9-19.1-16.3L383 125.3 309.5-18.9z"/></svg>
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-5 h-5 text-white" fill="currentColor" aria-hidden="true"><path d="M309.5-18.9c-4.1-8-12.4-13.1-21.4-13.1s-17.3 5.1-21.4 13.1L193.1 125.3 33.2 150.7c-8.9 1.4-16.3 7.7-19.1 16.3s-.5 18 5.8 24.4l114.4 114.5-25.2 159.9c-1.4 8.9 2.3 17.9 9.6 23.2s16.9 6.1 25 2L288.1 417.6 432.4 491c8 4.1 17.7 3.3 25-2s11-14.2 9.6-23.2L441.7 305.9 556.1 191.4c6.4-6.4 8.6-15.8 5.8-24.4s-10.1-14.9-19.1-16.3L383 125.3 309.5-18.9z"/></svg>
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-3.5 h-3.5 text-white" fill="currentColor" aria-hidden="true"><path d="M309.5-18.9c-4.1-8-12.4-13.1-21.4-13.1s-17.3 5.1-21.4 13.1L193.1 125.3 33.2 150.7c-8.9 1.4-16.3 7.7-19.1 16.3s-.5 18 5.8 24.4l114.4 114.5-25.2 159.9c-1.4 8.9 2.3 17.9 9.6 23.2s16.9 6.1 25 2L288.1 417.6 432.4 491c8 4.1 17.7 3.3 25-2s11-14.2 9.6-23.2L441.7 305.9 556.1 191.4c6.4-6.4 8.6-15.8 5.8-24.4s-10.1-14.9-19.1-16.3L383 125.3 309.5-18.9z"/></svg>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {WHY_CHOOSE_ITEMS.map((item, index) => {
+              const IconComponent = item.icon;
+              const isWide = index === 0 || index === 3;
+              const isRed = index === 1 || index === 2 || index === 5;
+              const gridSpans = 
+                isWide 
+                  ? 'md:col-span-2 lg:col-span-2' 
+                  : (index === 6 ? 'md:col-span-2 lg:col-span-1' : 'col-span-1');
+              
+              return (
+                <AnimatedElement 
+                  key={index}
+                  direction="up" 
+                  delay={index * 100}
+                  className={`h-full ${gridSpans}`}
+                >
+                  <Card className={`rounded-[2rem] p-8 h-full flex flex-col justify-between transition-all duration-500 hover:-translate-y-3 hover:scale-[1.01] group relative overflow-hidden ${
+                    isRed 
+                      ? 'bg-gradient-to-br from-[#EF4444] to-[#C81E1E] border border-red-500/20 border-b-[5px] border-b-[#991B1B] shadow-[0_20px_40px_rgba(220,38,38,0.22),_inset_0_2px_4px_rgba(255,255,255,0.3)] hover:shadow-[0_35px_70px_rgba(220,38,38,0.38),_inset_0_2px_4px_rgba(255,255,255,0.4)]' 
+                      : 'bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)]'
+                  }`}>
+                    {/* Subtle background glow on hover */}
+                    <div className={`absolute -right-10 -bottom-10 w-40 h-40 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${
+                      isRed ? 'bg-white/15' : 'bg-red-50/50'
+                    }`} />
+                    
+                    {/* Large modern outline watermark icon in the top-right corner, half-hidden/cropped */}
+                    <div className={`absolute -top-10 -right-10 transition-all duration-500 w-36 h-36 flex items-center justify-center pointer-events-none z-10 ${
+                      isRed 
+                        ? 'text-white/70 group-hover:text-white/90 group-hover:scale-105 group-hover:rotate-12' 
+                        : 'text-red-600/[0.12] group-hover:text-red-600/[0.24] group-hover:scale-105 group-hover:rotate-12'
+                    }`}>
+                      <IconComponent className="w-full h-full stroke-[1]" />
                     </div>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" className="w-16 h-16 text-white mx-auto" fill="currentColor" aria-hidden="true"><path d="M80 160c17.7 0 32 14.3 32 32l0 256c0 17.7-14.3 32-32 32l-48 0c-17.7 0-32-14.3-32-32L0 192c0-17.7 14.3-32 32-32l48 0zM270.6 16C297.9 16 320 38.1 320 65.4l0 4.2c0 6.8-1.3 13.6-3.8 19.9L288 160 448 160c26.5 0 48 21.5 48 48 0 19.7-11.9 36.6-28.9 44 17 7.4 28.9 24.3 28.9 44 0 23.4-16.8 42.9-39 47.1 4.4 7.3 7 15.8 7 24.9 0 22.2-15 40.8-35.4 46.3 2.2 5.5 3.4 11.5 3.4 17.7 0 26.5-21.5 48-48 48l-87.9 0c-36.3 0-71.6-12.4-99.9-35.1L184 435.2c-15.2-12.1-24-30.5-24-50l0-186.6c0-14.9 3.5-29.6 10.1-42.9L226.3 43.3C234.7 26.6 251.8 16 270.6 16z"/></svg>
-                  </div>
-                  <h3 className="text-xl font-bold mb-3 text-white">Financial Provider's Rating System</h3>
-                  <p className="text-sm leading-relaxed text-red-100">Rate and review financial providers, ensuring accountability and excellent service standards.</p>
-                </div>
-              </AnimatedElement>
 
-              <AnimatedElement direction="up" delay={120} className="h-full">
-                <div className="h-full rounded-[2rem] p-10 flex flex-col items-center text-center bg-white shadow-[0_4px_24px_rgb(0,0,0,0.04)] border border-gray-50 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-                  <div className="mb-6 mt-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" className="w-16 h-16 text-gray-900 mx-auto" fill="currentColor" aria-hidden="true"><path d="M271.9 20.2c-9.8-5.6-21.9-5.6-31.8 0l-224 128c-12.6 7.2-18.8 22-15.1 36S17.5 208 32 208l32 0 0 208 0 0-51.2 38.4C4.7 460.4 0 469.9 0 480 0 497.7 14.3 512 32 512l448 0c17.7 0 32-14.3 32-32 0-10.1-4.7-19.6-12.8-25.6l-51.2-38.4 0-208 32 0c14.5 0 27.2-9.8 30.9-23.8s-2.5-28.8-15.1-36l-224-128zM400 208l0 208-64 0 0-208 64 0zm-112 0l0 208-64 0 0-208 64 0zm-112 0l0 208-64 0 0-208 64 0zM256 96a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>
-                  </div>
-                  <h3 className="text-xl font-bold mb-3 text-gray-900">Industry Expert Financial Providers</h3>
-                  <p className="text-sm leading-relaxed text-gray-500">Get connected with the best banking professionals in your industry.</p>
-                </div>
-              </AnimatedElement>
+                    <div className="flex flex-col items-start w-full h-full relative z-10">
+                      <h3 className={`${isWide ? 'text-3xl' : 'text-2xl'} font-black tracking-tight leading-tight transition-colors duration-300 pr-16 mb-4 ${
+                        isRed 
+                          ? 'text-white group-hover:text-red-100' 
+                          : 'text-gray-900 group-hover:text-red-600'
+                      }`}>
+                        {item.title}
+                      </h3>
 
-              <AnimatedElement direction="up" delay={240} className="h-full">
-                <div className="h-full rounded-[2rem] p-10 flex flex-col items-center text-center bg-red-600 transition-all duration-300 hover:shadow-xl hover:shadow-red-300/40 hover:-translate-y-1">
-                  <div className="mb-6 mt-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" className="w-16 h-16 text-white mx-auto" fill="currentColor" aria-hidden="true"><path d="M256 0a256 256 0 1 1 0 512 256 256 0 1 1 0-512zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></svg>
-                  </div>
-                  <h3 className="text-xl font-bold mb-3 text-white">Time-Saving</h3>
-                  <p className="text-sm leading-relaxed text-red-100">Quick matching process saves weeks of research and multiple bank visits.</p>
-                </div>
-              </AnimatedElement>
-
-            </div>
-
-            {/* Row 2: white · red · white */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-              <AnimatedElement direction="up" delay={80} className="h-full">
-                <div className="h-full rounded-[2rem] p-10 flex flex-col items-center text-center bg-white shadow-[0_4px_24px_rgb(0,0,0,0.04)] border border-gray-50 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-                  <div className="mb-6 mt-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-16 h-16 text-gray-900 mx-auto" fill="currentColor" aria-hidden="true"><path d="M96 0C60.7 0 32 28.7 32 64l0 384c0 35.3 28.7 64 64 64l180 0c-22.7-31.5-36-70.2-36-112 0-100.6 77.4-183.2 176-191.3l0-38.1c0-17-6.7-33.3-18.7-45.3L290.7 18.7C278.7 6.7 262.5 0 245.5 0L96 0zM357.5 176L264 176c-13.3 0-24-10.7-24-24L240 58.5 357.5 176zM576 400a144 144 0 1 0 -288 0 144 144 0 1 0 288 0zm-86.6-60.9c7.1 5.2 8.7 15.2 3.5 22.3l-64 88c-2.8 3.8-7 6.2-11.7 6.5s-9.3-1.3-12.6-4.6l-40-40c-6.2-6.2-6.2-16.4 0-22.6s16.4-6.2 22.6 0l26.8 26.8 53-72.9c5.2-7.1 15.2-8.7 22.4-3.5z"/></svg>
-                  </div>
-                  <h3 className="text-xl font-bold mb-3 text-gray-900">Affordable & Sustainable</h3>
-                  <p className="text-sm leading-relaxed text-gray-500">Once connected, get pre-approved and funded for short-term needs and long-term success.</p>
-                </div>
-              </AnimatedElement>
-
-              <AnimatedElement direction="up" delay={200} className="h-full">
-                <div className="h-full rounded-[2rem] p-10 flex flex-col items-center text-center bg-red-600 transition-all duration-300 hover:shadow-xl hover:shadow-red-300/40 hover:-translate-y-1">
-                  <div className="mb-6 mt-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" className="w-16 h-16 text-white mx-auto" fill="currentColor" aria-hidden="true"><path d="M30.7 72.3C37.6 48.4 59.5 32 84.4 32l344 0c24.9 0 46.8 16.4 53.8 40.3l23.4 80.2c12.8 43.7-20.1 87.5-65.6 87.5-26.3 0-49.4-14.9-60.8-37.1-11.6 21.9-34.6 37.1-61.4 37.1-26.6 0-49.7-15-61.3-37-11.6 22-34.7 37-61.3 37-26.8 0-49.8-15.1-61.4-37.1-11.4 22.1-34.5 37.1-60.8 37.1-45.6 0-78.4-43.7-65.6-87.5L30.7 72.3zM96.4 352l320 0 0-66.4c7.6 1.6 15.5 2.4 23.5 2.4 14.3 0 28-2.6 40.5-7.2l0 151.2c0 26.5-21.5 48-48 48l-352 0c-26.5 0-48-21.5-48-48l0-151.2c12.5 4.6 26.1 7.2 40.5 7.2 8.1 0 15.9-.8 23.5-2.4l0 66.4z"/></svg>
-                  </div>
-                  <h3 className="text-xl font-bold mb-3 text-white">Your Business, Your Financial Provider, Your Rate!</h3>
-                  <p className="text-sm leading-relaxed text-red-100">We put you in control matched with the right financial provider for your specific goals.</p>
-                </div>
-              </AnimatedElement>
-
-              <AnimatedElement direction="up" delay={320} className="h-full">
-                <div className="h-full rounded-[2rem] p-10 flex flex-col items-center text-center bg-white shadow-[0_4px_24px_rgb(0,0,0,0.04)] border border-gray-50 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-                  <div className="mb-6 mt-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-16 h-16 text-gray-900 mx-auto" fill="currentColor" aria-hidden="true"><path d="M268.9 85.2L152.3 214.8c-4.6 5.1-4.4 13 .5 17.9 30.5 30.5 80 30.5 110.5 0l31.8-31.8c4.2-4.2 9.5-6.5 14.9-6.9 6.8-.6 13.8 1.7 19 6.9L505.6 376 576 320 576 32 464 96 440.2 80.1C424.4 69.6 405.9 64 386.9 64l-70.4 0c-1.1 0-2.3 0-3.4 .1-16.9 .9-32.8 8.5-44.2 21.1zM116.6 182.7L223.4 64 183.8 64c-25.5 0-49.9 10.1-67.9 28.1L112 96 0 32 0 320 156.4 450.3c23 19.2 52 29.7 81.9 29.7l15.7 0-7-7c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l41 41 9 0c19.1 0 37.8-4.3 54.8-12.3L359 441c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l32 32 17.5-17.5c8.9-8.9 11.5-21.8 7.6-33.1l-137.9-136.8-14.9 14.9c-49.3 49.3-129.1 49.3-178.4 0-23-23-23.9-59.9-2.2-84z"/></svg>
-                  </div>
-                  <h3 className="text-xl font-bold mb-3 text-gray-900">Trusted Banking Match</h3>
-                  <p className="text-sm leading-relaxed text-gray-500">Get matched with financial providers who understand your goals, industry, and funding needs.</p>
-                </div>
-              </AnimatedElement>
-
-            </div>
-
+                      <p className={`leading-relaxed font-normal pr-4 ${
+                        isRed 
+                          ? 'text-red-100' 
+                          : (isWide ? 'text-base text-gray-600' : 'text-sm text-gray-500')
+                      }`}>
+                        {item.description}
+                      </p>
+                    </div>
+                  </Card>
+                </AnimatedElement>
+              );
+            })}
           </div>
         </div>
       </section>

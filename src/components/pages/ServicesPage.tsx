@@ -162,6 +162,7 @@ export default function ServicesPage() {
             </p>
             <div style={heroItem(360)}>
               <a
+                id="download-report"
                 href="/documents/lendability-report-sample.pdf"
                 download
                 className="inline-flex items-center gap-3 bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-full font-semibold text-base transition-all duration-300 hover:scale-105 shadow-xl shadow-red-600/25"
