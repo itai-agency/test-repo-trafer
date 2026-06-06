@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { BaseCrudService } from '@/integrations';
 import { LoadingSpinner } from '@/components/ui/loading-spinner';
+import { Image } from '@/components/ui/image';
 import { Star } from 'lucide-react';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
@@ -12,6 +13,7 @@ interface Review {
   reviewContent?: string;
   reviewDate?: Date | string;
   isApproved?: boolean;
+  reviewerPhoto?: string;
 }
 
 export default function ReviewsSection() {
@@ -117,13 +119,24 @@ export default function ReviewsSection() {
               </p>
 
               {/* Reviewer Info */}
-              <div className="border-t border-gray-100 pt-4">
-                <p className="font-heading font-semibold text-secondary mb-1">
-                  {review.reviewerName}
-                </p>
-                <p className="font-paragraph text-sm text-gray-500">
-                  {formatDate(review.reviewDate)}
-                </p>
+              <div className="border-t border-gray-100 pt-4 flex items-center gap-3">
+                {review.reviewerPhoto && (
+                  <Image
+                    src={review.reviewerPhoto}
+                    alt={review.reviewerName || 'Reviewer'}
+                    width={40}
+                    height={40}
+                    className="w-10 h-10 rounded-full object-cover flex-shrink-0"
+                  />
+                )}
+                <div>
+                  <p className="font-heading font-semibold text-secondary mb-1">
+                    {review.reviewerName}
+                  </p>
+                  <p className="font-paragraph text-sm text-gray-500">
+                    {formatDate(review.reviewDate)}
+                  </p>
+                </div>
               </div>
             </div>
           ))}

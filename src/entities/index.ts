@@ -112,6 +112,8 @@ export interface Reviews {
   _updatedDate?: Date;
   /** @wixFieldType number */
   rating?: number;
+  /** @wixFieldType image - Contains image URL, render with <Image> component, NOT as text */
+  reviewerPhoto?: string;
   /** @wixFieldType text */
   reviewerName?: string;
   /** @wixFieldType text */
