@@ -155,7 +155,7 @@ function FeaturedCard({ post }: { post: BlogPost }) {
         </div>
 
         {/* Text */}
-        <div className="flex flex-col justify-between p-10 md:p-12 bg-white">
+        <div className="flex flex-col justify-between p-6 md:p-10 lg:p-12 bg-white">
           <div>
             <div className="flex items-center gap-3 mb-6">
               <span className="bg-red-600 text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">
@@ -167,7 +167,7 @@ function FeaturedCard({ post }: { post: BlogPost }) {
                 </span>
               )}
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 leading-tight mb-4">
+            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 leading-tight mb-4">
               {post.title || 'Untitled'}
             </h2>
             {post.summary && (
@@ -292,13 +292,13 @@ export default function BlogPage() {
       <Header forceDark />
 
       {/* ── HERO ─────────────────────────────────────────────────────── */}
-      <section className="bg-white pt-32 pb-16 border-b border-gray-100 overflow-hidden">
+      <section className="bg-white pt-24 sm:pt-28 md:pt-32 pb-10 md:pb-16 border-b border-gray-100 overflow-hidden">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col md:flex-row items-center gap-12 md:gap-20">
 
             {/* Text */}
             <AnimatedElement direction="left" className="flex-1 min-w-0">
-              <h1 className="text-5xl md:text-6xl font-bold text-gray-900 leading-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
                 Lending<br />
                 <span className="text-gray-400 font-normal">Educational Articles.</span>
               </h1>
@@ -308,7 +308,7 @@ export default function BlogPage() {
             </AnimatedElement>
 
             {/* Newspaper illustration */}
-            <AnimatedElement direction="right" className="flex-shrink-0 w-72 md:w-80 lg:w-96">
+            <AnimatedElement direction="right" className="flex-shrink-0 w-48 sm:w-64 md:w-80 lg:w-96">
               <style>{`
                 @keyframes newspaper-float {
                   0%, 100% { transform: translateY(0px); }
@@ -414,7 +414,7 @@ export default function BlogPage() {
                   {showMore && (
                     <>
                       <div className="fixed inset-0 z-40" onClick={() => setShowMore(false)} />
-                      <div className="absolute top-full left-0 mt-2 bg-white border border-gray-100 rounded-2xl shadow-xl p-2 z-50 w-[420px] grid grid-cols-2 gap-1">
+                      <div className="absolute top-full left-0 mt-2 bg-white border border-gray-100 rounded-2xl shadow-xl p-2 z-50 w-[min(420px,calc(100vw-3rem))] grid grid-cols-1 sm:grid-cols-2 gap-1">
                         {categories.slice(4).map((cat: string) => (
                           <button
                             key={cat}

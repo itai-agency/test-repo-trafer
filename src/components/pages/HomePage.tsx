@@ -235,8 +235,8 @@ function LatestBlogPosts() {
     <section className="py-24 bg-[#F5F5F5] border-t border-gray-100">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
-        <AnimatedElement className="flex items-end justify-between mb-12">
-          <div>
+        <AnimatedElement className="flex flex-col md:flex-row md:items-end md:justify-between mb-12 gap-4">
+          <div className="text-center md:text-left">
             <h2 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tight leading-tight">
               Read our <span className="text-red-600">Blogs</span>
             </h2>
@@ -547,7 +547,7 @@ export default function HomePage() {
       <Header />
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+      <section className="relative min-h-screen min-h-[100dvh] flex items-center justify-center pt-20 overflow-hidden">
         {/* Background Video */}
         <video 
           autoPlay 
@@ -567,7 +567,7 @@ export default function HomePage() {
             }`}
             style={{ transitionDelay: '200ms' }}
           >
-            <h1 className="text-white text-4xl md:text-7xl font-bold tracking-tight mb-6 drop-shadow-lg" style={{ whiteSpace: 'pre-line' }}>
+            <h1 className="text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6 drop-shadow-lg text-center leading-[1.15]" style={{ whiteSpace: 'pre-line' }}>
               <TypeAnimation
                 sequence={HERO_SEQUENCE}
                 wrapper="span"
@@ -594,14 +594,11 @@ export default function HomePage() {
                   {React.createElement(YOU_GET_ITEMS[youGetIndex].Icon, { className: 'w-5 h-5 text-green-400' })}
                 </div>
                 <span
-                  className="text-base font-medium whitespace-nowrap"
+                  className="text-sm sm:text-base font-medium whitespace-nowrap min-w-[150px] sm:min-w-[240px] inline-block text-center"
                   style={{
                     opacity: youGetVisible ? 1 : 0,
                     transform: youGetVisible ? 'translateY(0px)' : 'translateY(-6px)',
                     transition: 'opacity 300ms, transform 300ms',
-                    minWidth: '240px',
-                    display: 'inline-block',
-                    textAlign: 'center',
                   }}
                 >
                   {YOU_GET_ITEMS[youGetIndex].text}
@@ -610,25 +607,19 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 w-full max-w-md mx-auto sm:max-w-none">
               <button 
                 onClick={() => document.getElementById('lendability-report')?.scrollIntoView({ behavior: 'smooth' })}
-                className="bg-red-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-red-700 transition-all hover:scale-105 flex items-center gap-2 group shadow-xl shadow-red-600/30"
+                className="bg-red-600 text-white px-6 sm:px-8 py-4 rounded-full text-base sm:text-lg font-semibold hover:bg-red-700 transition-all hover:scale-105 flex items-center justify-center gap-2 group shadow-xl shadow-red-600/30 w-full sm:w-auto"
               >
                 Check Our Lendability Report
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </button>
-              <button 
-                onClick={() => document.getElementById('our-application')?.scrollIntoView({ behavior: 'smooth' })}
-                className="bg-white/10 backdrop-blur-md text-white border border-white/20 px-8 py-4 rounded-full text-lg font-semibold hover:bg-white/20 transition-all hover:scale-105"
-              >
-                Learn More
               </button>
             </div>
           </div>
         </div>
       </section>      {/* Why Business Owners Choose GeeGoals */}
-      <section id="lendability-report" className="py-24 bg-white relative border-b border-gray-100 overflow-hidden">
+      <section id="lendability-report" className="py-16 md:py-24 bg-white relative border-b border-gray-100 overflow-hidden">
         {/* Decorative background gradients */}
         <div className="absolute top-1/2 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
           <div className="absolute top-0 -left-[10%] w-[35%] h-[35%] rounded-full bg-red-50/40 blur-[120px]" />
@@ -639,14 +630,14 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             {/* Left: Content */}
-            <div className="lg:col-span-7 flex flex-col items-start">
+            <div className="lg:col-span-7 flex flex-col items-start lg:items-start">
               <AnimatedElement direction="left">
-                <h2 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tight leading-tight mb-6">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 tracking-tight leading-tight mb-6 text-left lg:text-left">
                   Why your business should get a <br />
                   <span className="text-red-600">Lendability Report™</span>?
                 </h2>
-                
-                <p className="text-lg text-gray-600 leading-relaxed font-normal mb-8 border-l-4 border-red-500 pl-4">
+
+                <p className="text-base md:text-lg text-gray-600 leading-relaxed font-normal mb-8 border-l-4 border-red-500 pl-4 text-left lg:text-left">
                   The Lendability Report™ helps you understand how lenders view your business and what steps can improve financing outcomes.
                 </p>
                 
@@ -678,16 +669,16 @@ export default function HomePage() {
             {/* Right: Premium Interactive UI Mockup */}
             <div className="lg:col-span-5 w-full">
               <AnimatedElement direction="right" delay={200}>
-                <div className="bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-[2.5rem] p-8 shadow-[0_25px_60px_rgba(0,0,0,0.06),_inset_0_2px_4px_rgba(255,255,255,0.8)] relative overflow-hidden flex flex-col gap-6 md:scale-105 transform transition-transform hover:scale-[1.07] duration-500 group">
+                <div className="bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-[2.5rem] p-5 sm:p-8 shadow-[0_25px_60px_rgba(0,0,0,0.06),_inset_0_2px_4px_rgba(255,255,255,0.8)] relative overflow-hidden flex flex-col gap-6 md:scale-105 transform transition-transform hover:scale-[1.07] duration-500 group">
                   {/* Decorative background glows */}
                   <div className="absolute -right-20 -top-20 w-48 h-48 bg-red-100/30 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
                   
                   {/* Mockup Header */}
                   <div className="flex justify-between items-center pb-4 border-b border-gray-100">
                     <div className="flex items-center gap-3">
-                      <h4 className="text-base font-bold text-gray-900 font-heading leading-none">Industry Alignment Index™</h4>
+                      <h4 className="text-sm sm:text-base font-bold text-gray-900 font-heading leading-none">Industry Alignment Index™</h4>
                     </div>
-                    <span className="bg-emerald-50 text-emerald-600 text-xs font-bold px-3 py-1 rounded-full border border-emerald-100/50">
+                    <span className="bg-emerald-50 text-emerald-600 text-[10px] sm:text-xs font-bold px-2 sm:px-3 py-1 rounded-full border border-emerald-100/50">
                       Report Complete
                     </span>
                   </div>
@@ -695,24 +686,24 @@ export default function HomePage() {
                   {/* Reference Legend */}
                   <div>
                     <div className="text-[10px] uppercase tracking-wider font-black text-gray-400 mb-2 font-heading">Alignability Scores</div>
-                    <div className="grid grid-cols-3 gap-2 text-center text-xs font-bold border border-gray-100 rounded-2xl overflow-hidden shadow-sm bg-white">
+                    <div className="grid grid-cols-3 gap-1 sm:gap-2 text-center text-[10px] sm:text-xs font-bold border border-gray-100 rounded-2xl overflow-hidden shadow-sm bg-white">
                       <div className="flex flex-col border-r border-gray-100">
                         <div className="py-2 text-gray-800 border-b border-gray-100 font-bold bg-gray-50/50">Misaligned</div>
-                        <div className="py-1.5 bg-red-100 text-red-700 text-[10px] font-bold">&lt;50%</div>
+                        <div className="py-1.5 bg-red-100 text-red-700 text-[9px] sm:text-[10px] font-bold">&lt;50%</div>
                       </div>
                       <div className="flex flex-col border-r border-gray-100">
                         <div className="py-2 text-gray-800 border-b border-gray-100 font-bold bg-gray-50/50 font-heading">Partially Aligned</div>
-                        <div className="py-1.5 bg-amber-100 text-amber-700 text-[10px] font-bold">50% - 89%</div>
+                        <div className="py-1.5 bg-amber-100 text-amber-700 text-[9px] sm:text-[10px] font-bold">50% - 89%</div>
                       </div>
                       <div className="flex flex-col">
                         <div className="py-2 text-gray-800 border-b border-gray-100 font-bold bg-gray-50/50 font-heading">Aligned</div>
-                        <div className="py-1.5 bg-emerald-100 text-emerald-700 text-[10px] font-bold">90%+</div>
+                        <div className="py-1.5 bg-emerald-100 text-emerald-700 text-[9px] sm:text-[10px] font-bold">90%+</div>
                       </div>
                     </div>
                   </div>
 
                   {/* 3 Gauge Charts Grid */}
-                  <div className="grid grid-cols-3 gap-4 py-2">
+                  <div className="grid grid-cols-3 gap-2 sm:gap-4 py-2">
                     {[
                       { 
                         percentage: 19, 
@@ -735,7 +726,7 @@ export default function HomePage() {
                     ].map((gauge, idx) => (
                       <div key={idx} className="relative flex flex-col items-center">
                         {/* Gauge Arc */}
-                        <div className="w-24 h-12 relative flex items-end justify-center">
+                        <div className="w-20 h-10 sm:w-24 sm:h-12 relative flex items-end justify-center">
                           <svg viewBox="0 0 100 55" className="w-full h-full">
                             <path
                               d="M 10,50 A 40,40 0 0,1 90,50"
@@ -757,13 +748,13 @@ export default function HomePage() {
                           </svg>
                           {/* Percentage center overlay */}
                           <div className="absolute bottom-0 text-center">
-                            <span className="text-lg font-black text-gray-900 font-heading">{gauge.percentage}%</span>
+                            <span className="text-sm sm:text-lg font-black text-gray-900 font-heading">{gauge.percentage}%</span>
                           </div>
                         </div>
                         
                         {/* Label & Status */}
                         <div className="text-center mt-3 w-full flex flex-col justify-between flex-grow">
-                          <span className="text-[10px] font-bold text-gray-700 leading-snug min-h-[30px] flex items-center justify-center">
+                          <span className="text-[9px] sm:text-[10px] font-bold text-gray-700 leading-snug min-h-[30px] flex items-center justify-center">
                             {gauge.label}
                           </span>
                           <span className={`text-[9px] font-bold px-2 py-0.5 mt-1 rounded-full border self-center ${gauge.statusColor}`}>
@@ -798,16 +789,16 @@ export default function HomePage() {
       </section>
 
       {/* Your Immediate Benefits Section */}
-      <section className="py-24 bg-gradient-to-b from-white to-gray-50/50 border-b border-gray-100 relative overflow-hidden">
+      <section className="py-16 md:py-24 bg-gradient-to-b from-white to-gray-50/50 border-b border-gray-100 relative overflow-hidden">
         {/* Subtle background glow */}
         <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-red-50/20 rounded-full blur-[100px] pointer-events-none" />
         
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <AnimatedElement className="text-center mb-16 max-w-3xl mx-auto">
-            <h2 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tight leading-none mb-6">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 tracking-tight leading-tight mb-6 text-center">
               Your Immediate <span className="text-red-600">Benefits</span>
             </h2>
-            <p className="text-gray-500/80 text-lg md:text-xl !font-normal leading-relaxed max-w-2xl mx-auto">
+            <p className="text-gray-500/80 text-base md:text-lg !font-normal leading-relaxed max-w-2xl mx-auto">
               Our assessment equips you with the insights and tools to drive growth, prepare for expansion, and boost lender confidence.
             </p>
           </AnimatedElement>
@@ -816,7 +807,7 @@ export default function HomePage() {
             
             {/* Card 1: Growth Decisions */}
             <AnimatedElement direction="up" delay={0} className="h-full">
-              <div className="bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-[2rem] p-8 h-full flex flex-col justify-between transition-all duration-500 hover:-translate-y-3 hover:scale-[1.01] shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] group relative overflow-hidden">
+              <div className="bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-[2rem] p-6 sm:p-8 h-full flex flex-col justify-between transition-all duration-500 hover:-translate-y-3 hover:scale-[1.01] shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] group relative overflow-hidden">
                 {/* Subtle background glow on hover */}
                 <div className="absolute -right-10 -bottom-10 w-40 h-40 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-red-50/50" />
                 
@@ -852,7 +843,7 @@ export default function HomePage() {
 
             {/* Card 2: Financial Readiness */}
             <AnimatedElement direction="up" delay={100} className="h-full">
-              <div className="bg-gradient-to-br from-[#EF4444] to-[#C81E1E] border border-red-500/20 border-b-[5px] border-b-[#991B1B] rounded-[2rem] p-8 h-full flex flex-col justify-between transition-all duration-500 hover:-translate-y-3 hover:scale-[1.01] shadow-[0_20px_40px_rgba(220,38,38,0.22),_inset_0_2px_4px_rgba(255,255,255,0.3)] hover:shadow-[0_35px_70px_rgba(220,38,38,0.38),_inset_0_2px_4px_rgba(255,255,255,0.4)] group relative overflow-hidden text-white">
+              <div className="bg-gradient-to-br from-[#EF4444] to-[#C81E1E] border border-red-500/20 border-b-[5px] border-b-[#991B1B] rounded-[2rem] p-6 sm:p-8 h-full flex flex-col justify-between transition-all duration-500 hover:-translate-y-3 hover:scale-[1.01] shadow-[0_20px_40px_rgba(220,38,38,0.22),_inset_0_2px_4px_rgba(255,255,255,0.3)] hover:shadow-[0_35px_70px_rgba(220,38,38,0.38),_inset_0_2px_4px_rgba(255,255,255,0.4)] group relative overflow-hidden text-white">
                 {/* Subtle background glow on hover */}
                 <div className="absolute -right-10 -bottom-10 w-40 h-40 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-white/15" />
                 
@@ -888,7 +879,7 @@ export default function HomePage() {
 
             {/* Card 3: Business Value */}
             <AnimatedElement direction="up" delay={200} className="h-full">
-              <div className="bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-[2rem] p-8 h-full flex flex-col justify-between transition-all duration-500 hover:-translate-y-3 hover:scale-[1.01] shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] group relative overflow-hidden">
+              <div className="bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-[2rem] p-6 sm:p-8 h-full flex flex-col justify-between transition-all duration-500 hover:-translate-y-3 hover:scale-[1.01] shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] group relative overflow-hidden">
                 {/* Subtle background glow on hover */}
                 <div className="absolute -right-10 -bottom-10 w-40 h-40 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-red-50/50" />
                 
@@ -926,7 +917,7 @@ export default function HomePage() {
       </section>
 
       {/* ── AWARD SECTION ─────────────────────────────────────────────── */}
-      <section className="py-28 bg-[#0C0C0C] relative overflow-hidden">
+      <section className="py-16 md:py-28 bg-[#0C0C0C] relative overflow-hidden">
         {/* Grid texture */}
         <div className="absolute inset-0 opacity-[0.03]" style={{
           backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)',
@@ -940,10 +931,10 @@ export default function HomePage() {
 
           {/* Header */}
           <AnimatedElement className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-black text-white mt-3 leading-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white mt-3 leading-tight text-center">
               Award-Winning <span className="text-yellow-400">Excellence</span>
             </h2>
-            <p className="text-white/40 text-base mt-4 max-w-xl mx-auto leading-relaxed">
+            <p className="text-white/40 text-sm md:text-base mt-4 max-w-xl mx-auto leading-relaxed text-center">
               Recognized by industry peers and verified customer reviews as one of the top financial consultants in Southern California.
             </p>
           </AnimatedElement>
@@ -963,14 +954,14 @@ export default function HomePage() {
                   <Image
                     src="/images/business-rate-award.jpeg"
                     alt="BusinessRate Top 3 Award 2026 — GeeGoals Lendable Growth"
-                    className="w-80 md:w-96 h-auto object-contain"
+                    className="w-60 sm:w-72 md:w-80 lg:w-96 h-auto object-contain"
                   />
                 </div>
               </div>
             </AnimatedElement>
 
             {/* Right: context text + stats */}
-            <AnimatedElement direction="right" delay={200} className="max-w-lg">
+            <AnimatedElement direction="right" delay={200} className="max-w-lg w-full text-center lg:text-left">
               <span className="inline-flex items-center gap-2 bg-yellow-400/10 border border-yellow-400/20 rounded-full px-4 py-1.5 mb-6">
                 <svg viewBox="0 0 24 24" className="w-4 h-4 fill-yellow-400 flex-shrink-0" xmlns="http://www.w3.org/2000/svg">
                   <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
@@ -978,25 +969,25 @@ export default function HomePage() {
                 <span className="text-yellow-400 text-xs font-bold uppercase tracking-widest">BusinessRate Top 3 — 2026</span>
               </span>
 
-              <h3 className="text-3xl md:text-4xl font-black text-white leading-tight mb-5">
+              <h3 className="text-3xl md:text-4xl font-black text-white leading-tight mb-5 text-center lg:text-left">
                 Trusted by Clients,<br />
                 <span className="text-yellow-400">Recognized by the Industry</span>
               </h3>
 
-              <p className="text-white/50 text-base leading-relaxed mb-8">
+              <p className="text-white/50 text-sm md:text-base leading-relaxed mb-8 text-center lg:text-left">
                 GeeGoals Lendable Growth™ has been named a <strong className="text-white/80">Top 3 Financial Consultant in Fullerton, California</strong> by BusinessRate — powered entirely by verified Google Reviews from the businesses we've helped grow.
               </p>
 
               {/* Stats row */}
-              <div className="grid grid-cols-3 gap-4 mb-8">
+              <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-8">
                 {[
                   { value: 'Top 3', label: 'In Fullerton, CA', color: 'text-yellow-400' },
                   { value: '5★', label: 'Google Rating', color: 'text-yellow-400' },
                   { value: '2026', label: 'Award Year', color: 'text-yellow-400' },
                 ].map((stat, i) => (
-                  <div key={i} className="bg-white/5 border border-white/8 rounded-2xl p-4 text-center">
-                    <div className={`text-2xl font-black ${stat.color} leading-none mb-1`}>{stat.value}</div>
-                    <div className="text-white/40 text-xs leading-snug">{stat.label}</div>
+                  <div key={i} className="bg-white/5 border border-white/8 rounded-2xl p-3 sm:p-4 text-center">
+                    <div className={`text-xl sm:text-2xl font-black ${stat.color} leading-none mb-1`}>{stat.value}</div>
+                    <div className="text-white/40 text-[10px] sm:text-xs leading-snug">{stat.label}</div>
                   </div>
                 ))}
               </div>
@@ -1006,7 +997,7 @@ export default function HomePage() {
                 href="https://www.google.com/maps/search/GeeGoals+Lendable+Growth"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-yellow-400/30 text-white px-6 py-3.5 rounded-full font-semibold transition-all duration-300 hover:scale-105 text-sm group"
+                className="inline-flex w-full sm:w-auto justify-center items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-yellow-400/30 text-white px-6 py-3.5 rounded-full font-semibold transition-all duration-300 hover:scale-105 text-sm group"
               >
                 {/* Google G icon */}
                 <svg viewBox="0 0 24 24" className="w-4 h-4 flex-shrink-0" xmlns="http://www.w3.org/2000/svg">
@@ -1034,13 +1025,13 @@ export default function HomePage() {
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="py-24 bg-white">
+      <section className="py-16 md:py-24 bg-white">
         <div className="container mx-auto px-4">
           <AnimatedElement className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-heading font-bold text-secondary mb-4">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold text-secondary mb-4 text-center">
               Trusted by <span className="text-red-600">Business Owners</span>
             </h2>
-            <p className="text-lg text-secondary/60">
+            <p className="text-base text-secondary/60 text-center">
               Focused on Growth.
             </p>
           </AnimatedElement>
@@ -1071,7 +1062,7 @@ export default function HomePage() {
             ].map((testimonial, i) => (
               <AnimatedElement key={i} delay={i * 150}>
                 <Card className="bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-[2rem] h-full flex flex-col shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] hover:-translate-y-3 hover:scale-[1.01] hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] transition-all duration-500">
-                  <CardContent className="p-8 flex-1 flex flex-col">
+                  <CardContent className="p-6 sm:p-8 flex-1 flex flex-col">
                     <div className="flex items-center justify-between mb-6">
                       <div className="flex items-center gap-2">
                         <div className={`w-8 h-8 rounded-full ${testimonial.color} flex items-center justify-center text-white font-bold text-xs`}>
@@ -1110,7 +1101,7 @@ export default function HomePage() {
       </section>
 
       {/* FINAL CTA SECTION */}
-      <section className="relative py-32 bg-secondary overflow-hidden">
+      <section className="relative py-16 md:py-32 bg-secondary overflow-hidden">
         {/* Decorative Background Elements */}
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
           <div className="absolute -top-[20%] -right-[10%] w-[50%] h-[50%] rounded-full bg-primary/20 blur-[120px]" />
@@ -1118,31 +1109,31 @@ export default function HomePage() {
         </div>
 
         <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-            <AnimatedElement direction="left">
-              <h2 className="text-4xl md:text-5xl font-heading font-bold text-white mb-6 leading-tight">
+          <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 md:gap-12 items-center">
+            <AnimatedElement direction="left" className="text-left flex flex-col items-start">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold text-white mb-6 leading-tight text-left">
                 Start Growing Your Business Today
               </h2>
-              <p className="text-lg text-white/70 mb-8 leading-relaxed">
+              <p className="text-base text-white/70 mb-8 leading-relaxed text-left">
                 Most companies help businesses find financing. GeeGoals helps businesses determine whether financing supports sustainable growth.
               </p>
-              <div className="flex items-center gap-4 text-white/80">
-                <CheckCircle2 className="h-6 w-6 text-primary" />
+              <div className="flex items-start gap-4 text-white/80">
+                <CheckCircle2 className="h-6 w-6 text-primary flex-shrink-0 mt-0.5" />
                 <span>Get your personalized Lendability Report</span>
               </div>
-              <div className="flex items-center gap-4 text-white/80 mt-4">
-                <CheckCircle2 className="h-6 w-6 text-primary" />
+              <div className="flex items-start gap-4 text-white/80 mt-4">
+                <CheckCircle2 className="h-6 w-6 text-primary flex-shrink-0 mt-0.5" />
                 <span>Free 30-minute strategic consultation</span>
               </div>
             </AnimatedElement>
 
             <AnimatedElement direction="right">
               <Card className="bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-[2rem] shadow-2xl overflow-hidden">
-                <div className="bg-primary p-8 text-center">
-                  <h3 className="text-2xl font-bold text-white mb-2">Book a Free Consultation Today</h3>
+                <div className="bg-primary p-6 sm:p-8 text-center">
+                  <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">Book a Free Consultation Today</h3>
                   <p className="text-white/85 text-sm font-medium tracking-wide">Unlock Lendable Growth</p>
                 </div>
-                <CardContent className="p-8">
+                <CardContent className="p-5 sm:p-8">
                   <form onSubmit={handleFormSubmit} className="space-y-5">
                     <div>
                       <label className="text-xs font-bold text-secondary/60 uppercase tracking-wider mb-2 block">Full Name</label>
@@ -1224,24 +1215,24 @@ export default function HomePage() {
       </section>
 
       {/* Features  Bento Hero Section */}
-      <section className="py-20 px-6 bg-[#F5F5F5]">
+      <section className="py-12 sm:py-20 px-4 sm:px-6 bg-[#F5F5F5]">
         <div className="max-w-7xl mx-auto">
 
           {/* Top row: heading + 3D visual */}
           <div className="grid md:grid-cols-2 gap-8 items-center mb-8">
             {/* Left: headline */}
-            <AnimatedElement direction="left">
-              <h2 className="text-4xl md:text-5xl font-bold leading-tight tracking-tight mb-6">
+            <AnimatedElement direction="left" className="text-left flex flex-col items-start">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight mb-6 text-left">
                 Once you're<br />
                 <span className="text-red-600">Ready To Borrow</span>
               </h2>
-              <p className="text-gray-500 text-lg max-w-sm mb-8 leading-relaxed">
+              <p className="text-gray-500 text-sm md:text-base max-w-sm mb-8 leading-relaxed text-left">
                 We connect small businesses with the financial providers who understand your industry and want to see you thrive.
               </p>
-              <div className="flex items-center gap-6">
+              <div className="flex items-center gap-6 justify-start w-full">
                 <button
                   onClick={handleGetStarted}
-                  className="bg-black text-white px-7 py-3 rounded-full font-semibold hover:bg-gray-800 transition-all hover:scale-105 flex items-center gap-2"
+                  className="bg-black text-white px-6 sm:px-7 py-3.5 rounded-full font-semibold hover:bg-gray-800 transition-all hover:scale-105 flex items-center justify-center gap-2 w-full sm:w-auto text-center"
                 >
                   Find Your Next Financial Providers <span>→</span>
                 </button>
@@ -1250,7 +1241,7 @@ export default function HomePage() {
 
             {/* Right: 3D visual + floating video card */}
             <AnimatedElement direction="right" delay={150} className="relative">
-              <Image src={heroWave} alt="" className="w-full h-[400px] object-cover rounded-3xl shadow-xl" />
+              <Image src={heroWave} alt="" className="w-full h-[250px] sm:h-[350px] md:h-[400px] object-cover rounded-3xl shadow-xl" />
               {/* Floating video card  matches reference */}
               <button
                 className="absolute bottom-4 right-0 bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-3 flex items-start gap-3 w-52 border border-gray-100 cursor-pointer hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-200 text-left"
@@ -1382,15 +1373,15 @@ export default function HomePage() {
       </section>
 
       {/* How it Works Section */}
-      <section id="our-application" className="py-24 bg-white">
+      <section id="our-application" className="py-16 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6">
 
           {/* Header */}
           <AnimatedElement className="mb-16 text-center flex flex-col items-center">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight mb-3">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 leading-tight mb-3 text-center">
               Our Application in <span className="text-red-600">Process</span>
             </h2>
-            <p className="text-gray-500 text-lg">
+            <p className="text-gray-500 text-base md:text-lg text-center">
               Unlock Lendable Growth
             </p>
           </AnimatedElement>
@@ -1404,10 +1395,10 @@ export default function HomePage() {
               <AnimatedElement direction="up" delay={0} className="w-full flex-1 flex flex-col">
                 <div
                   onClick={() => setActiveStep(0)}
-                  className={`rounded-[2rem] p-8 flex items-center gap-6 transition-all duration-500 cursor-pointer flex-1 w-full relative overflow-hidden group ${
+                  className={`rounded-[2rem] p-5 sm:p-8 flex items-center gap-6 transition-all duration-500 cursor-pointer flex-1 w-full relative overflow-hidden group ${
                     activeStep === 0
-                      ? 'bg-gradient-to-br from-[#EF4444] to-[#C81E1E] border border-red-500/20 border-b-[5px] border-b-[#991B1B] shadow-[0_35px_70px_rgba(220,38,38,0.38),_inset_0_2px_4px_rgba(255,255,255,0.4)] text-white scale-[1.06] -translate-y-2 opacity-100 z-20'
-                      : 'bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] text-gray-900 scale-[0.96] opacity-70 z-10 hover:opacity-95 hover:scale-[0.98] hover:-translate-y-1 hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] hover:border-gray-300'
+                      ? 'bg-gradient-to-br from-[#EF4444] to-[#C81E1E] border border-red-500/20 border-b-[5px] border-b-[#991B1B] shadow-[0_35px_70px_rgba(220,38,38,0.38),_inset_0_2px_4px_rgba(255,255,255,0.4)] text-white scale-[1.02] md:scale-[1.06] -translate-y-1 md:-translate-y-2 opacity-100 z-20'
+                      : 'bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] text-gray-900 scale-[0.98] md:scale-[0.96] opacity-70 z-10 hover:opacity-95 hover:scale-[0.98] hover:-translate-y-1 hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] hover:border-gray-300'
                   }`}
                 >
                   {/* Large outline watermark icon matching "Why Choose" */}
@@ -1426,7 +1417,7 @@ export default function HomePage() {
                         <UserPlus className="w-6 h-6" />
                       </div>
                     </div>
-                    <div className="flex-grow pr-20">
+                    <div className="flex-grow pr-0 md:pr-20">
                       <h3 className={`text-xl font-bold mb-1.5 transition-colors duration-500 ${activeStep === 0 ? 'text-white' : 'text-gray-900'}`}>Sign Up</h3>
                       <p className={`text-sm leading-relaxed transition-colors duration-500 ${activeStep === 0 ? 'text-red-100' : 'text-gray-500'}`}>Complete a quick application with 12 questions about your business, either for deposits or funding needs.</p>
                     </div>
@@ -1438,10 +1429,10 @@ export default function HomePage() {
               <AnimatedElement direction="up" delay={150} className="w-full flex-1 flex flex-col">
                 <div
                   onClick={() => setActiveStep(1)}
-                  className={`rounded-[2rem] p-8 flex items-center gap-6 transition-all duration-500 cursor-pointer flex-1 w-full relative overflow-hidden group ${
+                  className={`rounded-[2rem] p-5 sm:p-8 flex items-center gap-6 transition-all duration-500 cursor-pointer flex-1 w-full relative overflow-hidden group ${
                     activeStep === 1
-                      ? 'bg-gradient-to-br from-[#EF4444] to-[#C81E1E] border border-red-500/20 border-b-[5px] border-b-[#991B1B] shadow-[0_35px_70px_rgba(220,38,38,0.38),_inset_0_2px_4px_rgba(255,255,255,0.4)] text-white scale-[1.06] -translate-y-2 opacity-100 z-20'
-                      : 'bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] text-gray-900 scale-[0.96] opacity-70 z-10 hover:opacity-95 hover:scale-[0.98] hover:-translate-y-1 hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] hover:border-gray-300'
+                      ? 'bg-gradient-to-br from-[#EF4444] to-[#C81E1E] border border-red-500/20 border-b-[5px] border-b-[#991B1B] shadow-[0_35px_70px_rgba(220,38,38,0.38),_inset_0_2px_4px_rgba(255,255,255,0.4)] text-white scale-[1.02] md:scale-[1.06] -translate-y-1 md:-translate-y-2 opacity-100 z-20'
+                      : 'bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] text-gray-900 scale-[0.98] md:scale-[0.96] opacity-70 z-10 hover:opacity-95 hover:scale-[0.98] hover:-translate-y-1 hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] hover:border-gray-300'
                   }`}
                 >
                   {/* Large outline watermark icon matching "Why Choose" */}
@@ -1460,7 +1451,7 @@ export default function HomePage() {
                         <Users className="w-6 h-6" />
                       </div>
                     </div>
-                    <div className="flex-grow pr-20">
+                    <div className="flex-grow pr-0 md:pr-20">
                       <h3 className={`text-xl font-bold mb-1.5 transition-colors duration-500 ${activeStep === 1 ? 'text-white' : 'text-gray-900'}`}>Get Connected</h3>
                       <p className={`text-sm leading-relaxed transition-colors duration-500 ${activeStep === 1 ? 'text-red-100' : 'text-gray-500'}`}>Connect directly with the financial providers and other capital sources for your unique situation.</p>
                     </div>
@@ -1472,10 +1463,10 @@ export default function HomePage() {
               <AnimatedElement direction="up" delay={300} className="w-full flex-1 flex flex-col">
                 <div
                   onClick={() => setActiveStep(2)}
-                  className={`rounded-[2rem] p-8 flex items-center gap-6 transition-all duration-500 cursor-pointer flex-1 w-full relative overflow-hidden group ${
+                  className={`rounded-[2rem] p-5 sm:p-8 flex items-center gap-6 transition-all duration-500 cursor-pointer flex-1 w-full relative overflow-hidden group ${
                     activeStep === 2
-                      ? 'bg-gradient-to-br from-[#EF4444] to-[#C81E1E] border border-red-500/20 border-b-[5px] border-b-[#991B1B] shadow-[0_35px_70px_rgba(220,38,38,0.22),_inset_0_2px_4px_rgba(255,255,255,0.3)] text-white scale-[1.06] -translate-y-2 opacity-100 z-20'
-                      : 'bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] text-gray-900 scale-[0.96] opacity-70 z-10 hover:opacity-95 hover:scale-[0.98] hover:-translate-y-1 hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] hover:border-gray-300'
+                      ? 'bg-gradient-to-br from-[#EF4444] to-[#C81E1E] border border-red-500/20 border-b-[5px] border-b-[#991B1B] shadow-[0_35px_70px_rgba(220,38,38,0.22),_inset_0_2px_4px_rgba(255,255,255,0.3)] text-white scale-[1.02] md:scale-[1.06] -translate-y-1 md:-translate-y-2 opacity-100 z-20'
+                      : 'bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] text-gray-900 scale-[0.98] md:scale-[0.96] opacity-70 z-10 hover:opacity-95 hover:scale-[0.98] hover:-translate-y-1 hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] hover:border-gray-300'
                   }`}
                 >
                   {/* Large outline watermark icon matching "Why Choose" */}
@@ -1494,7 +1485,7 @@ export default function HomePage() {
                         <Coins className="w-6 h-6" />
                       </div>
                     </div>
-                    <div className="flex-grow pr-20">
+                    <div className="flex-grow pr-0 md:pr-20">
                       <h3 className={`text-xl font-bold mb-1.5 transition-colors duration-500 ${activeStep === 2 ? 'text-white' : 'text-gray-900'}`}>Receive Funds</h3>
                       <p className={`text-sm leading-relaxed transition-colors duration-500 ${activeStep === 2 ? 'text-red-100' : 'text-gray-500'}`}>Receive funds, open a checking account, or establish a new banking relationship faster and easier than ever before.</p>
                     </div>
@@ -1542,7 +1533,7 @@ export default function HomePage() {
       </section>
 
       {/* LOGO TICKER */}
-      <section className="py-16 bg-[#F9FAFB] border-b border-gray-100">
+      <section className="py-10 md:py-16 bg-[#F9FAFB] border-b border-gray-100">
         <style>{`
           .gg-slider { overflow: hidden; }
           .gg-slide-track {
@@ -1578,7 +1569,7 @@ export default function HomePage() {
         `}</style>
 
         <AnimatedElement className="text-center mb-12">
-          <h3 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
+          <h3 className="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight text-center">
             Our Financial <span className="text-red-600">Providers</span>
           </h3>
         </AnimatedElement>
@@ -1602,7 +1593,7 @@ export default function HomePage() {
       </section>
 
       {/* Why Gee Goals Section */}
-      <section className="py-24 bg-white border-b border-gray-100 relative overflow-hidden">
+      <section className="py-16 md:py-24 bg-white border-b border-gray-100 relative overflow-hidden">
         {/* Decorative corner glows */}
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
           <div className="absolute top-[10%] -left-[10%] w-[30%] h-[30%] rounded-full bg-red-100/30 blur-[100px]" />
@@ -1611,11 +1602,11 @@ export default function HomePage() {
 
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <AnimatedElement className="text-center mb-20 max-w-3xl mx-auto">
-            <h2 className="text-4xl md:text-6xl font-black text-gray-900 tracking-tight leading-none mb-6">
+            <h2 className="text-3xl sm:text-4xl md:text-6xl font-black text-gray-900 tracking-tight leading-tight mb-6 text-center">
               Why Business Owners <br className="hidden sm:inline" />
               <span className="text-red-600">Choose GeeGoals</span>
             </h2>
-            <p className="text-gray-500/80 text-lg md:text-xl !font-normal leading-relaxed max-w-2xl mx-auto">
+            <p className="text-gray-500/80 text-base md:text-lg !font-normal leading-relaxed max-w-2xl mx-auto text-center">
               We empower entrepreneurs by connecting them with vetted financial providers, protecting their privacy, and optimizing the match for sustainable growth.
             </p>
           </AnimatedElement>
@@ -1637,7 +1628,7 @@ export default function HomePage() {
                   delay={index * 100}
                   className={`h-full ${gridSpans}`}
                 >
-                  <Card className={`rounded-[2rem] p-8 h-full flex flex-col justify-between transition-all duration-500 hover:-translate-y-3 hover:scale-[1.01] group relative overflow-hidden ${
+                  <Card className={`rounded-[2rem] p-6 sm:p-8 h-full flex flex-col justify-between transition-all duration-500 hover:-translate-y-3 hover:scale-[1.01] group relative overflow-hidden ${
                     isRed
                       ? 'bg-gradient-to-br from-[#EF4444] to-[#C81E1E] border border-red-500/20 border-b-[5px] border-b-[#991B1B] shadow-[0_20px_40px_rgba(220,38,38,0.22),_inset_0_2px_4px_rgba(255,255,255,0.3)] hover:shadow-[0_35px_70px_rgba(220,38,38,0.38),_inset_0_2px_4px_rgba(255,255,255,0.4)]'
                       : 'bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)]'
@@ -1657,7 +1648,7 @@ export default function HomePage() {
                     </div>
 
                     <div className="flex flex-col items-start w-full h-full relative z-10">
-                      <h3 className={`${isWide ? 'text-3xl' : 'text-2xl'} font-black tracking-tight leading-tight transition-colors duration-300 pr-16 mb-4 ${
+                      <h3 className={`${isWide ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl'} font-black tracking-tight leading-tight transition-colors duration-300 pr-16 mb-4 ${
                         isRed
                           ? 'text-white group-hover:text-red-100'
                           : 'text-gray-900 group-hover:text-red-600'
@@ -1682,17 +1673,17 @@ export default function HomePage() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-24 bg-[#F5F5F5]">
+      <section className="py-16 md:py-24 bg-[#F5F5F5]">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid md:grid-cols-12 gap-12 items-start">
 
             {/* Left Column: Heading & Text */}
-            <AnimatedElement direction="left" className="md:col-span-5 flex flex-col items-start">
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight mb-4 leading-tight">
+            <AnimatedElement direction="left" className="md:col-span-5 flex flex-col items-center md:items-start">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 tracking-tight mb-4 leading-tight text-center md:text-left">
                 Got Questions?<br />
                 <span className="text-red-600">We've Got Answers</span>
               </h2>
-              <p className="text-gray-500 text-lg leading-relaxed">
+              <p className="text-gray-500 text-sm md:text-base leading-relaxed text-center md:text-left">
                 Everything you need to know about our platform and process. Can't find the answer you're looking for? Chat with our team.
               </p>
               <Image
@@ -1700,7 +1691,7 @@ export default function HomePage() {
                 alt="FAQ illustration"
                 width={600}
                 height={600}
-                className="w-full rounded-2xl -mt-16 md:-mt-30"
+                className="w-full rounded-2xl mt-4 md:-mt-16 lg:-mt-30"
               />
             </AnimatedElement>
 

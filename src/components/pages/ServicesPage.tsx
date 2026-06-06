@@ -145,14 +145,14 @@ export default function ServicesPage() {
           <div className="absolute bottom-20 right-40 w-64 h-64 rounded-full bg-red-800 blur-[100px]" />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-6 py-32">
+        <div className="relative max-w-7xl mx-auto px-6 py-20 md:py-28 lg:py-32">
           <div className="max-w-3xl">
             <div style={heroItem(0)}>
               <span className="inline-block text-red-500 text-xs font-bold uppercase tracking-widest border border-red-500/30 px-4 py-1.5 rounded-full mb-8">
                 GeeGoals Services
               </span>
             </div>
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.05] mb-8" style={heroItem(120)}>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-[1.05] mb-8" style={heroItem(120)}>
               Become a Business<br />
               <span className="text-white/40">Banks Want to</span><br />
               <span className="text-red-500">Lend To</span>
@@ -176,11 +176,11 @@ export default function ServicesPage() {
       </section>
 
       {/* ── 2. WE HELP SMALL BUSINESSES ─────────────────────────────── */}
-      <section className="py-24 bg-white border-b border-gray-100">
+      <section className="py-14 md:py-20 lg:py-24 bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-6">
           <AnimatedElement className="text-center mb-16">
             <span className="text-red-600 text-xs font-bold uppercase tracking-widest">What We Do</span>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-3 leading-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-3 leading-tight">
               We Help Small Businesses
             </h2>
           </AnimatedElement>
@@ -255,7 +255,7 @@ export default function ServicesPage() {
               <span className="inline-block text-white/60 text-xs font-bold uppercase tracking-widest border border-white/20 px-4 py-1.5 rounded-full mb-6">
                 GeeGoals Platform
               </span>
-              <h2 className="text-4xl md:text-5xl font-bold text-white leading-tight mb-6">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight mb-6">
                 Need a Faster Lending Solution?
               </h2>
               <p className="text-white/70 text-lg leading-relaxed mb-10">
@@ -279,7 +279,7 @@ export default function ServicesPage() {
         <div className="max-w-4xl mx-auto px-6">
           <AnimatedElement className="text-center mb-14">
             <span className="text-red-600 text-xs font-bold uppercase tracking-widest">Free Consultation</span>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-3 leading-tight">Book a Free Consultation</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-3 leading-tight">Book a Free Consultation</h2>
             <p className="text-gray-500 text-lg mt-4 max-w-xl mx-auto">Meet with one of our experts and get personalized guidance for your business.</p>
           </AnimatedElement>
 
@@ -368,12 +368,12 @@ export default function ServicesPage() {
       </section>
 
       {/* ── 5. INDUSTRY-ALIGNED LENDING PROGRAMS ────────────────────── */}
-      <section className="py-28 bg-white">
+      <section className="py-16 md:py-24 lg:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <AnimatedElement className="flex items-end justify-between mb-12 flex-wrap gap-6">
             <div>
               <span className="text-red-600 text-xs font-bold uppercase tracking-widest">EXPLORE OPPORTUNITIES</span>
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-2 leading-tight">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-2 leading-tight">
                 Industry-Aligned<br />Lending Programs
               </h2>
             </div>

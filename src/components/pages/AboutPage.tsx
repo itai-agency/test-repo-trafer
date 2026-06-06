@@ -97,19 +97,19 @@ export default function AboutPage() {
 
           <h1 className="text-white font-bold leading-[1.05] tracking-tight mb-8">
             <span
-              className={`block text-5xl md:text-7xl lg:text-8xl ${heroItem(0)}`}
+              className={`block text-3xl sm:text-4xl md:text-6xl lg:text-7xl xl:text-8xl ${heroItem(0)}`}
               style={heroItemStyle(200)}
             >
               "Nothing Special.
             </span>
             <span
-              className={`block text-4xl md:text-6xl lg:text-7xl text-white/50 mt-2 ${heroItem(0)}`}
+              className={`block text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-white/50 mt-2 ${heroItem(0)}`}
               style={heroItemStyle(400)}
             >
               I Just Decided to Do
             </span>
             <span
-              className={`block text-5xl md:text-7xl lg:text-8xl text-red-600 mt-1 ${heroItem(0)}`}
+              className={`block text-3xl sm:text-4xl md:text-6xl lg:text-7xl xl:text-8xl text-red-600 mt-1 ${heroItem(0)}`}
               style={heroItemStyle(600)}
             >
               Something About it."
@@ -146,7 +146,7 @@ export default function AboutPage() {
                   <Image src="/images/profile-yosmel.png" alt="Yosmel Gutierrez" className="w-full h-full object-cover object-top" />
                 </div>
                 {/* Name card */}
-                <div className="absolute -bottom-6 -right-4 bg-white rounded-2xl shadow-xl p-5 border border-gray-100">
+                <div className="absolute -bottom-6 right-0 sm:-right-4 bg-white rounded-2xl shadow-xl p-4 sm:p-5 border border-gray-100">
                   <p className="font-bold text-gray-900 text-base">Yosmel Gutierrez</p>
                   <p className="text-red-600 text-sm font-medium">Founder, GeeGoals</p>
                   <div className="flex gap-1 mt-2">
@@ -162,7 +162,7 @@ export default function AboutPage() {
             <div className="lg:col-span-8 lg:pt-4">
               <AnimatedElement direction="right">
                 <span className="text-red-600 text-sm font-bold uppercase tracking-widest">My Story</span>
-                <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-3 mb-8 leading-tight">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mt-3 mb-8 leading-tight">
                   From Cuba to California.<br />
                   <span className="text-gray-400 font-normal">One Relationship Changed Everything.</span>
                 </h2>
@@ -219,7 +219,7 @@ export default function AboutPage() {
 
           {/* Big typographic statement */}
           <AnimatedElement delay={80}>
-            <div className="relative rounded-3xl bg-[#0C0C0C] border border-white/10 border-b-[5px] border-b-white/20 overflow-hidden p-12 md:p-20 mb-12 text-center shadow-[0_20px_40px_rgba(0,0,0,0.3)]">
+            <div className="relative rounded-3xl bg-[#0C0C0C] border border-white/10 border-b-[5px] border-b-white/20 overflow-hidden p-8 md:p-16 lg:p-20 mb-12 text-center shadow-[0_20px_40px_rgba(0,0,0,0.3)]">
               <div className="absolute inset-0 opacity-[0.04]"
                 style={{
                   backgroundImage: 'radial-gradient(circle, #fff 1px, transparent 1px)',
@@ -227,7 +227,7 @@ export default function AboutPage() {
                 }} />
               <div className="relative z-10">
                 <p className="text-white/40 text-lg mb-4 uppercase tracking-widest">The real question is never "Is there capital?"</p>
-                <h2 className="text-5xl md:text-7xl font-bold text-white leading-tight mb-6">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white leading-tight mb-6">
                   Can you <span className="text-red-600">access</span> it?
                 </h2>
                 <p className="text-white/50 text-xl max-w-2xl mx-auto">
@@ -280,7 +280,7 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-6">
           <AnimatedElement className="text-center mb-16">
             <span className="text-red-600 text-sm font-bold uppercase tracking-widest">What GeeGoals Does Today</span>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-3 leading-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mt-3 leading-tight">
               The Foundation of<br />
               <span className="text-red-600">Lendable Growth™</span>
             </h2>
@@ -335,7 +335,7 @@ export default function AboutPage() {
                     <span className={`text-xs font-bold uppercase tracking-widest ${card.red ? 'text-red-200' : 'text-gray-400'}`}>{card.number}</span>
                     <div className="mt-4">{card.icon}</div>
                   </div>
-                  <h3 className={`text-2xl font-bold mb-3 ${card.red ? 'text-white' : 'text-gray-900'}`}>{card.title}</h3>
+                  <h3 className={`text-2xl sm:text-3xl font-bold mb-3 ${card.red ? 'text-white' : 'text-gray-900'}`}>{card.title}</h3>
                   <p className={`text-sm leading-relaxed ${card.red ? 'text-red-100' : 'text-gray-500'}`}>{card.description}</p>
                 </div>
               </AnimatedElement>
@@ -355,7 +355,7 @@ export default function AboutPage() {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <AnimatedElement direction="left">
               <span className="text-red-600 text-sm font-bold uppercase tracking-widest">Where We Are Going</span>
-              <h2 className="text-4xl md:text-5xl font-bold text-white mt-3 mb-6 leading-tight">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mt-3 mb-6 leading-tight">
                 Main Street Is the<br />Only Street That Matters.
               </h2>
               <p className="text-white/60 text-lg leading-relaxed mb-6">
@@ -389,7 +389,7 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-6">
           <AnimatedElement className="text-center mb-16">
             <span className="text-red-600 text-sm font-bold uppercase tracking-widest">Core Values</span>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-3">What We Stand For</h2>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mt-3">What We Stand For</h2>
           </AnimatedElement>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -436,7 +436,7 @@ export default function AboutPage() {
                   <div className="mb-6">
                     {v.svg}
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">{v.value}</h3>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">{v.value}</h3>
                   <p className="text-gray-500 text-sm leading-relaxed">{v.desc}</p>
                 </div>
               </AnimatedElement>
@@ -450,7 +450,7 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-6">
           <AnimatedElement className="text-center mb-16">
             <span className="text-red-600 text-sm font-bold uppercase tracking-widest">Our Purpose</span>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-3">Vision & Mission</h2>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mt-3">Vision & Mission</h2>
           </AnimatedElement>
 
           <div className="grid md:grid-cols-2 gap-6">
@@ -485,7 +485,7 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-6">
           <AnimatedElement className="text-center mb-16">
             <span className="text-red-600 text-sm font-bold uppercase tracking-widest">Professional Background</span>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-3">The Man Behind the Mission</h2>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mt-3">The Man Behind the Mission</h2>
           </AnimatedElement>
 
           <div className="grid lg:grid-cols-12 gap-12 items-start">
@@ -573,7 +573,7 @@ export default function AboutPage() {
         <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
           <AnimatedElement>
             <p className="text-white/30 text-sm uppercase tracking-widest mb-8">Yosmel Gutierrez  GeeGoals</p>
-            <blockquote className="text-white text-2xl md:text-3xl font-light leading-relaxed italic mb-10">
+            <blockquote className="text-white text-xl md:text-2xl lg:text-3xl font-light leading-relaxed italic mb-10">
               "I don't believe the world needs saving. I believe people in certain parts of the world
               need better education, fewer barriers, and a real vision for prosperity on their own terms.
               This is what drives everything we build at GeeGoals."
@@ -590,7 +590,7 @@ export default function AboutPage() {
       <section className="py-20 bg-white">
         <div className="max-w-3xl mx-auto px-6 text-center">
           <AnimatedElement>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
               Ready to Build Your<br />Banking Relationship?
             </h2>
             <p className="text-gray-500 text-lg mb-10">

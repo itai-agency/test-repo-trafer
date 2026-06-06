@@ -141,7 +141,7 @@ export default function Header({ forceDark = false }: { forceDark?: boolean }) {
               <Link
                 key={to}
                 to={to}
-                className="text-4xl font-bold text-gray-900 hover:text-red-600 transition-colors duration-200 py-3 border-b border-gray-100"
+                className="text-2xl sm:text-3xl font-bold text-gray-900 hover:text-red-600 transition-colors duration-200 py-3 border-b border-gray-100"
                 style={{
                   transitionDelay: menuOpen ? `${i * 60}ms` : '0ms',
                   transform: menuOpen ? 'translateX(0)' : 'translateX(-20px)',

@@ -134,8 +134,8 @@ export default function FinancialProvidersPage() {
         }} />
         <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-red-600/10 blur-[120px] pointer-events-none" />
 
-        <div className="relative max-w-7xl mx-auto px-6 py-32 w-full">
-          <div className="grid lg:grid-cols-2 gap-20 items-center">
+        <div className="relative max-w-7xl mx-auto px-6 py-20 md:py-28 lg:py-32 w-full">
+          <div className="grid lg:grid-cols-2 gap-10 md:gap-16 lg:gap-20 items-center">
 
             {/* Left  headline */}
             <div>
@@ -148,10 +148,10 @@ export default function FinancialProvidersPage() {
 
               <div style={heroStyle(150)}>
                 <h1 className="font-bold text-white leading-[1.05] tracking-tight mb-6">
-                  <span className="block text-5xl md:text-6xl lg:text-7xl">Be Where</span>
-                  <span className="block text-5xl md:text-6xl lg:text-7xl text-white/40">Small Businesses</span>
-                  <span className="block text-5xl md:text-6xl lg:text-7xl text-red-500 mt-1">Start Their</span>
-                  <span className="block text-5xl md:text-6xl lg:text-7xl">Banking Journey</span>
+                  <span className="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl">Be Where</span>
+                  <span className="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-white/40">Small Businesses</span>
+                  <span className="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-red-500 mt-1">Start Their</span>
+                  <span className="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl">Banking Journey</span>
                 </h1>
               </div>
 
@@ -198,15 +198,15 @@ export default function FinancialProvidersPage() {
       </section>
 
       {/* ── 2. WHY / FEATURES ──────────────────────────────────────────────── */}
-      <section className="py-28 bg-white">
+      <section className="py-16 md:py-24 lg:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-6">
 
           {/* Header row */}
           <AnimatedElement className="mb-16">
-            <div className="grid lg:grid-cols-2 gap-12 items-end">
+            <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-end">
               <div>
                 <span className="text-red-600 text-xs font-bold uppercase tracking-widest">Why Partner With Us</span>
-                <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-3 leading-tight">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-3 leading-tight">
                   Why Become A Financial<br />Provider on GeeGoals?
                 </h2>
               </div>
@@ -244,11 +244,11 @@ export default function FinancialProvidersPage() {
 
 
       {/* ── 4. PLATFORM VIDEO ──────────────────────────────────────────────── */}
-      <section className="py-28 bg-white">
+      <section className="py-16 md:py-24 lg:py-28 bg-white">
         <div className="max-w-5xl mx-auto px-6">
           <AnimatedElement className="text-center mb-14">
             <span className="text-red-600 text-xs font-bold uppercase tracking-widest">Live Demo</span>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-3 leading-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-3 leading-tight">
               See Our Platform in Action
             </h2>
             <p className="text-gray-400 text-base mt-4 max-w-xl mx-auto leading-relaxed">
@@ -273,14 +273,14 @@ export default function FinancialProvidersPage() {
       </section>
 
       {/* ── 5. CONTACT FORM ────────────────────────────────────────────────── */}
-      <section id="become-vendor" className="py-28 bg-white">
+      <section id="become-vendor" className="py-16 md:py-24 lg:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-start">
 
             {/* Left  info */}
             <AnimatedElement direction="left" className="lg:sticky lg:top-32">
               <span className="text-red-600 text-xs font-bold uppercase tracking-widest">Get Started</span>
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-3 leading-tight mb-6">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-3 leading-tight mb-6">
                 Become a Financial<br />
                 <span className="text-gray-300 font-normal">Vendor Today.</span>
               </h2>
@@ -322,7 +322,7 @@ export default function FinancialProvidersPage() {
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-5">
 
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className={LABEL}>First name <span className="text-red-500">*</span></label>
                         <input
@@ -355,7 +355,7 @@ export default function FinancialProvidersPage() {
                       />
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className={LABEL}>Best Date</label>
                         <input
