@@ -259,7 +259,7 @@ export default function FinancialProvidersPage() {
             <div className="rounded-3xl overflow-hidden shadow-2xl shadow-gray-200/80 ring-1 ring-gray-200">
               <div className="aspect-video bg-gray-900">
                 <iframe
-                  src="https://www.youtube.com/watch?v=fZPHOcFJops"
+                  src="https://www.youtube.com/embed/VIDEO_ID?rel=0&modestbranding=1"
                   title="GeeGoals Platform Demo"
                   className="w-full h-full"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
