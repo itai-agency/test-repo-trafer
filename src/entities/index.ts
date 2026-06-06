@@ -70,56 +70,6 @@ export interface BlogPosts {
 
 
 /**
- * Collection ID: categories
- * Interface for GoalCategories
- */
-export interface GoalCategories {
-  _id: string;
-  _createdDate?: Date;
-  _updatedDate?: Date;
-  /** @wixFieldType text */
-  name?: string;
-  /** @wixFieldType text */
-  description?: string;
-  /** @wixFieldType text */
-  slug?: string;
-  /** @wixFieldType text */
-  colorCode?: string;
-  /** @wixFieldType number */
-  displayOrder?: number;
-  /** @wixFieldType boolean */
-  isActive?: boolean;
-  /** @wixFieldType image - Contains image URL, render with <Image> component, NOT as text */
-  categoryImage?: string;
-}
-
-
-/**
- * Collection ID: goals
- * Interface for Goals
- */
-export interface Goals {
-  _id: string;
-  _createdDate?: Date;
-  _updatedDate?: Date;
-  /** @wixFieldType text */
-  title?: string;
-  /** @wixFieldType text */
-  category?: string;
-  /** @wixFieldType date */
-  deadline?: Date | string;
-  /** @wixFieldType text */
-  priority?: string;
-  /** @wixFieldType text */
-  status?: string;
-  /** @wixFieldType number */
-  progressPercentage?: number;
-  /** @wixFieldType text */
-  stepsDescription?: string;
-}
-
-
-/**
  * Collection ID: industryalignedprograms
  * Interface for IndustryAlignedPrograms
  */
@@ -153,33 +103,21 @@ export interface IndustryAlignedPrograms {
 
 
 /**
- * Collection ID: lendingprograms
- * Interface for LendingPrograms
+ * Collection ID: reviews
+ * Interface for Reviews
  */
-export interface LendingPrograms {
+export interface Reviews {
   _id: string;
   _createdDate?: Date;
   _updatedDate?: Date;
+  /** @wixFieldType number */
+  rating?: number;
   /** @wixFieldType text */
-  subtitle?: string;
+  reviewerName?: string;
   /** @wixFieldType text */
-  loanDetails?: string;
-  /** @wixFieldType text */
-  programTitle?: string;
-  /** @wixFieldType text */
-  title?: string;
-  /** @wixFieldType text */
-  programDescription?: string;
-  /** @wixFieldType text */
-  programSvgIconPath?: string;
-  /** @wixFieldType text */
-  programSvgIconViewBox?: string;
-  /** @wixFieldType text */
-  feature1Title?: string;
-  /** @wixFieldType text */
-  feature1Description?: string;
-  /** @wixFieldType text */
-  feature1SvgIconPath?: string;
-  /** @wixFieldType text */
-  feature1SvgIconViewBox?: string;
+  reviewContent?: string;
+  /** @wixFieldType datetime */
+  reviewDate?: Date | string;
+  /** @wixFieldType boolean */
+  isApproved?: boolean;
 }
