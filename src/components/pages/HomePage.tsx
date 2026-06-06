@@ -925,6 +925,304 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── AWARD SECTION ─────────────────────────────────────────────── */}
+      <section className="py-28 bg-[#0C0C0C] relative overflow-hidden">
+        {/* Grid texture */}
+        <div className="absolute inset-0 opacity-[0.03]" style={{
+          backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)',
+          backgroundSize: '60px 60px',
+        }} />
+        {/* Gold ambient glow */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-yellow-500/8 blur-[140px] pointer-events-none" />
+        <div className="absolute top-0 right-0 w-[400px] h-[400px] rounded-full bg-red-600/6 blur-[120px] pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+
+          {/* Header */}
+          <AnimatedElement className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-black text-white mt-3 leading-tight">
+              Award-Winning <span className="text-yellow-400">Excellence</span>
+            </h2>
+            <p className="text-white/40 text-base mt-4 max-w-xl mx-auto leading-relaxed">
+              Recognized by industry peers and verified customer reviews as one of the top financial consultants in Southern California.
+            </p>
+          </AnimatedElement>
+
+          {/* Main content: plaque + stats */}
+          <div className="flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-20">
+
+            {/* Award Plaque — real image */}
+            <AnimatedElement direction="up" delay={100} className="flex-shrink-0">
+              <div className="relative group" style={{ animation: 'awardFloat 4s ease-in-out infinite' }}>
+                {/* Pulsing base glow */}
+                <div className="absolute -inset-8 rounded-[3rem] bg-yellow-400/20 blur-3xl" style={{ animation: 'awardGlowPulse 4s ease-in-out infinite' }} />
+                {/* Secondary warm glow */}
+                <div className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-yellow-300/30 via-yellow-500/15 to-amber-600/10 blur-2xl opacity-80 group-hover:opacity-100 transition-opacity duration-500" />
+                {/* Image */}
+                <div className="relative shadow-[0_40px_100px_rgba(0,0,0,0.85),_0_0_60px_rgba(234,179,8,0.18),_0_0_120px_rgba(234,179,8,0.08)] group-hover:shadow-[0_50px_120px_rgba(0,0,0,0.9),_0_0_80px_rgba(234,179,8,0.28)] transition-shadow duration-700 rounded-2xl overflow-hidden">
+                  <Image
+                    src="/images/business-rate-award.jpeg"
+                    alt="BusinessRate Top 3 Award 2026 — GeeGoals Lendable Growth"
+                    className="w-80 md:w-96 h-auto object-contain"
+                  />
+                </div>
+              </div>
+            </AnimatedElement>
+
+            {/* Right: context text + stats */}
+            <AnimatedElement direction="right" delay={200} className="max-w-lg">
+              <span className="inline-flex items-center gap-2 bg-yellow-400/10 border border-yellow-400/20 rounded-full px-4 py-1.5 mb-6">
+                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-yellow-400 flex-shrink-0" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <span className="text-yellow-400 text-xs font-bold uppercase tracking-widest">BusinessRate Top 3 — 2026</span>
+              </span>
+
+              <h3 className="text-3xl md:text-4xl font-black text-white leading-tight mb-5">
+                Trusted by Clients,<br />
+                <span className="text-yellow-400">Recognized by the Industry</span>
+              </h3>
+
+              <p className="text-white/50 text-base leading-relaxed mb-8">
+                GeeGoals Lendable Growth™ has been named a <strong className="text-white/80">Top 3 Financial Consultant in Fullerton, California</strong> by BusinessRate — powered entirely by verified Google Reviews from the businesses we've helped grow.
+              </p>
+
+              {/* Stats row */}
+              <div className="grid grid-cols-3 gap-4 mb-8">
+                {[
+                  { value: 'Top 3', label: 'In Fullerton, CA', color: 'text-yellow-400' },
+                  { value: '5★', label: 'Google Rating', color: 'text-yellow-400' },
+                  { value: '2026', label: 'Award Year', color: 'text-yellow-400' },
+                ].map((stat, i) => (
+                  <div key={i} className="bg-white/5 border border-white/8 rounded-2xl p-4 text-center">
+                    <div className={`text-2xl font-black ${stat.color} leading-none mb-1`}>{stat.value}</div>
+                    <div className="text-white/40 text-xs leading-snug">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Google review CTA */}
+              <a
+                href="https://www.google.com/maps/search/GeeGoals+Lendable+Growth"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-yellow-400/30 text-white px-6 py-3.5 rounded-full font-semibold transition-all duration-300 hover:scale-105 text-sm group"
+              >
+                {/* Google G icon */}
+                <svg viewBox="0 0 24 24" className="w-4 h-4 flex-shrink-0" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                  <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                  <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+                  <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                </svg>
+                <span>
+                  See Our{' '}
+                  <span style={{color:'#4285F4'}}>G</span>
+                  <span style={{color:'#EA4335'}}>o</span>
+                  <span style={{color:'#FBBC05'}}>o</span>
+                  <span style={{color:'#4285F4'}}>g</span>
+                  <span style={{color:'#34A853'}}>l</span>
+                  <span style={{color:'#EA4335'}}>e</span>
+                  {' '}Reviews
+                </span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </a>
+            </AnimatedElement>
+
+          </div>
+        </div>
+      </section>
+
+      {/* TESTIMONIALS */}
+      <section className="py-24 bg-white">
+        <div className="container mx-auto px-4">
+          <AnimatedElement className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-heading font-bold text-secondary mb-4">
+              Trusted by <span className="text-red-600">Business Owners</span>
+            </h2>
+            <p className="text-lg text-secondary/60">
+              Focused on Growth.
+            </p>
+          </AnimatedElement>
+
+          <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
+            {[
+              {
+                name: "Maria Gonzalez",
+                role: "Owner, La Mesa Cocina",
+                type: "Restaurant",
+                quote: "GeeGoals matched us with a financial provider who actually understood the restaurant business. Within two weeks we had a line of credit that helped us expand to a second location. I never thought it could be this fast.",
+                color: "bg-orange-500"
+              },
+              {
+                name: "James Park",
+                role: "Founder, Park Street Goods",
+                type: "Retail",
+                quote: "I spent months reaching out to banks on my own with no luck. GeeGoals connected me with the right lender in days. The platform is incredibly easy to use and the team is responsive and professional.",
+                color: "bg-purple-500"
+              },
+              {
+                name: "Alicia Torres",
+                role: "CEO, Stackly Inc.",
+                type: "Tech Startup",
+                quote: "We needed fast bridge financing between funding rounds. GeeGoals had us talking to three qualified financial providers within 48 hours. It's the best-kept secret for startups navigating business banking.",
+                color: "bg-blue-500"
+              }
+            ].map((testimonial, i) => (
+              <AnimatedElement key={i} delay={i * 150}>
+                <Card className="bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-[2rem] h-full flex flex-col shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] hover:-translate-y-3 hover:scale-[1.01] hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] transition-all duration-500">
+                  <CardContent className="p-8 flex-1 flex flex-col">
+                    <div className="flex items-center justify-between mb-6">
+                      <div className="flex items-center gap-2">
+                        <div className={`w-8 h-8 rounded-full ${testimonial.color} flex items-center justify-center text-white font-bold text-xs`}>
+                          {testimonial.name.split(' ').map(n => n[0]).join('')}
+                        </div>
+                        <span className="font-bold text-secondary text-sm">{testimonial.type}</span>
+                      </div>
+                      <div className="flex">
+                        {[...Array(5)].map((_, j) => (
+                          <Star key={j} className="h-4 w-4 fill-primary text-primary" />
+                        ))}
+                      </div>
+                    </div>
+                    <p className="text-secondary/80 italic mb-8 flex-1 leading-relaxed">
+                      "{testimonial.quote}"
+                    </p>
+                    <div className="flex items-center gap-4 pt-6 border-t border-secondary/10">
+                      <div className="w-12 h-12 rounded-full bg-secondary/10 overflow-hidden">
+                        <Image
+                          src="https://static.wixstatic.com/media/7df2c0_81dd28b8957a4ff1af937b6e7aa7d0f5~mv2.png?originWidth=128&originHeight=128"
+                          alt={testimonial.name}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div>
+                        <div className="font-bold text-secondary">{testimonial.name}</div>
+                        <div className="text-xs text-secondary/60">{testimonial.role}</div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </AnimatedElement>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FINAL CTA SECTION */}
+      <section className="relative py-32 bg-secondary overflow-hidden">
+        {/* Decorative Background Elements */}
+        <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
+          <div className="absolute -top-[20%] -right-[10%] w-[50%] h-[50%] rounded-full bg-primary/20 blur-[120px]" />
+          <div className="absolute -bottom-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-primary/10 blur-[120px]" />
+        </div>
+
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <AnimatedElement direction="left">
+              <h2 className="text-4xl md:text-5xl font-heading font-bold text-white mb-6 leading-tight">
+                Start Growing Your Business Today
+              </h2>
+              <p className="text-lg text-white/70 mb-8 leading-relaxed">
+                Most companies help businesses find financing. GeeGoals helps businesses determine whether financing supports sustainable growth.
+              </p>
+              <div className="flex items-center gap-4 text-white/80">
+                <CheckCircle2 className="h-6 w-6 text-primary" />
+                <span>Get your personalized Lendability Report</span>
+              </div>
+              <div className="flex items-center gap-4 text-white/80 mt-4">
+                <CheckCircle2 className="h-6 w-6 text-primary" />
+                <span>Free 30-minute strategic consultation</span>
+              </div>
+            </AnimatedElement>
+
+            <AnimatedElement direction="right">
+              <Card className="bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-[2rem] shadow-2xl overflow-hidden">
+                <div className="bg-primary p-8 text-center">
+                  <h3 className="text-2xl font-bold text-white mb-2">Book a Free Consultation Today</h3>
+                  <p className="text-white/85 text-sm font-medium tracking-wide">Unlock Lendable Growth</p>
+                </div>
+                <CardContent className="p-8">
+                  <form onSubmit={handleFormSubmit} className="space-y-5">
+                    <div>
+                      <label className="text-xs font-bold text-secondary/60 uppercase tracking-wider mb-2 block">Full Name</label>
+                      <Input
+                        type="text"
+                        placeholder="John Doe"
+                        value={fullName}
+                        onChange={(e) => setFullName(e.target.value)}
+                        className="rounded-xl border-2 border-secondary/10 focus:border-primary h-14 bg-background/50"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs font-bold text-secondary/60 uppercase tracking-wider mb-2 block">Business Email</label>
+                      <Input
+                        type="email"
+                        placeholder="john@company.com"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        className="rounded-xl border-2 border-secondary/10 focus:border-primary h-14 bg-background/50"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs font-bold text-secondary/60 uppercase tracking-wider mb-2 block">Business Type</label>
+                      <Input
+                        type="text"
+                        placeholder="e.g. Retail, Tech, Restaurant"
+                        value={businessType}
+                        onChange={(e) => setBusinessType(e.target.value)}
+                        className="rounded-xl border-2 border-secondary/10 focus:border-primary h-14 bg-background/50"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs font-bold text-secondary/60 uppercase tracking-wider mb-2 block">Select Date</label>
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <button
+                            type="button"
+                            className={cn(
+                              "w-full rounded-xl border-2 border-secondary/10 focus:border-primary h-14 bg-background/50 px-4 text-left font-normal flex items-center justify-between text-gray-700 hover:bg-gray-50 transition-colors",
+                              !selectedDate && "text-gray-400"
+                            )}
+                          >
+                            <span>
+                              {selectedDate ? format(selectedDate, "PPP") : "Select date for your call"}
+                            </span>
+                            <CalendarIcon className="h-5 w-5 text-gray-400" />
+                          </button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0 bg-white border border-gray-200 rounded-xl shadow-xl z-[9999]" align="start">
+                          <CalendarComponent
+                            mode="single"
+                            selected={selectedDate}
+                            onSelect={setSelectedDate}
+                            initialFocus
+                            disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
+                          />
+                        </PopoverContent>
+                      </Popover>
+                    </div>
+                    <Button
+                      type="submit"
+                      size="lg"
+                      className="w-full bg-primary hover:bg-primary/90 text-white font-bold rounded-xl h-14 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 mt-4"
+                    >
+                      Book Free Consultation
+                    </Button>
+                    <p className="text-center text-xs text-gray-500 mt-4">
+                      Or check our <a href="/services" className="text-red-600 hover:underline font-semibold">Services Page</a> for tailored programs
+                    </p>
+                  </form>
+                </CardContent>
+              </Card>
+            </AnimatedElement>
+          </div>
+        </div>
+      </section>
+
       {/* Features  Bento Hero Section */}
       <section className="py-20 px-6 bg-[#F5F5F5]">
         <div className="max-w-7xl mx-auto">
@@ -934,14 +1232,14 @@ export default function HomePage() {
             {/* Left: headline */}
             <AnimatedElement direction="left">
               <h2 className="text-4xl md:text-5xl font-bold leading-tight tracking-tight mb-6">
-                Once you’re<br />
+                Once you're<br />
                 <span className="text-red-600">Ready To Borrow</span>
               </h2>
               <p className="text-gray-500 text-lg max-w-sm mb-8 leading-relaxed">
                 We connect small businesses with the financial providers who understand your industry and want to see you thrive.
               </p>
               <div className="flex items-center gap-6">
-                <button 
+                <button
                   onClick={handleGetStarted}
                   className="bg-black text-white px-7 py-3 rounded-full font-semibold hover:bg-gray-800 transition-all hover:scale-105 flex items-center gap-2"
                 >
@@ -992,7 +1290,7 @@ export default function HomePage() {
               <div className="relative z-10">
                 <h3 className="text-white text-2xl font-bold leading-tight mb-1">Have<br />a question?</h3>
                 <p className="text-white/80 text-xs mb-3">We're here to help.</p>
-                <button 
+                <button
                   onClick={() => document.getElementById('our-application')?.scrollIntoView({ behavior: 'smooth' })}
                   className="text-white font-bold underline underline-offset-4 text-sm hover:text-red-200 transition-colors flex items-center gap-1"
                 >
@@ -1023,8 +1321,8 @@ export default function HomePage() {
                       className="animate-draw-polyline"
                     />
                     {[[0,78],[37,62],[74,68],[111,55],[148,64],[185,22],[220,14]].map(([x,y],i) => (
-                      <circle 
-                        key={i} cx={x} cy={y} r="3" fill="#DC2626" 
+                      <circle
+                        key={i} cx={x} cy={y} r="3" fill="#DC2626"
                         className="animate-pop-in-circle"
                         style={{ animationDelay: `${0.3 + (i * 0.15)}s` }}
                       />
@@ -1104,18 +1402,18 @@ export default function HomePage() {
             <div className="lg:col-span-5 flex flex-col gap-6 w-full">
               {/* Step 1 */}
               <AnimatedElement direction="up" delay={0} className="w-full flex-1 flex flex-col">
-                <div 
+                <div
                   onClick={() => setActiveStep(0)}
                   className={`rounded-[2rem] p-8 flex items-center gap-6 transition-all duration-500 cursor-pointer flex-1 w-full relative overflow-hidden group ${
-                    activeStep === 0 
-                      ? 'bg-gradient-to-br from-[#EF4444] to-[#C81E1E] border border-red-500/20 border-b-[5px] border-b-[#991B1B] shadow-[0_35px_70px_rgba(220,38,38,0.38),_inset_0_2px_4px_rgba(255,255,255,0.4)] text-white scale-[1.06] -translate-y-2 opacity-100 z-20' 
+                    activeStep === 0
+                      ? 'bg-gradient-to-br from-[#EF4444] to-[#C81E1E] border border-red-500/20 border-b-[5px] border-b-[#991B1B] shadow-[0_35px_70px_rgba(220,38,38,0.38),_inset_0_2px_4px_rgba(255,255,255,0.4)] text-white scale-[1.06] -translate-y-2 opacity-100 z-20'
                       : 'bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] text-gray-900 scale-[0.96] opacity-70 z-10 hover:opacity-95 hover:scale-[0.98] hover:-translate-y-1 hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] hover:border-gray-300'
                   }`}
                 >
                   {/* Large outline watermark icon matching "Why Choose" */}
                   <div className={`absolute -top-10 -right-10 transition-all duration-500 w-36 h-36 flex items-center justify-center pointer-events-none z-10 ${
-                    activeStep === 0 
-                      ? 'text-white/90 scale-105 rotate-12' 
+                    activeStep === 0
+                      ? 'text-white/90 scale-105 rotate-12'
                       : 'text-red-600/[0.12] group-hover:text-red-600/[0.24] group-hover:scale-105 group-hover:rotate-12'
                   }`}>
                     <UserPlus className="w-full h-full stroke-[1]" />
@@ -1138,18 +1436,18 @@ export default function HomePage() {
 
               {/* Step 2 */}
               <AnimatedElement direction="up" delay={150} className="w-full flex-1 flex flex-col">
-                <div 
+                <div
                   onClick={() => setActiveStep(1)}
                   className={`rounded-[2rem] p-8 flex items-center gap-6 transition-all duration-500 cursor-pointer flex-1 w-full relative overflow-hidden group ${
-                    activeStep === 1 
-                      ? 'bg-gradient-to-br from-[#EF4444] to-[#C81E1E] border border-red-500/20 border-b-[5px] border-b-[#991B1B] shadow-[0_35px_70px_rgba(220,38,38,0.38),_inset_0_2px_4px_rgba(255,255,255,0.4)] text-white scale-[1.06] -translate-y-2 opacity-100 z-20' 
+                    activeStep === 1
+                      ? 'bg-gradient-to-br from-[#EF4444] to-[#C81E1E] border border-red-500/20 border-b-[5px] border-b-[#991B1B] shadow-[0_35px_70px_rgba(220,38,38,0.38),_inset_0_2px_4px_rgba(255,255,255,0.4)] text-white scale-[1.06] -translate-y-2 opacity-100 z-20'
                       : 'bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] text-gray-900 scale-[0.96] opacity-70 z-10 hover:opacity-95 hover:scale-[0.98] hover:-translate-y-1 hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] hover:border-gray-300'
                   }`}
                 >
                   {/* Large outline watermark icon matching "Why Choose" */}
                   <div className={`absolute -top-10 -right-10 transition-all duration-500 w-36 h-36 flex items-center justify-center pointer-events-none z-10 ${
-                    activeStep === 1 
-                      ? 'text-white/90 scale-105 rotate-12' 
+                    activeStep === 1
+                      ? 'text-white/90 scale-105 rotate-12'
                       : 'text-red-600/[0.12] group-hover:text-red-600/[0.24] group-hover:scale-105 group-hover:rotate-12'
                   }`}>
                     <Users className="w-full h-full stroke-[1]" />
@@ -1172,18 +1470,18 @@ export default function HomePage() {
 
               {/* Step 3 */}
               <AnimatedElement direction="up" delay={300} className="w-full flex-1 flex flex-col">
-                <div 
+                <div
                   onClick={() => setActiveStep(2)}
                   className={`rounded-[2rem] p-8 flex items-center gap-6 transition-all duration-500 cursor-pointer flex-1 w-full relative overflow-hidden group ${
-                    activeStep === 2 
-                      ? 'bg-gradient-to-br from-[#EF4444] to-[#C81E1E] border border-red-500/20 border-b-[5px] border-b-[#991B1B] shadow-[0_35px_70px_rgba(220,38,38,0.22),_inset_0_2px_4px_rgba(255,255,255,0.3)] text-white scale-[1.06] -translate-y-2 opacity-100 z-20' 
+                    activeStep === 2
+                      ? 'bg-gradient-to-br from-[#EF4444] to-[#C81E1E] border border-red-500/20 border-b-[5px] border-b-[#991B1B] shadow-[0_35px_70px_rgba(220,38,38,0.22),_inset_0_2px_4px_rgba(255,255,255,0.3)] text-white scale-[1.06] -translate-y-2 opacity-100 z-20'
                       : 'bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] text-gray-900 scale-[0.96] opacity-70 z-10 hover:opacity-95 hover:scale-[0.98] hover:-translate-y-1 hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] hover:border-gray-300'
                   }`}
                 >
                   {/* Large outline watermark icon matching "Why Choose" */}
                   <div className={`absolute -top-10 -right-10 transition-all duration-500 w-36 h-36 flex items-center justify-center pointer-events-none z-10 ${
-                    activeStep === 2 
-                      ? 'text-white/90 scale-105 rotate-12' 
+                    activeStep === 2
+                      ? 'text-white/90 scale-105 rotate-12'
                       : 'text-red-600/[0.12] group-hover:text-red-600/[0.24] group-hover:scale-105 group-hover:rotate-12'
                   }`}>
                     <Coins className="w-full h-full stroke-[1]" />
@@ -1303,114 +1601,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── AWARD SECTION ─────────────────────────────────────────────── */}
-      <section className="py-28 bg-[#0C0C0C] relative overflow-hidden">
-        {/* Grid texture */}
-        <div className="absolute inset-0 opacity-[0.03]" style={{
-          backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)',
-          backgroundSize: '60px 60px',
-        }} />
-        {/* Gold ambient glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-yellow-500/8 blur-[140px] pointer-events-none" />
-        <div className="absolute top-0 right-0 w-[400px] h-[400px] rounded-full bg-red-600/6 blur-[120px] pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
-
-          {/* Header */}
-          <AnimatedElement className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-black text-white mt-3 leading-tight">
-              Award-Winning <span className="text-yellow-400">Excellence</span>
-            </h2>
-            <p className="text-white/40 text-base mt-4 max-w-xl mx-auto leading-relaxed">
-              Recognized by industry peers and verified customer reviews as one of the top financial consultants in Southern California.
-            </p>
-          </AnimatedElement>
-
-          {/* Main content: plaque + stats */}
-          <div className="flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-20">
-
-            {/* Award Plaque — real image */}
-            <AnimatedElement direction="up" delay={100} className="flex-shrink-0">
-              <div className="relative group" style={{ animation: 'awardFloat 4s ease-in-out infinite' }}>
-                {/* Pulsing base glow */}
-                <div className="absolute -inset-8 rounded-[3rem] bg-yellow-400/20 blur-3xl" style={{ animation: 'awardGlowPulse 4s ease-in-out infinite' }} />
-                {/* Secondary warm glow */}
-                <div className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-yellow-300/30 via-yellow-500/15 to-amber-600/10 blur-2xl opacity-80 group-hover:opacity-100 transition-opacity duration-500" />
-                {/* Image */}
-                <div className="relative shadow-[0_40px_100px_rgba(0,0,0,0.85),_0_0_60px_rgba(234,179,8,0.18),_0_0_120px_rgba(234,179,8,0.08)] group-hover:shadow-[0_50px_120px_rgba(0,0,0,0.9),_0_0_80px_rgba(234,179,8,0.28)] transition-shadow duration-700 rounded-2xl overflow-hidden">
-                  <Image
-                    src="/images/business-rate-award.jpeg"
-                    alt="BusinessRate Top 3 Award 2026 — GeeGoals Lendable Growth"
-                    className="w-80 md:w-96 h-auto object-contain"
-                  />
-                </div>
-              </div>
-            </AnimatedElement>
-
-            {/* Right: context text + stats */}
-            <AnimatedElement direction="right" delay={200} className="max-w-lg">
-              <span className="inline-flex items-center gap-2 bg-yellow-400/10 border border-yellow-400/20 rounded-full px-4 py-1.5 mb-6">
-                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-yellow-400 flex-shrink-0" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                </svg>
-                <span className="text-yellow-400 text-xs font-bold uppercase tracking-widest">BusinessRate Top 3 — 2026</span>
-              </span>
-
-              <h3 className="text-3xl md:text-4xl font-black text-white leading-tight mb-5">
-                Trusted by Clients,<br />
-                <span className="text-yellow-400">Recognized by the Industry</span>
-              </h3>
-
-              <p className="text-white/50 text-base leading-relaxed mb-8">
-                GeeGoals Lendable Growth™ has been named a <strong className="text-white/80">Top 3 Financial Consultant in Fullerton, California</strong> by BusinessRate — powered entirely by verified Google Reviews from the businesses we've helped grow.
-              </p>
-
-              {/* Stats row */}
-              <div className="grid grid-cols-3 gap-4 mb-8">
-                {[
-                  { value: 'Top 3', label: 'In Fullerton, CA', color: 'text-yellow-400' },
-                  { value: '5★', label: 'Google Rating', color: 'text-yellow-400' },
-                  { value: '2026', label: 'Award Year', color: 'text-yellow-400' },
-                ].map((stat, i) => (
-                  <div key={i} className="bg-white/5 border border-white/8 rounded-2xl p-4 text-center">
-                    <div className={`text-2xl font-black ${stat.color} leading-none mb-1`}>{stat.value}</div>
-                    <div className="text-white/40 text-xs leading-snug">{stat.label}</div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Google review CTA */}
-              <a
-                href="https://www.google.com/maps/search/GeeGoals+Lendable+Growth"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-yellow-400/30 text-white px-6 py-3.5 rounded-full font-semibold transition-all duration-300 hover:scale-105 text-sm group"
-              >
-                {/* Google G icon */}
-                <svg viewBox="0 0 24 24" className="w-4 h-4 flex-shrink-0" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
-                  <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-                  <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
-                  <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-                </svg>
-                <span>
-                  See Our{' '}
-                  <span style={{color:'#4285F4'}}>G</span>
-                  <span style={{color:'#EA4335'}}>o</span>
-                  <span style={{color:'#FBBC05'}}>o</span>
-                  <span style={{color:'#4285F4'}}>g</span>
-                  <span style={{color:'#34A853'}}>l</span>
-                  <span style={{color:'#EA4335'}}>e</span>
-                  {' '}Reviews
-                </span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </a>
-            </AnimatedElement>
-
-          </div>
-        </div>
-      </section>
-
       {/* Why Gee Goals Section */}
       <section className="py-24 bg-white border-b border-gray-100 relative overflow-hidden">
         {/* Decorative corner glows */}
@@ -1435,32 +1625,32 @@ export default function HomePage() {
               const IconComponent = item.icon;
               const isWide = index === 0 || index === 3;
               const isRed = index === 1 || index === 2 || index === 5;
-              const gridSpans = 
-                isWide 
-                  ? 'md:col-span-2 lg:col-span-2' 
+              const gridSpans =
+                isWide
+                  ? 'md:col-span-2 lg:col-span-2'
                   : (index === 6 ? 'md:col-span-2 lg:col-span-1' : 'col-span-1');
-              
+
               return (
-                <AnimatedElement 
+                <AnimatedElement
                   key={index}
-                  direction="up" 
+                  direction="up"
                   delay={index * 100}
                   className={`h-full ${gridSpans}`}
                 >
                   <Card className={`rounded-[2rem] p-8 h-full flex flex-col justify-between transition-all duration-500 hover:-translate-y-3 hover:scale-[1.01] group relative overflow-hidden ${
-                    isRed 
-                      ? 'bg-gradient-to-br from-[#EF4444] to-[#C81E1E] border border-red-500/20 border-b-[5px] border-b-[#991B1B] shadow-[0_20px_40px_rgba(220,38,38,0.22),_inset_0_2px_4px_rgba(255,255,255,0.3)] hover:shadow-[0_35px_70px_rgba(220,38,38,0.38),_inset_0_2px_4px_rgba(255,255,255,0.4)]' 
+                    isRed
+                      ? 'bg-gradient-to-br from-[#EF4444] to-[#C81E1E] border border-red-500/20 border-b-[5px] border-b-[#991B1B] shadow-[0_20px_40px_rgba(220,38,38,0.22),_inset_0_2px_4px_rgba(255,255,255,0.3)] hover:shadow-[0_35px_70px_rgba(220,38,38,0.38),_inset_0_2px_4px_rgba(255,255,255,0.4)]'
                       : 'bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)]'
                   }`}>
                     {/* Subtle background glow on hover */}
                     <div className={`absolute -right-10 -bottom-10 w-40 h-40 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${
                       isRed ? 'bg-white/15' : 'bg-red-50/50'
                     }`} />
-                    
+
                     {/* Large modern outline watermark icon in the top-right corner, half-hidden/cropped */}
                     <div className={`absolute -top-10 -right-10 transition-all duration-500 w-36 h-36 flex items-center justify-center pointer-events-none z-10 ${
-                      isRed 
-                        ? 'text-white/70 group-hover:text-white/90 group-hover:scale-105 group-hover:rotate-12' 
+                      isRed
+                        ? 'text-white/70 group-hover:text-white/90 group-hover:scale-105 group-hover:rotate-12'
                         : 'text-red-600/[0.12] group-hover:text-red-600/[0.24] group-hover:scale-105 group-hover:rotate-12'
                     }`}>
                       <IconComponent className="w-full h-full stroke-[1]" />
@@ -1468,16 +1658,16 @@ export default function HomePage() {
 
                     <div className="flex flex-col items-start w-full h-full relative z-10">
                       <h3 className={`${isWide ? 'text-3xl' : 'text-2xl'} font-black tracking-tight leading-tight transition-colors duration-300 pr-16 mb-4 ${
-                        isRed 
-                          ? 'text-white group-hover:text-red-100' 
+                        isRed
+                          ? 'text-white group-hover:text-red-100'
                           : 'text-gray-900 group-hover:text-red-600'
                       }`}>
                         {item.title}
                       </h3>
 
                       <p className={`leading-relaxed font-normal pr-4 ${
-                        isRed 
-                          ? 'text-red-100' 
+                        isRed
+                          ? 'text-red-100'
                           : (isWide ? 'text-base text-gray-600' : 'text-sm text-gray-500')
                       }`}>
                         {item.description}
@@ -1487,82 +1677,6 @@ export default function HomePage() {
                 </AnimatedElement>
               );
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* TESTIMONIALS */}
-      <section className="py-24 bg-white">
-        <div className="container mx-auto px-4">
-          <AnimatedElement className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-heading font-bold text-secondary mb-4">
-              Trusted by <span className="text-red-600">Business Owners</span>
-            </h2>
-            <p className="text-lg text-secondary/60">
-              Focused on Growth.
-            </p>
-          </AnimatedElement>
-
-          <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
-            {[
-              {
-                name: "Maria Gonzalez",
-                role: "Owner, La Mesa Cocina",
-                type: "Restaurant",
-                quote: "GeeGoals matched us with a financial provider who actually understood the restaurant business. Within two weeks we had a line of credit that helped us expand to a second location. I never thought it could be this fast.",
-                color: "bg-orange-500"
-              },
-              {
-                name: "James Park",
-                role: "Founder, Park Street Goods",
-                type: "Retail",
-                quote: "I spent months reaching out to banks on my own with no luck. GeeGoals connected me with the right lender in days. The platform is incredibly easy to use and the team is responsive and professional.",
-                color: "bg-purple-500"
-              },
-              {
-                name: "Alicia Torres",
-                role: "CEO, Stackly Inc.",
-                type: "Tech Startup",
-                quote: "We needed fast bridge financing between funding rounds. GeeGoals had us talking to three qualified financial providers within 48 hours. It's the best-kept secret for startups navigating business banking.",
-                color: "bg-blue-500"
-              }
-            ].map((testimonial, i) => (
-              <AnimatedElement key={i} delay={i * 150}>
-                <Card className="bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-[2rem] h-full flex flex-col shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] hover:-translate-y-3 hover:scale-[1.01] hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] transition-all duration-500">
-                  <CardContent className="p-8 flex-1 flex flex-col">
-                    <div className="flex items-center justify-between mb-6">
-                      <div className="flex items-center gap-2">
-                        <div className={`w-8 h-8 rounded-full ${testimonial.color} flex items-center justify-center text-white font-bold text-xs`}>
-                          {testimonial.name.split(' ').map(n => n[0]).join('')}
-                        </div>
-                        <span className="font-bold text-secondary text-sm">{testimonial.type}</span>
-                      </div>
-                      <div className="flex">
-                        {[...Array(5)].map((_, j) => (
-                          <Star key={j} className="h-4 w-4 fill-primary text-primary" />
-                        ))}
-                      </div>
-                    </div>
-                    <p className="text-secondary/80 italic mb-8 flex-1 leading-relaxed">
-                      "{testimonial.quote}"
-                    </p>
-                    <div className="flex items-center gap-4 pt-6 border-t border-secondary/10">
-                      <div className="w-12 h-12 rounded-full bg-secondary/10 overflow-hidden">
-                        <Image
-                          src="https://static.wixstatic.com/media/7df2c0_81dd28b8957a4ff1af937b6e7aa7d0f5~mv2.png?originWidth=128&originHeight=128"
-                          alt={testimonial.name}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                      <div>
-                        <div className="font-bold text-secondary">{testimonial.name}</div>
-                        <div className="text-xs text-secondary/60">{testimonial.role}</div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </AnimatedElement>
-            ))}
           </div>
         </div>
       </section>
@@ -1606,120 +1720,6 @@ export default function HomePage() {
               </div>
             </AnimatedElement>
 
-          </div>
-        </div>
-      </section>
-
-      {/* FINAL CTA SECTION */}
-      <section className="relative py-32 bg-secondary overflow-hidden">
-        {/* Decorative Background Elements */}
-        <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
-          <div className="absolute -top-[20%] -right-[10%] w-[50%] h-[50%] rounded-full bg-primary/20 blur-[120px]" />
-          <div className="absolute -bottom-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-primary/10 blur-[120px]" />
-        </div>
-
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-            <AnimatedElement direction="left">
-              <h2 className="text-4xl md:text-5xl font-heading font-bold text-white mb-6 leading-tight">
-                Start Growing Your Business Today
-              </h2>
-              <p className="text-lg text-white/70 mb-8 leading-relaxed">
-                Most companies help businesses find financing. GeeGoals helps businesses determine whether financing supports sustainable growth.
-              </p>
-              <div className="flex items-center gap-4 text-white/80">
-                <CheckCircle2 className="h-6 w-6 text-primary" />
-                <span>Get your personalized Lendability Report</span>
-              </div>
-              <div className="flex items-center gap-4 text-white/80 mt-4">
-                <CheckCircle2 className="h-6 w-6 text-primary" />
-                <span>Free 30-minute strategic consultation</span>
-              </div>
-            </AnimatedElement>
-
-            <AnimatedElement direction="right">
-              <Card className="bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-[2rem] shadow-2xl overflow-hidden">
-                <div className="bg-primary p-8 text-center">
-                  <h3 className="text-2xl font-bold text-white mb-2">Book a Free Consultation Today</h3>
-                  <p className="text-white/85 text-sm font-medium tracking-wide">Unlock Lendable Growth</p>
-                </div>
-                <CardContent className="p-8">
-                  <form onSubmit={handleFormSubmit} className="space-y-5">
-                    <div>
-                      <label className="text-xs font-bold text-secondary/60 uppercase tracking-wider mb-2 block">Full Name</label>
-                      <Input
-                        type="text"
-                        placeholder="John Doe"
-                        value={fullName}
-                        onChange={(e) => setFullName(e.target.value)}
-                        className="rounded-xl border-2 border-secondary/10 focus:border-primary h-14 bg-background/50"
-                        required
-                      />
-                    </div>
-                    <div>
-                      <label className="text-xs font-bold text-secondary/60 uppercase tracking-wider mb-2 block">Business Email</label>
-                      <Input
-                        type="email"
-                        placeholder="john@company.com"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        className="rounded-xl border-2 border-secondary/10 focus:border-primary h-14 bg-background/50"
-                        required
-                      />
-                    </div>
-                    <div>
-                      <label className="text-xs font-bold text-secondary/60 uppercase tracking-wider mb-2 block">Business Type</label>
-                      <Input
-                        type="text"
-                        placeholder="e.g. Retail, Tech, Restaurant"
-                        value={businessType}
-                        onChange={(e) => setBusinessType(e.target.value)}
-                        className="rounded-xl border-2 border-secondary/10 focus:border-primary h-14 bg-background/50"
-                        required
-                      />
-                    </div>
-                    <div>
-                      <label className="text-xs font-bold text-secondary/60 uppercase tracking-wider mb-2 block">Select Date</label>
-                      <Popover>
-                        <PopoverTrigger asChild>
-                          <button
-                            type="button"
-                            className={cn(
-                              "w-full rounded-xl border-2 border-secondary/10 focus:border-primary h-14 bg-background/50 px-4 text-left font-normal flex items-center justify-between text-gray-700 hover:bg-gray-50 transition-colors",
-                              !selectedDate && "text-gray-400"
-                            )}
-                          >
-                            <span>
-                              {selectedDate ? format(selectedDate, "PPP") : "Select date for your call"}
-                            </span>
-                            <CalendarIcon className="h-5 w-5 text-gray-400" />
-                          </button>
-                        </PopoverTrigger>
-                        <PopoverContent className="w-auto p-0 bg-white border border-gray-200 rounded-xl shadow-xl z-[9999]" align="start">
-                          <CalendarComponent
-                            mode="single"
-                            selected={selectedDate}
-                            onSelect={setSelectedDate}
-                            initialFocus
-                            disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
-                          />
-                        </PopoverContent>
-                      </Popover>
-                    </div>
-                    <Button
-                      type="submit"
-                      size="lg"
-                      className="w-full bg-primary hover:bg-primary/90 text-white font-bold rounded-xl h-14 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 mt-4"
-                    >
-                      Book Free Consultation
-                    </Button>
-                    <p className="text-center text-xs text-gray-500 mt-4">
-                      Or check our <a href="/services" className="text-red-600 hover:underline font-semibold">Services Page</a> for tailored programs
-                    </p>
-                  </form>
-                </CardContent>
-              </Card>
-            </AnimatedElement>
           </div>
         </div>
       </section>
