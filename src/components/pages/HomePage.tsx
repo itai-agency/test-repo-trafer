@@ -37,6 +37,7 @@ import { BlogPosts as BlogPost } from '@/entities';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Clock, MessageCircle, Heart } from 'lucide-react';
+import ReviewsSection from '@/components/ReviewsSection';
 
 const backgroundVideo = '/videos/coverr-city-boulevard-8888-1080p.mp4';
 const heroWave = '/images/hand-shake.png';
@@ -1714,6 +1715,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ── REVIEWS SECTION ─────────────────────────────────────────── */}
+      <ReviewsSection />
 
       {/* ── LATEST BLOG POSTS ─────────────────────────────────────────── */}
       <LatestBlogPosts />

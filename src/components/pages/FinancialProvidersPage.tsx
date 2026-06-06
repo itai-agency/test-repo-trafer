@@ -1,8 +1,7 @@
-import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import React, { useEffect, useRef, useState } from 'react';
+import Header from '@/components/Header';
 import { ArrowRight, Check } from 'lucide-react';
-import { Image } from '@/components/ui/image';
+import React, { useEffect, useRef, useState } from 'react';
 
 /* ─── Scroll animation ───────────────────────────────────────────────────── */
 const AnimatedElement: React.FC<{
