@@ -225,7 +225,7 @@ export default function FinancialProvidersPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {FEATURES.map(({ viewBox, path, title, desc }, i) => (
               <AnimatedElement key={i} direction="up" delay={i * 80}>
-                <div className="h-full rounded-[2rem] p-8 flex flex-col items-center text-center bg-white border border-gray-100 shadow-lg shadow-gray-200/60 hover:shadow-2xl hover:shadow-gray-300/60 hover:-translate-y-1 transition-all duration-300">
+                <div className="h-full bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-[2rem] p-8 flex flex-col items-center text-center shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] hover:-translate-y-3 hover:scale-[1.01] hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] transition-all duration-500">
                   <div className="mb-6 mt-2">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox={viewBox} className="w-16 h-16 text-red-600 mx-auto" fill="currentColor" aria-hidden="true">
                       <path d={path} />
@@ -307,7 +307,7 @@ export default function FinancialProvidersPage() {
 
             {/* Right  form card */}
             <AnimatedElement direction="right">
-              <div className="bg-white border border-gray-100 rounded-3xl p-8 md:p-10 shadow-xl shadow-gray-100/60">
+              <div className="bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-[2rem] p-8 md:p-10 shadow-xl shadow-gray-100/60">
                 <h3 className="text-2xl font-bold text-gray-900 mb-1">Contact us</h3>
                 <p className="text-gray-400 text-sm mb-8">We'll get back to you within 1–2 business days.</p>
 

@@ -219,7 +219,7 @@ export default function AboutPage() {
 
           {/* Big typographic statement */}
           <AnimatedElement delay={80}>
-            <div className="relative rounded-3xl bg-[#0C0C0C] overflow-hidden p-12 md:p-20 mb-12 text-center">
+            <div className="relative rounded-3xl bg-[#0C0C0C] border border-white/10 border-b-[5px] border-b-white/20 overflow-hidden p-12 md:p-20 mb-12 text-center shadow-[0_20px_40px_rgba(0,0,0,0.3)]">
               <div className="absolute inset-0 opacity-[0.04]"
                 style={{
                   backgroundImage: 'radial-gradient(circle, #fff 1px, transparent 1px)',
@@ -239,7 +239,7 @@ export default function AboutPage() {
 
           <div className="grid md:grid-cols-2 gap-8">
             <AnimatedElement delay={100}>
-              <div className="bg-white rounded-3xl p-8 h-full shadow-lg shadow-gray-200/60">
+              <div className="bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-3xl p-8 h-full shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)]">
                 <p className="text-gray-600 text-lg leading-relaxed mb-6">
                   The American Dream runs on one of the most powerful financial systems in the world.
                   At its foundation is a single concept: <strong className="text-gray-900">Lending.</strong> From credit
@@ -255,7 +255,7 @@ export default function AboutPage() {
             </AnimatedElement>
 
             <AnimatedElement delay={180}>
-              <div className="bg-red-600 rounded-3xl p-8 h-full">
+              <div className="bg-gradient-to-br from-[#EF4444] to-[#C81E1E] border border-red-500/20 border-b-[5px] border-b-[#991B1B] rounded-3xl p-8 h-full shadow-[0_20px_40px_rgba(220,38,38,0.22),_inset_0_2px_4px_rgba(255,255,255,0.3)]">
                 <p className="text-red-100 text-lg leading-relaxed mb-6">
                   For many immigrants, first-generation entrepreneurs, and working-class families,
                   debt feels confusing, overwhelming, or even frightening.
@@ -326,7 +326,11 @@ export default function AboutPage() {
               },
             ].map((card, i) => (
               <AnimatedElement key={i} direction="up" delay={i * 120}>
-                <div className={`h-full rounded-3xl p-10 flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${card.red ? 'bg-red-600 hover:shadow-red-200' : 'bg-gray-50 border border-gray-100 shadow-lg shadow-gray-200/60 hover:shadow-2xl hover:shadow-gray-300/60'}`}>
+                <div className={`h-full rounded-[2rem] p-10 flex flex-col transition-all duration-500 hover:-translate-y-3 hover:scale-[1.01] ${
+                  card.red 
+                    ? 'bg-gradient-to-br from-[#EF4444] to-[#C81E1E] border border-red-500/20 border-b-[5px] border-b-[#991B1B] shadow-[0_20px_40px_rgba(220,38,38,0.22)] hover:shadow-[0_35px_70px_rgba(220,38,38,0.38)]' 
+                    : 'bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)]'
+                }`}>
                   <div className="mb-6">
                     <span className={`text-xs font-bold uppercase tracking-widest ${card.red ? 'text-red-200' : 'text-gray-400'}`}>{card.number}</span>
                     <div className="mt-4">{card.icon}</div>
@@ -364,7 +368,7 @@ export default function AboutPage() {
               </p>
             </AnimatedElement>
             <AnimatedElement direction="right" delay={150}>
-              <div className="bg-white/5 border border-white/10 rounded-3xl p-10">
+              <div className="bg-white/5 border border-white/10 border-b-[5px] border-b-white/20 rounded-3xl p-10 shadow-[0_20px_40px_rgba(0,0,0,0.2)]">
                 <p className="text-white/40 text-sm uppercase tracking-widest mb-4">Our Belief</p>
                 <p className="text-white text-2xl font-bold leading-snug mb-8">
                   "Access to capital is not a privilege. It is a right."
@@ -428,7 +432,7 @@ export default function AboutPage() {
               },
             ].map((v, i) => (
               <AnimatedElement key={i} direction="up" delay={i * 100}>
-                <div className="h-full bg-gray-50 border border-gray-100 shadow-lg shadow-gray-200/60 rounded-3xl p-8 flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-gray-300/60 hover:border-red-100">
+                <div className="h-full bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-[2rem] p-8 flex flex-col items-center text-center shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] hover:-translate-y-3 hover:scale-[1.01] hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] transition-all duration-500">
                   <div className="mb-6">
                     {v.svg}
                   </div>
@@ -451,7 +455,7 @@ export default function AboutPage() {
 
           <div className="grid md:grid-cols-2 gap-6">
             <AnimatedElement direction="left">
-              <div className="h-full bg-[#0C0C0C] rounded-3xl p-10">
+              <div className="h-full bg-gradient-to-br from-[#0C0C0C] to-[#141414] border border-white/10 border-b-[5px] border-b-[#991B1B] rounded-3xl p-10 shadow-[0_20px_40px_rgba(0,0,0,0.3)]">
                 <span className="text-red-600 text-xs font-bold uppercase tracking-widest">Vision</span>
                 <h3 className="text-2xl font-bold text-white mt-3 mb-4">Our Vision</h3>
                 <p className="text-white/60 text-lg leading-relaxed">
@@ -462,7 +466,7 @@ export default function AboutPage() {
               </div>
             </AnimatedElement>
             <AnimatedElement direction="right" delay={120}>
-              <div className="h-full bg-red-600 rounded-3xl p-10">
+              <div className="h-full bg-gradient-to-br from-[#EF4444] to-[#C81E1E] border border-red-500/20 border-b-[5px] border-b-[#991B1B] rounded-3xl p-10 shadow-[0_20px_40px_rgba(220,38,38,0.22),_inset_0_2px_4px_rgba(255,255,255,0.3)]">
                 <span className="text-red-200 text-xs font-bold uppercase tracking-widest">Mission</span>
                 <h3 className="text-2xl font-bold text-white mt-3 mb-4">Our Mission</h3>
                 <p className="text-red-100 text-lg leading-relaxed">
@@ -487,7 +491,7 @@ export default function AboutPage() {
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             {/* Stats sidebar */}
             <AnimatedElement direction="left" className="lg:col-span-4">
-              <div className="bg-gray-50 rounded-3xl p-8 border border-gray-100">
+              <div className="bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-3xl p-8 shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)]">
                 <div className="w-20 h-20 rounded-2xl overflow-hidden mb-6 border-2 border-gray-200">
                   <Image src="/images/profile-yosmel.png" alt="Yosmel" className="w-full h-full object-cover object-top" />
                 </div>
@@ -546,7 +550,7 @@ export default function AboutPage() {
 
               {/* Inner quote */}
               <AnimatedElement delay={150}>
-                <div className="bg-gray-50 border border-gray-100 rounded-3xl p-8">
+                <div className="bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-3xl p-8 shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)]">
                   <p className="text-gray-400 text-sm uppercase tracking-widest mb-4">A Belief He Lives By</p>
                   <p className="text-2xl font-bold text-gray-900 leading-snug italic mb-3">
                     "Haz Bien y No Mires A Quien."

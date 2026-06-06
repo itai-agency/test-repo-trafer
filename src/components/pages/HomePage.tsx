@@ -32,8 +32,11 @@ import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 
+import { BaseCrudService } from '@/integrations';
+import { BlogPosts as BlogPost } from '@/entities';
 import React, { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { Clock, MessageCircle, Heart } from 'lucide-react';
 
 const backgroundVideo = '/videos/coverr-city-boulevard-8888-1080p.mp4';
 const heroWave = '/images/hand-shake.png';
@@ -148,6 +151,204 @@ const AnimatedElement: React.FC<{children: React.ReactNode; className?: string; 
   );
 };
 
+
+/* ─── Sample blog posts ──────────────────────────────────────────────────── */
+const SAMPLE_BLOG_POSTS: BlogPost[] = [
+  {
+    _id: 'sample-1',
+    title: 'How Small Businesses Can Use Asset-Backed Lending to Grow Faster',
+    slug: 'sample-1',
+    summary: 'Traditional bank loans are slow and hard to qualify for. Asset-backed lending lets you unlock capital tied up in your existing assets — here\'s how it works.',
+    category: 'Business Finance',
+    authorName: 'Yosmel Gonzalez',
+    readingTime: 6,
+    publishedDate: '2026-04-15',
+    status: 'Published',
+  },
+  {
+    _id: 'sample-2',
+    title: 'Understanding Digital Asset Collateral: A Guide for Entrepreneurs',
+    slug: 'sample-2',
+    summary: 'Crypto and digital assets can now serve as collateral for real business loans. We break down how lenders evaluate digital holdings.',
+    category: 'Digital Assets',
+    authorName: 'Yosmel Gonzalez',
+    readingTime: 5,
+    publishedDate: '2026-04-02',
+    status: 'Published',
+  },
+  {
+    _id: 'sample-3',
+    title: '5 Financial Mistakes New Business Owners Make (And How to Avoid Them)',
+    slug: 'sample-3',
+    summary: 'From mixing personal and business finances to ignoring cash flow — these five common mistakes can derail even the most promising startups.',
+    category: 'Financial Education',
+    authorName: 'Yosmel Gonzalez',
+    readingTime: 4,
+    publishedDate: '2026-03-20',
+    status: 'Published',
+  },
+];
+
+const BLOG_CARD_GRADIENTS = ['from-red-500 to-red-800', 'from-gray-700 to-gray-900', 'from-red-700 to-gray-900'];
+
+function BlogPlaceholder({ index }: { index: number }) {
+  return (
+    <div className={`w-full h-full bg-gradient-to-br ${BLOG_CARD_GRADIENTS[index % BLOG_CARD_GRADIENTS.length]} flex items-center justify-center`}>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="w-8 h-8 text-white/20" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+      </svg>
+    </div>
+  );
+}
+
+function LatestBlogPosts() {
+  const [posts, setPosts] = useState<BlogPost[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    BaseCrudService.getAll<BlogPost>('blogposts', { multiRef: ['multireference'] })
+      .then((res) => {
+        const live = (res.items || [])
+          .filter((p) => p.status === 'Published')
+          .sort((a, b) => {
+            const da = new Date((a.publishedDate || a._createdDate) as string).getTime();
+            const db = new Date((b.publishedDate || b._createdDate) as string).getTime();
+            return db - da;
+          })
+          .slice(0, 3);
+        setPosts(live.length > 0 ? live : SAMPLE_BLOG_POSTS);
+      })
+      .catch(() => setPosts(SAMPLE_BLOG_POSTS))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const formatDate = (d?: Date | string) => {
+    if (!d) return '';
+    const date = typeof d === 'string' ? new Date(d) : d;
+    return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  };
+
+  const getCategory = (post: BlogPost): string | undefined =>
+    (post as any).multireference?.[0]?.name || post.category;
+
+  return (
+    <section className="py-24 bg-[#F5F5F5] border-t border-gray-100">
+      <div className="max-w-7xl mx-auto px-6">
+        {/* Header */}
+        <AnimatedElement className="flex items-end justify-between mb-12">
+          <div>
+            <span className="text-xs font-bold text-red-600 uppercase tracking-widest mb-3 block">From the Blog</span>
+            <h2 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tight leading-tight">
+              Latest <span className="text-red-600">Blogs</span>
+            </h2>
+          </div>
+          <Link
+            to="/blog"
+            className="hidden md:flex items-center gap-2 text-sm font-semibold text-gray-600 hover:text-red-600 transition-colors duration-200 group"
+          >
+            View all blogs
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </Link>
+        </AnimatedElement>
+
+        {/* Cards */}
+        {loading ? (
+          <div className="grid md:grid-cols-3 gap-6">
+            {[...Array(3)].map((_, i) => (
+              <div key={i} className="rounded-3xl bg-gray-200 animate-pulse h-80" />
+            ))}
+          </div>
+        ) : (
+          <div className="grid md:grid-cols-3 gap-6">
+            {posts.map((post, i) => {
+              const cat = getCategory(post);
+              return (
+                <AnimatedElement key={post._id} direction="up" delay={i * 80} className="h-full">
+                  <Link
+                    to={`/blog/${post.slug || post._id}`}
+                    className="group h-full flex flex-col bg-white rounded-3xl overflow-hidden border border-gray-100 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-gray-200/60"
+                  >
+                    {/* Cover image */}
+                    <div className="aspect-[16/9] bg-gray-100 overflow-hidden flex-shrink-0">
+                      {post.featuredImage ? (
+                        <Image src={post.featuredImage} alt={post.title || ''} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                      ) : (
+                        <BlogPlaceholder index={i} />
+                      )}
+                    </div>
+
+                    {/* Body */}
+                    <div className="flex flex-col flex-1 p-6">
+
+                      {/* Author row */}
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="w-9 h-9 rounded-full overflow-hidden flex-shrink-0 bg-gray-200">
+                          {post.authorPhoto ? (
+                            <Image src={post.authorPhoto} alt={post.authorName || ''} className="w-full h-full object-cover" />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center text-xs font-bold text-gray-500">
+                              {(post.authorName || 'G').charAt(0).toUpperCase()}
+                            </div>
+                          )}
+                        </div>
+                        <div>
+                          <p className="text-sm font-semibold text-gray-900 leading-tight">{post.authorName || 'GeeGoals'}</p>
+                          <p className="text-xs text-gray-400">{formatDate(post.publishedDate || post._createdDate)}</p>
+                        </div>
+                      </div>
+
+                      {/* Engagement metrics */}
+                      <div className="flex items-center gap-4 mb-4 text-xs text-gray-400">
+                        <span className="flex items-center gap-1"><Eye className="w-3.5 h-3.5" /> {post.viewsCount ?? 0}</span>
+                        <span className="flex items-center gap-1"><MessageCircle className="w-3.5 h-3.5" /> {post.commentsCount ?? 0}</span>
+                        <span className="flex items-center gap-1"><Heart className="w-3.5 h-3.5" /> {post.likesCount ?? 0}</span>
+                        {post.readingTime && (
+                          <span className="flex items-center gap-1 ml-auto"><Clock className="w-3.5 h-3.5" /> {post.readingTime} min read</span>
+                        )}
+                      </div>
+
+                      {/* Title */}
+                      <h3 className="text-base font-bold text-gray-900 mb-2 leading-snug group-hover:text-red-600 transition-colors duration-200 line-clamp-2">
+                        {post.title || 'Untitled'}
+                      </h3>
+
+                      {/* Summary */}
+                      {post.summary && (
+                        <p className="text-gray-400 text-sm leading-relaxed line-clamp-2 flex-1 mb-4">{post.summary}</p>
+                      )}
+
+                      {/* Footer: category pill + read */}
+                      <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
+                        {cat ? (
+                          <span className="bg-red-600 text-white text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full">{cat}</span>
+                        ) : <span />}
+                        <span className="text-red-600 text-sm font-semibold flex items-center gap-1 group-hover:gap-2 transition-all duration-200">
+                          Read <ArrowRight className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
+
+                    </div>
+                  </Link>
+                </AnimatedElement>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Mobile view all link */}
+        <div className="mt-10 text-center md:hidden">
+          <Link
+            to="/blog"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-gray-600 hover:text-red-600 transition-colors duration-200 group"
+          >
+            View all blogs <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const YOU_GET_ITEMS = [
   { text: 'Improve Cash Flow', Icon: TrendingUp },
   { text: 'Strengthen Operations', Icon: Percent },
@@ -167,7 +368,11 @@ const FAQItem: React.FC<{
   onMouseEnter: () => void;
 }> = ({ question, answer, isOpen, onClick, onMouseEnter }) => (
   <div
-    className={`rounded-2xl bg-white border cursor-pointer overflow-hidden transition-all duration-300 ${isOpen ? 'shadow-md border-red-100' : 'border-gray-100 hover:border-gray-200 hover:shadow-sm'}`}
+    className={`rounded-2xl bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] cursor-pointer overflow-hidden transition-all duration-300 ${
+      isOpen 
+        ? 'border-b-red-500/80 shadow-md translate-y-[2px]' 
+        : 'border-b-gray-300/80 shadow-sm hover:-translate-y-[2px]'
+    }`}
     onClick={onClick}
     onMouseEnter={onMouseEnter}
   >
@@ -477,58 +682,102 @@ export default function HomePage() {
                   
                   {/* Mockup Header */}
                   <div className="flex justify-between items-center pb-4 border-b border-gray-100">
-                    <div>
-                      <div className="text-[10px] uppercase tracking-widest font-black text-gray-400">GeeGoals Dashboard</div>
-                      <h4 className="text-base font-bold text-gray-900">Lendability Assessment</h4>
+                    <div className="flex items-center gap-3">
+                      <h4 className="text-base font-bold text-gray-900 font-heading leading-none">Industry Alignment Index™</h4>
                     </div>
                     <span className="bg-emerald-50 text-emerald-600 text-xs font-bold px-3 py-1 rounded-full border border-emerald-100/50">
                       Report Complete
                     </span>
                   </div>
 
-                  {/* Circular Score representation */}
-                  <div className="flex flex-col items-center justify-center py-4 relative">
-                    <div className="w-36 h-36 rounded-full border-[10px] border-gray-100 flex flex-col items-center justify-center relative shadow-inner">
-                      {/* Animated circular progress border using SVG */}
-                      <svg className="absolute -top-[6px] -left-[6px] w-[156px] h-[156px] transform -rotate-90">
-                        <circle
-                          cx="78"
-                          cy="78"
-                          r="68"
-                          className="stroke-emerald-500"
-                          strokeWidth="10"
-                          fill="transparent"
-                          strokeDasharray="427"
-                          strokeDashoffset="75"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                      <span className="text-4xl font-black text-gray-900 tracking-tight">785</span>
-                      <span className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-1">Lendability Score</span>
-                    </div>
-                    <div className="mt-4 text-sm font-bold text-emerald-500 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100/30 flex items-center gap-1.5 shadow-sm">
-                      <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                      Strong Debt Capacity
+                  {/* Reference Legend */}
+                  <div>
+                    <div className="text-[10px] uppercase tracking-wider font-black text-gray-400 mb-2 font-heading">Alignability Scores</div>
+                    <div className="grid grid-cols-3 gap-2 text-center text-xs font-bold border border-gray-100 rounded-2xl overflow-hidden shadow-sm bg-white">
+                      <div className="flex flex-col border-r border-gray-100">
+                        <div className="py-2 text-gray-800 border-b border-gray-100 font-bold bg-gray-50/50">Misaligned</div>
+                        <div className="py-1.5 bg-red-100 text-red-700 text-[10px] font-bold">&lt;50%</div>
+                      </div>
+                      <div className="flex flex-col border-r border-gray-100">
+                        <div className="py-2 text-gray-800 border-b border-gray-100 font-bold bg-gray-50/50 font-heading">Partially Aligned</div>
+                        <div className="py-1.5 bg-amber-100 text-amber-700 text-[10px] font-bold">50% - 89%</div>
+                      </div>
+                      <div className="flex flex-col">
+                        <div className="py-2 text-gray-800 border-b border-gray-100 font-bold bg-gray-50/50 font-heading">Aligned</div>
+                        <div className="py-1.5 bg-emerald-100 text-emerald-700 text-[10px] font-bold">90%+</div>
+                      </div>
                     </div>
                   </div>
 
-                  {/* Metrics List */}
-                  <div className="flex flex-col gap-3">
+                  {/* 3 Gauge Charts Grid */}
+                  <div className="grid grid-cols-3 gap-4 py-2">
                     {[
-                      { label: "Optimal Debt Capacity", value: "$250k - $500k", status: "Optimal", color: "text-emerald-500 bg-emerald-50 border-emerald-100/50" },
-                      { label: "Lender Match Index", value: "88% Match Rate", status: "High", color: "text-red-600 bg-red-50 border-red-100/50" },
-                      { label: "Key Operational Strength", value: "Stable Cashflow", status: "Excellent", color: "text-emerald-500 bg-emerald-50 border-emerald-100/50" }
-                    ].map((metric, idx) => (
-                      <div key={idx} className="flex justify-between items-center p-3.5 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
-                        <span className="text-xs font-semibold text-gray-500">{metric.label}</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold text-gray-900">{metric.value}</span>
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${metric.color}`}>
-                            {metric.status}
+                      { 
+                        percentage: 19, 
+                        label: "Cost Structure", 
+                        status: "Misaligned", 
+                        statusColor: "text-red-600 bg-red-50 border-red-100/50" 
+                      },
+                      { 
+                        percentage: 67, 
+                        label: "Financial Ratios", 
+                        status: "Partially Aligned", 
+                        statusColor: "text-amber-600 bg-amber-50 border-amber-100/50" 
+                      },
+                      { 
+                        percentage: 92, 
+                        label: "Employee Efficiency", 
+                        status: "Aligned", 
+                        statusColor: "text-emerald-600 bg-emerald-50 border-emerald-100/50" 
+                      }
+                    ].map((gauge, idx) => (
+                      <div key={idx} className="relative flex flex-col items-center">
+                        {/* Gauge Arc */}
+                        <div className="w-24 h-12 relative flex items-end justify-center">
+                          <svg viewBox="0 0 100 55" className="w-full h-full">
+                            <path
+                              d="M 10,50 A 40,40 0 0,1 90,50"
+                              fill="none"
+                              stroke="#E0F2FE"
+                              strokeWidth="10"
+                              strokeLinecap="round"
+                            />
+                            <path
+                              d="M 10,50 A 40,40 0 0,1 90,50"
+                              fill="none"
+                              stroke="#3B82F6"
+                              strokeWidth="10"
+                              strokeLinecap="round"
+                              strokeDasharray="125.66"
+                              strokeDashoffset={125.66 * (1 - gauge.percentage / 100)}
+                              className="transition-all duration-1000 ease-out"
+                            />
+                          </svg>
+                          {/* Percentage center overlay */}
+                          <div className="absolute bottom-0 text-center">
+                            <span className="text-lg font-black text-gray-900 font-heading">{gauge.percentage}%</span>
+                          </div>
+                        </div>
+                        
+                        {/* Label & Status */}
+                        <div className="text-center mt-3 w-full flex flex-col justify-between flex-grow">
+                          <span className="text-[10px] font-bold text-gray-700 leading-snug min-h-[30px] flex items-center justify-center">
+                            {gauge.label}
+                          </span>
+                          <span className={`text-[9px] font-bold px-2 py-0.5 mt-1 rounded-full border self-center ${gauge.statusColor}`}>
+                            {gauge.status}
                           </span>
                         </div>
                       </div>
                     ))}
+                  </div>
+
+                  {/* Wanna know more? Text + Bouncing Arrow */}
+                  <div className="flex flex-col items-center gap-1 -mb-3">
+                    <span className="text-center text-xs font-black text-gray-500 font-heading">
+                      Wanna know more?
+                    </span>
+                    <ChevronDown className="w-4 h-4 text-red-600 animate-bounce" />
                   </div>
 
                   {/* CTA button */}
@@ -542,7 +791,6 @@ export default function HomePage() {
                 </div>
               </AnimatedElement>
             </div>
-
           </div>
         </div>
       </section>
@@ -555,7 +803,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <AnimatedElement className="text-center mb-16 max-w-3xl mx-auto">
             <h2 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tight leading-none mb-6">
-              Your Immediate Benefits
+              Your Immediate <span className="text-red-600">Benefits</span>
             </h2>
             <p className="text-gray-500/80 text-lg md:text-xl !font-normal leading-relaxed max-w-2xl mx-auto">
               Our assessment equips you with the insights and tools to drive growth, prepare for expansion, and boost lender confidence.
@@ -571,7 +819,7 @@ export default function HomePage() {
                 <div className="absolute -right-10 -bottom-10 w-40 h-40 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-red-50/50" />
                 
                 {/* Large modern outline watermark icon in the top-right corner, half-hidden/cropped */}
-                <div className="absolute -top-10 -right-10 transition-all duration-500 w-36 h-36 flex items-center justify-center pointer-events-none z-10 text-red-600/[0.12] group-hover:text-red-600/[0.24] group-hover:scale-105 group-hover:rotate-12">
+                <div className="absolute -top-10 -right-10 transition-all duration-500 w-36 h-36 flex items-center justify-center pointer-events-none z-0 text-red-600/[0.12] group-hover:text-red-600/[0.24] group-hover:scale-105 group-hover:rotate-12">
                   <TrendingUp className="w-full h-full stroke-[1]" />
                 </div>
 
@@ -602,21 +850,21 @@ export default function HomePage() {
 
             {/* Card 2: Financial Readiness */}
             <AnimatedElement direction="up" delay={100} className="h-full">
-              <div className="bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-[2rem] p-8 h-full flex flex-col justify-between transition-all duration-500 hover:-translate-y-3 hover:scale-[1.01] shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] group relative overflow-hidden">
+              <div className="bg-gradient-to-br from-[#EF4444] to-[#C81E1E] border border-red-500/20 border-b-[5px] border-b-[#991B1B] rounded-[2rem] p-8 h-full flex flex-col justify-between transition-all duration-500 hover:-translate-y-3 hover:scale-[1.01] shadow-[0_20px_40px_rgba(220,38,38,0.22),_inset_0_2px_4px_rgba(255,255,255,0.3)] hover:shadow-[0_35px_70px_rgba(220,38,38,0.38),_inset_0_2px_4px_rgba(255,255,255,0.4)] group relative overflow-hidden text-white">
                 {/* Subtle background glow on hover */}
-                <div className="absolute -right-10 -bottom-10 w-40 h-40 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-red-50/50" />
+                <div className="absolute -right-10 -bottom-10 w-40 h-40 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-white/15" />
                 
                 {/* Large modern outline watermark icon in the top-right corner, half-hidden/cropped */}
-                <div className="absolute -top-10 -right-10 transition-all duration-500 w-36 h-36 flex items-center justify-center pointer-events-none z-10 text-red-600/[0.12] group-hover:text-red-600/[0.24] group-hover:scale-105 group-hover:rotate-12">
+                <div className="absolute -top-10 -right-10 transition-all duration-500 w-36 h-36 flex items-center justify-center pointer-events-none z-0 text-white/70 group-hover:text-white/90 group-hover:scale-105 group-hover:rotate-12">
                   <ShieldCheck className="w-full h-full stroke-[1]" />
                 </div>
 
                 <div className="flex flex-col items-start w-full h-full relative z-10">
-                  <h3 className="text-2xl font-black tracking-tight leading-tight transition-colors duration-300 pr-16 mb-4 text-gray-900 group-hover:text-red-600">
+                  <h3 className="text-2xl font-black tracking-tight leading-tight transition-colors duration-300 pr-16 mb-4 text-white group-hover:text-red-100">
                     Strengthen Financial Readiness
                   </h3>
                   
-                  <p className="text-sm text-gray-500 leading-relaxed font-normal pr-4 mb-6">
+                  <p className="text-sm text-red-100 leading-relaxed font-normal pr-4 mb-6">
                     Identify vulnerabilities and structure your financials proactively to maximize approval likelihood.
                   </p>
                   
@@ -626,8 +874,8 @@ export default function HomePage() {
                       "Identify hidden financial risks",
                       "Improve lender confidence"
                     ].map((item, idx) => (
-                      <li key={idx} className="flex items-center gap-2.5 text-gray-700 text-sm">
-                        <span className="w-1.5 h-1.5 rounded-full bg-red-600" />
+                      <li key={idx} className="flex items-center gap-2.5 text-red-100 text-sm">
+                        <span className="w-1.5 h-1.5 rounded-full bg-white" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -643,7 +891,7 @@ export default function HomePage() {
                 <div className="absolute -right-10 -bottom-10 w-40 h-40 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-red-50/50" />
                 
                 {/* Large modern outline watermark icon in the top-right corner, half-hidden/cropped */}
-                <div className="absolute -top-10 -right-10 transition-all duration-500 w-36 h-36 flex items-center justify-center pointer-events-none z-10 text-red-600/[0.12] group-hover:text-red-600/[0.24] group-hover:scale-105 group-hover:rotate-12">
+                <div className="absolute -top-10 -right-10 transition-all duration-500 w-36 h-36 flex items-center justify-center pointer-events-none z-0 text-red-600/[0.12] group-hover:text-red-600/[0.24] group-hover:scale-105 group-hover:rotate-12">
                   <Award className="w-full h-full stroke-[1]" />
                 </div>
 
@@ -878,8 +1126,8 @@ export default function HomePage() {
                         <UserPlus className="w-6 h-6" />
                       </div>
                     </div>
-                    <div className="flex-grow">
-                      <h3 className={`text-xl font-bold mb-1.5 transition-colors duration-500 pr-16 ${activeStep === 0 ? 'text-white' : 'text-gray-900'}`}>Sign Up</h3>
+                    <div className="flex-grow pr-20">
+                      <h3 className={`text-xl font-bold mb-1.5 transition-colors duration-500 ${activeStep === 0 ? 'text-white' : 'text-gray-900'}`}>Sign Up</h3>
                       <p className={`text-sm leading-relaxed transition-colors duration-500 ${activeStep === 0 ? 'text-red-100' : 'text-gray-500'}`}>Complete a quick application with 12 questions about your business, either for deposits or funding needs.</p>
                     </div>
                   </div>
@@ -912,8 +1160,8 @@ export default function HomePage() {
                         <Users className="w-6 h-6" />
                       </div>
                     </div>
-                    <div className="flex-grow">
-                      <h3 className={`text-xl font-bold mb-1.5 transition-colors duration-500 pr-16 ${activeStep === 1 ? 'text-white' : 'text-gray-900'}`}>Get Connected</h3>
+                    <div className="flex-grow pr-20">
+                      <h3 className={`text-xl font-bold mb-1.5 transition-colors duration-500 ${activeStep === 1 ? 'text-white' : 'text-gray-900'}`}>Get Connected</h3>
                       <p className={`text-sm leading-relaxed transition-colors duration-500 ${activeStep === 1 ? 'text-red-100' : 'text-gray-500'}`}>Connect directly with the financial providers and other capital sources for your unique situation.</p>
                     </div>
                   </div>
@@ -946,8 +1194,8 @@ export default function HomePage() {
                         <Coins className="w-6 h-6" />
                       </div>
                     </div>
-                    <div className="flex-grow">
-                      <h3 className={`text-xl font-bold mb-1.5 transition-colors duration-500 pr-16 ${activeStep === 2 ? 'text-white' : 'text-gray-900'}`}>Receive Funds</h3>
+                    <div className="flex-grow pr-20">
+                      <h3 className={`text-xl font-bold mb-1.5 transition-colors duration-500 ${activeStep === 2 ? 'text-white' : 'text-gray-900'}`}>Receive Funds</h3>
                       <p className={`text-sm leading-relaxed transition-colors duration-500 ${activeStep === 2 ? 'text-red-100' : 'text-gray-500'}`}>Receive funds, open a checking account, or establish a new banking relationship faster and easier than ever before.</p>
                     </div>
                   </div>
@@ -1049,6 +1297,115 @@ export default function HomePage() {
             <div className="gg-slide"><Image src="/images/hanmibank-logo.png" alt="Hanmi Bank" /></div>
             <div className="gg-slide"><Image src="/images/TMC-logo.png" alt="TMC Community Capital" /></div>
             <div className="gg-slide"><Image src="/images/EAGLE-logo.png" alt="Eagle Community Credit Union" /></div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── AWARD SECTION ─────────────────────────────────────────────── */}
+      <section className="py-28 bg-[#0C0C0C] relative overflow-hidden">
+        {/* Grid texture */}
+        <div className="absolute inset-0 opacity-[0.03]" style={{
+          backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)',
+          backgroundSize: '60px 60px',
+        }} />
+        {/* Gold ambient glow */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-yellow-500/8 blur-[140px] pointer-events-none" />
+        <div className="absolute top-0 right-0 w-[400px] h-[400px] rounded-full bg-red-600/6 blur-[120px] pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+
+          {/* Header */}
+          <AnimatedElement className="text-center mb-16">
+            <span className="text-yellow-400/80 text-xs font-bold uppercase tracking-widest">Recognition</span>
+            <h2 className="text-4xl md:text-5xl font-black text-white mt-3 leading-tight">
+              Award-Winning <span className="text-yellow-400">Excellence</span>
+            </h2>
+            <p className="text-white/40 text-base mt-4 max-w-xl mx-auto leading-relaxed">
+              Recognized by industry peers and verified customer reviews as one of the top financial consultants in Southern California.
+            </p>
+          </AnimatedElement>
+
+          {/* Main content: plaque + stats */}
+          <div className="flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-20">
+
+            {/* Award Plaque — real image */}
+            <AnimatedElement direction="up" delay={100} className="flex-shrink-0">
+              <div className="relative group" style={{ animation: 'awardFloat 4s ease-in-out infinite' }}>
+                {/* Pulsing base glow */}
+                <div className="absolute -inset-8 rounded-[3rem] bg-yellow-400/20 blur-3xl" style={{ animation: 'awardGlowPulse 4s ease-in-out infinite' }} />
+                {/* Secondary warm glow */}
+                <div className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-yellow-300/30 via-yellow-500/15 to-amber-600/10 blur-2xl opacity-80 group-hover:opacity-100 transition-opacity duration-500" />
+                {/* Image */}
+                <div className="relative shadow-[0_40px_100px_rgba(0,0,0,0.85),_0_0_60px_rgba(234,179,8,0.18),_0_0_120px_rgba(234,179,8,0.08)] group-hover:shadow-[0_50px_120px_rgba(0,0,0,0.9),_0_0_80px_rgba(234,179,8,0.28)] transition-shadow duration-700 rounded-2xl overflow-hidden">
+                  <Image
+                    src="/images/business-rate-award.jpeg"
+                    alt="BusinessRate Top 3 Award 2026 — GeeGoals Lendable Growth"
+                    className="w-80 md:w-96 h-auto object-contain"
+                  />
+                </div>
+              </div>
+            </AnimatedElement>
+
+            {/* Right: context text + stats */}
+            <AnimatedElement direction="right" delay={200} className="max-w-lg">
+              <span className="inline-flex items-center gap-2 bg-yellow-400/10 border border-yellow-400/20 rounded-full px-4 py-1.5 mb-6">
+                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-yellow-400 flex-shrink-0" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <span className="text-yellow-400 text-xs font-bold uppercase tracking-widest">BusinessRate Top 3 — 2026</span>
+              </span>
+
+              <h3 className="text-3xl md:text-4xl font-black text-white leading-tight mb-5">
+                Trusted by Clients,<br />
+                <span className="text-yellow-400">Recognized by the Industry</span>
+              </h3>
+
+              <p className="text-white/50 text-base leading-relaxed mb-8">
+                GeeGoals Lendable Growth™ has been named a <strong className="text-white/80">Top 3 Financial Consultant in Fullerton, California</strong> by BusinessRate — powered entirely by verified Google Reviews from the businesses we've helped grow.
+              </p>
+
+              {/* Stats row */}
+              <div className="grid grid-cols-3 gap-4 mb-8">
+                {[
+                  { value: 'Top 3', label: 'In Fullerton, CA', color: 'text-yellow-400' },
+                  { value: '5★', label: 'Google Rating', color: 'text-yellow-400' },
+                  { value: '2026', label: 'Award Year', color: 'text-yellow-400' },
+                ].map((stat, i) => (
+                  <div key={i} className="bg-white/5 border border-white/8 rounded-2xl p-4 text-center">
+                    <div className={`text-2xl font-black ${stat.color} leading-none mb-1`}>{stat.value}</div>
+                    <div className="text-white/40 text-xs leading-snug">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Google review CTA */}
+              <a
+                href="https://www.google.com/maps/search/GeeGoals+Lendable+Growth"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-yellow-400/30 text-white px-6 py-3.5 rounded-full font-semibold transition-all duration-300 hover:scale-105 text-sm group"
+              >
+                {/* Google G icon */}
+                <svg viewBox="0 0 24 24" className="w-4 h-4 flex-shrink-0" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                  <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                  <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+                  <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                </svg>
+                <span>
+                  See Our{' '}
+                  <span style={{color:'#4285F4'}}>G</span>
+                  <span style={{color:'#EA4335'}}>o</span>
+                  <span style={{color:'#FBBC05'}}>o</span>
+                  <span style={{color:'#4285F4'}}>g</span>
+                  <span style={{color:'#34A853'}}>l</span>
+                  <span style={{color:'#EA4335'}}>e</span>
+                  {' '}Reviews
+                </span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </a>
+            </AnimatedElement>
+
           </div>
         </div>
       </section>
@@ -1170,7 +1527,7 @@ export default function HomePage() {
               }
             ].map((testimonial, i) => (
               <AnimatedElement key={i} delay={i * 150}>
-                <Card className="bg-background border-0 shadow-lg rounded-3xl h-full flex flex-col hover:shadow-xl transition-all duration-300">
+                <Card className="bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-[2rem] h-full flex flex-col shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] hover:-translate-y-3 hover:scale-[1.01] hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] transition-all duration-500">
                   <CardContent className="p-8 flex-1 flex flex-col">
                     <div className="flex items-center justify-between mb-6">
                       <div className="flex items-center gap-2">
@@ -1280,7 +1637,7 @@ export default function HomePage() {
             </AnimatedElement>
 
             <AnimatedElement direction="right">
-              <Card className="bg-white border-0 shadow-2xl rounded-3xl overflow-hidden">
+              <Card className="bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-[2rem] shadow-2xl overflow-hidden">
                 <div className="bg-primary p-8 text-center">
                   <h3 className="text-2xl font-bold text-white mb-2">Book a Free Consultation Today</h3>
                   <p className="text-white/85 text-sm font-medium tracking-wide">Unlock Lendable Growth</p>
@@ -1366,9 +1723,20 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── LATEST BLOG POSTS ─────────────────────────────────────────── */}
+      <LatestBlogPosts />
+
       <Footer />
 
       <style>{`
+        @keyframes awardFloat {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-14px); }
+        }
+        @keyframes awardGlowPulse {
+          0%, 100% { opacity: 0.45; transform: scale(1); }
+          50% { opacity: 0.85; transform: scale(1.08); }
+        }
         @keyframes marquee {
           0% { transform: translateX(0%); }
           100% { transform: translateX(-100%); }

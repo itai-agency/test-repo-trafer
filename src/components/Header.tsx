@@ -108,7 +108,7 @@ export default function Header({ forceDark = false }: { forceDark?: boolean }) {
                     : 'bg-white text-gray-900 hover:bg-white/90'
                 }`}
               >
-                Get Started
+                Book an Appointment
               </Link>
 
               {/* Hamburger */}
@@ -164,7 +164,7 @@ export default function Header({ forceDark = false }: { forceDark?: boolean }) {
               transition: `opacity 400ms ease 300ms, transform 400ms ease 300ms, background-color 200ms`,
             }}
           >
-            Get Started
+            Book an Appointment
           </Link>
         </div>
 
