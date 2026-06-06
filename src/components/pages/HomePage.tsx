@@ -237,10 +237,12 @@ function LatestBlogPosts() {
         {/* Header */}
         <AnimatedElement className="flex items-end justify-between mb-12">
           <div>
-            <span className="text-xs font-bold text-red-600 uppercase tracking-widest mb-3 block">From the Blog</span>
             <h2 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tight leading-tight">
-              Latest <span className="text-red-600">Blogs</span>
+              Read our <span className="text-red-600">Blogs</span>
             </h2>
+            <p className="text-gray-500 text-base font-normal mt-2">
+              To know the latest news in Debt Financing
+            </p>
           </div>
           <Link
             to="/blog"
@@ -1088,10 +1090,10 @@ export default function HomePage() {
           {/* Header */}
           <AnimatedElement className="mb-16 text-center flex flex-col items-center">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight mb-3">
-              Our Application Process
+              Our Application in <span className="text-red-600">Process</span>
             </h2>
             <p className="text-gray-500 text-lg">
-              Unlock Lendable Growth Now!
+              Unlock Lendable Growth
             </p>
           </AnimatedElement>
 
@@ -1279,7 +1281,7 @@ export default function HomePage() {
 
         <AnimatedElement className="text-center mb-12">
           <h3 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
-            Our Financial Providers
+            Our Financial <span className="text-red-600">Providers</span>
           </h3>
         </AnimatedElement>
 
@@ -1316,7 +1318,6 @@ export default function HomePage() {
 
           {/* Header */}
           <AnimatedElement className="text-center mb-16">
-            <span className="text-yellow-400/80 text-xs font-bold uppercase tracking-widest">Recognition</span>
             <h2 className="text-4xl md:text-5xl font-black text-white mt-3 leading-tight">
               Award-Winning <span className="text-yellow-400">Excellence</span>
             </h2>
@@ -1495,7 +1496,7 @@ export default function HomePage() {
         <div className="container mx-auto px-4">
           <AnimatedElement className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-heading font-bold text-secondary mb-4">
-              Trusted by Business Owners
+              Trusted by <span className="text-red-600">Business Owners</span>
             </h2>
             <p className="text-lg text-secondary/60">
               Focused on Growth.
