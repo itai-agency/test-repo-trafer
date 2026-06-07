@@ -12,6 +12,7 @@ const MAIN_LINKS = [
 
 const MORE_LINKS = [
   { label: 'Blog', to: '/blog' },
+  { label: 'Events', to: '/events' },
 ];
 
 export default function Header({ forceDark = false }: { forceDark?: boolean }) {
@@ -101,7 +102,7 @@ export default function Header({ forceDark = false }: { forceDark?: boolean }) {
             {/* Desktop CTA + Mobile hamburger */}
             <div className="flex items-center gap-3">
               <Link
-                to="/blog"
+                to="/services#consultation"
                 className={`hidden md:inline-flex px-5 py-2.5 rounded-full font-semibold text-sm transition-all duration-300 ${
                   dark
                     ? 'bg-red-600 text-white hover:bg-red-700 shadow-sm hover:shadow-md'
@@ -155,7 +156,7 @@ export default function Header({ forceDark = false }: { forceDark?: boolean }) {
           </nav>
 
           <Link
-            to="/blog"
+            to="/services#consultation"
             className="mt-10 w-full text-center bg-red-600 text-white px-6 py-4 rounded-full font-semibold text-lg hover:bg-red-700 transition-colors"
             style={{
               transitionDelay: menuOpen ? '300ms' : '0ms',

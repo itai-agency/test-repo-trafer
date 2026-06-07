@@ -99,6 +99,50 @@ export interface IndustryAlignedPrograms {
   callToActionText?: string;
   /** @wixFieldType url */
   callToActionUrl?: string;
+  /** @wixFieldType richContent - Rich text content (Wix JSON object), parse with richContentToHtml */
+  richcontent?: any;
+  /** @wixFieldType text */
+  buttonTextModal?: string;
+  /** @wixFieldType url */
+  buttonUrlModal?: string;
+  /** @wixFieldType text */
+  financialInstitution?: string;
+}
+
+
+/**
+ * Collection ID: GeeEvents
+ * Interface for GeeEvents
+ */
+export interface GeeEvents {
+  _id: string;
+  _createdDate?: Date;
+  _updatedDate?: Date;
+  /** @wixFieldType text */
+  title?: string;
+  /** @wixFieldType datetime */
+  datetime?: Date | string;
+  /** @wixFieldType address - Returns address object with {formatted, city, country, ...} */
+  address?: { formatted?: string; city?: string; country?: string; [key: string]: any };
+  /** @wixFieldType text */
+  eventInfo?: string;
+  /** @wixFieldType text */
+  eventContent?: string;
+  /** @wixFieldType image - Contains image URL, render with <Image> component */
+  imageEvent?: string;
+}
+
+
+/**
+ * Collection ID: FinancialprovidersLogos
+ * Interface for FinancialProvidersLogos
+ */
+export interface FinancialProvidersLogos {
+  _id: string;
+  _createdDate?: Date;
+  _updatedDate?: Date;
+  /** @wixFieldType image - Contains image URL, render with <Image> component */
+  image?: string;
 }
 
 

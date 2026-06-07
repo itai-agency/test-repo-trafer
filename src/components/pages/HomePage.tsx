@@ -5,6 +5,11 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Image } from '@/components/ui/image';
 import { Input } from '@/components/ui/input';
+import { Calendar as CalendarIcon } from 'lucide-react';
+import { Calendar as CalendarComponent } from '@/components/ui/calendar';
+import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
+import { format } from 'date-fns';
+import { cn } from '@/lib/utils';
 import {
   ArrowRight,
   Award,
@@ -26,14 +31,9 @@ import {
   Coins,
 } from 'lucide-react';
 
-import { Calendar as CalendarIcon } from 'lucide-react';
-import { Calendar as CalendarComponent } from '@/components/ui/calendar';
-import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
-import { format } from 'date-fns';
-import { cn } from '@/lib/utils';
 
 import { BaseCrudService } from '@/integrations';
-import { BlogPosts as BlogPost } from '@/entities';
+import { BlogPosts as BlogPost, FinancialProvidersLogos } from '@/entities';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Clock, MessageCircle, Heart } from 'lucide-react';
@@ -256,20 +256,21 @@ function LatestBlogPosts() {
 
         {/* Cards */}
         {loading ? (
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
             {[...Array(3)].map((_, i) => (
               <div key={i} className="rounded-3xl bg-gray-200 animate-pulse h-80" />
             ))}
           </div>
         ) : (
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
             {posts.map((post, i) => {
               const cat = getCategory(post);
+              const isLastOdd = i === posts.length - 1 && posts.length % 2 !== 0;
               return (
-                <AnimatedElement key={post._id} direction="up" delay={i * 80} className="h-full">
+                <AnimatedElement key={post._id} direction="up" delay={i * 80} className={`h-full ${isLastOdd ? 'col-span-2 md:col-span-1 flex justify-center' : ''}`}>
                   <Link
                     to={`/blog/${post.slug || post._id}`}
-                    className="group h-full flex flex-col bg-white rounded-3xl overflow-hidden border border-gray-100 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-gray-200/60"
+                    className={`group h-full flex flex-col bg-white rounded-3xl overflow-hidden border border-gray-100 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-gray-200/60 ${isLastOdd ? 'w-1/2 md:w-full' : ''}`}
                   >
                     {/* Cover image */}
                     <div className="aspect-[16/9] bg-gray-100 overflow-hidden flex-shrink-0">
@@ -281,11 +282,11 @@ function LatestBlogPosts() {
                     </div>
 
                     {/* Body */}
-                    <div className="flex flex-col flex-1 p-6">
+                    <div className="flex flex-col flex-1 p-3 sm:p-6">
 
                       {/* Author row */}
-                      <div className="flex items-center gap-3 mb-4">
-                        <div className="w-9 h-9 rounded-full overflow-hidden flex-shrink-0 bg-gray-200">
+                      <div className="flex items-center gap-2 mb-3">
+                        <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-full overflow-hidden flex-shrink-0 bg-gray-200">
                           {post.authorPhoto ? (
                             <Image src={post.authorPhoto} alt={post.authorName || ''} className="w-full h-full object-cover" />
                           ) : (
@@ -294,39 +295,39 @@ function LatestBlogPosts() {
                             </div>
                           )}
                         </div>
-                        <div>
-                          <p className="text-sm font-semibold text-gray-900 leading-tight">{post.authorName || 'GeeGoals'}</p>
-                          <p className="text-xs text-gray-400">{formatDate(post.publishedDate || post._createdDate)}</p>
+                        <div className="min-w-0">
+                          <p className="text-xs sm:text-sm font-semibold text-gray-900 leading-tight truncate">{post.authorName || 'GeeGoals'}</p>
+                          <p className="text-[10px] sm:text-xs text-gray-400">{formatDate(post.publishedDate || post._createdDate)}</p>
                         </div>
                       </div>
 
                       {/* Engagement metrics */}
-                      <div className="flex items-center gap-4 mb-4 text-xs text-gray-400">
-                        <span className="flex items-center gap-1"><Eye className="w-3.5 h-3.5" /> {post.viewsCount ?? 0}</span>
-                        <span className="flex items-center gap-1"><MessageCircle className="w-3.5 h-3.5" /> {post.commentsCount ?? 0}</span>
-                        <span className="flex items-center gap-1"><Heart className="w-3.5 h-3.5" /> {post.likesCount ?? 0}</span>
+                      <div className="flex items-center flex-wrap gap-x-2 gap-y-1 mb-3 text-xs text-gray-400">
+                        <span className="flex items-center gap-1"><Eye className="w-3 h-3" /> {post.viewsCount ?? 0}</span>
+                        <span className="flex items-center gap-1"><MessageCircle className="w-3 h-3" /> {post.commentsCount ?? 0}</span>
+                        <span className="flex items-center gap-1"><Heart className="w-3 h-3" /> {post.likesCount ?? 0}</span>
                         {post.readingTime && (
-                          <span className="flex items-center gap-1 ml-auto"><Clock className="w-3.5 h-3.5" /> {post.readingTime} min read</span>
+                          <span className="flex items-center gap-1 sm:ml-auto"><Clock className="w-3 h-3" /> {post.readingTime} min</span>
                         )}
                       </div>
 
                       {/* Title */}
-                      <h3 className="text-base font-bold text-gray-900 mb-2 leading-snug group-hover:text-red-600 transition-colors duration-200 line-clamp-2">
+                      <h3 className="text-xs sm:text-base font-bold text-gray-900 mb-2 leading-snug group-hover:text-red-600 transition-colors duration-200 line-clamp-2">
                         {post.title || 'Untitled'}
                       </h3>
 
-                      {/* Summary */}
+                      {/* Summary — hidden on mobile to save space */}
                       {post.summary && (
-                        <p className="text-gray-400 text-sm leading-relaxed line-clamp-2 flex-1 mb-4">{post.summary}</p>
+                        <p className="hidden sm:block text-gray-400 text-sm leading-relaxed line-clamp-2 flex-1 mb-4">{post.summary}</p>
                       )}
 
                       {/* Footer: category pill + read */}
-                      <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
+                      <div className="flex items-center justify-between gap-2 pt-3 border-t border-gray-100 mt-auto">
                         {cat ? (
-                          <span className="bg-red-600 text-white text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full">{cat}</span>
+                          <span className="bg-red-600 text-white text-[9px] sm:text-xs font-bold uppercase tracking-wide px-2 sm:px-3 py-0.5 sm:py-1 rounded-full min-w-0 max-w-[50%] sm:max-w-[60%] truncate">{cat}</span>
                         ) : <span />}
-                        <span className="text-red-600 text-sm font-semibold flex items-center gap-1 group-hover:gap-2 transition-all duration-200">
-                          Read <ArrowRight className="w-3.5 h-3.5" />
+                        <span className="text-red-600 text-xs sm:text-sm font-semibold flex items-center gap-1 group-hover:gap-2 transition-all duration-200 flex-shrink-0">
+                          Read <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                         </span>
                       </div>
 
@@ -360,7 +361,7 @@ const YOU_GET_ITEMS = [
 
 const HERO_SEQUENCE: (string | number)[] = [
   600,
-  'Become a Business\nBanks want to Lend To™',
+  'Become a Business\nBanks Want to\nLend To™',
 ];
 
 const FAQItem: React.FC<{
@@ -432,6 +433,13 @@ const WHY_CHOOSE_ITEMS = [
 export default function HomePage() {
   const navigate = useNavigate();
   const [, setIsLoading] = useState(true);
+  const [providerLogos, setProviderLogos] = useState<FinancialProvidersLogos[]>([]);
+
+  useEffect(() => {
+    BaseCrudService.getAll<FinancialProvidersLogos>('FinancialprovidersLogos')
+      .then(r => setProviderLogos(r.items || []))
+      .catch(() => {});
+  }, []);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [businessType, setBusinessType] = useState('');
@@ -481,6 +489,7 @@ export default function HomePage() {
     console.log("Form submitted:", { fullName, email, businessType, selectedDate });
     navigate('/success');
   };
+
 
 
   const faqs: { question: string; answer: React.ReactNode }[] = [
@@ -578,7 +587,7 @@ export default function HomePage() {
               />
             </h1>
             <p className="text-white/80 text-base md:text-lg max-w-2xl mx-auto mb-6 leading-relaxed drop-shadow-md" style={{ fontWeight: 400 }}>
-              Before you borrow, understand how debt can impact your business. <br></br>Our Lendability Report helps small businesses.
+              Before you borrow, understand<br className="sm:hidden" />{' '}how debt can impact your business.
             </p>
 
             {/* You Get  rotating badge (below description) */}
@@ -775,13 +784,13 @@ export default function HomePage() {
                   </div>
 
                   {/* CTA button */}
-                  <button 
-                    onClick={() => navigate('/services#download-report')}
+                  <Link
+                    to="/services"
                     className="w-full bg-red-600 text-white py-3.5 rounded-2xl text-sm font-bold hover:bg-red-700 transition-all hover:scale-[1.02] shadow-lg shadow-red-600/20 flex items-center justify-center gap-2 group-hover:translate-y-[-2px]"
                   >
                     Generate Your Report
                     <span>→</span>
-                  </button>
+                  </Link>
                 </div>
               </AnimatedElement>
             </div>
@@ -1025,81 +1034,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
-      <section className="py-16 md:py-24 bg-white">
-        <div className="container mx-auto px-4">
-          <AnimatedElement className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold text-secondary mb-4 text-center">
-              Trusted by <span className="text-red-600">Business Owners</span>
-            </h2>
-            <p className="text-base text-secondary/60 text-center">
-              Focused on Growth.
-            </p>
-          </AnimatedElement>
-
-          <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
-            {[
-              {
-                name: "Maria Gonzalez",
-                role: "Owner, La Mesa Cocina",
-                type: "Restaurant",
-                quote: "GeeGoals matched us with a financial provider who actually understood the restaurant business. Within two weeks we had a line of credit that helped us expand to a second location. I never thought it could be this fast.",
-                color: "bg-orange-500"
-              },
-              {
-                name: "James Park",
-                role: "Founder, Park Street Goods",
-                type: "Retail",
-                quote: "I spent months reaching out to banks on my own with no luck. GeeGoals connected me with the right lender in days. The platform is incredibly easy to use and the team is responsive and professional.",
-                color: "bg-purple-500"
-              },
-              {
-                name: "Alicia Torres",
-                role: "CEO, Stackly Inc.",
-                type: "Tech Startup",
-                quote: "We needed fast bridge financing between funding rounds. GeeGoals had us talking to three qualified financial providers within 48 hours. It's the best-kept secret for startups navigating business banking.",
-                color: "bg-blue-500"
-              }
-            ].map((testimonial, i) => (
-              <AnimatedElement key={i} delay={i * 150}>
-                <Card className="bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-[2rem] h-full flex flex-col shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] hover:-translate-y-3 hover:scale-[1.01] hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] transition-all duration-500">
-                  <CardContent className="p-6 sm:p-8 flex-1 flex flex-col">
-                    <div className="flex items-center justify-between mb-6">
-                      <div className="flex items-center gap-2">
-                        <div className={`w-8 h-8 rounded-full ${testimonial.color} flex items-center justify-center text-white font-bold text-xs`}>
-                          {testimonial.name.split(' ').map(n => n[0]).join('')}
-                        </div>
-                        <span className="font-bold text-secondary text-sm">{testimonial.type}</span>
-                      </div>
-                      <div className="flex">
-                        {[...Array(5)].map((_, j) => (
-                          <Star key={j} className="h-4 w-4 fill-primary text-primary" />
-                        ))}
-                      </div>
-                    </div>
-                    <p className="text-secondary/80 italic mb-8 flex-1 leading-relaxed">
-                      "{testimonial.quote}"
-                    </p>
-                    <div className="flex items-center gap-4 pt-6 border-t border-secondary/10">
-                      <div className="w-12 h-12 rounded-full bg-secondary/10 overflow-hidden">
-                        <Image
-                          src="https://static.wixstatic.com/media/7df2c0_81dd28b8957a4ff1af937b6e7aa7d0f5~mv2.png?originWidth=128&originHeight=128"
-                          alt={testimonial.name}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                      <div>
-                        <div className="font-bold text-secondary">{testimonial.name}</div>
-                        <div className="text-xs text-secondary/60">{testimonial.role}</div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </AnimatedElement>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* TESTIMONIALS — Dynamic reviews from CMS */}
+      <ReviewsSection />
 
       {/* FINAL CTA SECTION */}
       <section className="relative py-16 md:py-32 bg-secondary overflow-hidden">
@@ -1143,7 +1079,7 @@ export default function HomePage() {
                         placeholder="John Doe"
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
-                        className="rounded-xl border-2 border-secondary/10 focus:border-primary h-14 bg-background/50"
+                        className="rounded-xl border-2 border-secondary/10 focus:border-primary h-14 bg-background/50 placeholder:text-gray-400"
                         required
                       />
                     </div>
@@ -1154,7 +1090,7 @@ export default function HomePage() {
                         placeholder="john@company.com"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="rounded-xl border-2 border-secondary/10 focus:border-primary h-14 bg-background/50"
+                        className="rounded-xl border-2 border-secondary/10 focus:border-primary h-14 bg-background/50 placeholder:text-gray-400"
                         required
                       />
                     </div>
@@ -1165,7 +1101,7 @@ export default function HomePage() {
                         placeholder="e.g. Retail, Tech, Restaurant"
                         value={businessType}
                         onChange={(e) => setBusinessType(e.target.value)}
-                        className="rounded-xl border-2 border-secondary/10 focus:border-primary h-14 bg-background/50"
+                        className="rounded-xl border-2 border-secondary/10 focus:border-primary h-14 bg-background/50 placeholder:text-gray-400"
                         required
                       />
                     </div>
@@ -1200,7 +1136,7 @@ export default function HomePage() {
                     <Button
                       type="submit"
                       size="lg"
-                      className="w-full bg-primary hover:bg-primary/90 text-white font-bold rounded-xl h-14 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 mt-4"
+                      className="w-full bg-primary hover:bg-red-700 text-white font-bold rounded-xl h-14 shadow-lg shadow-red-600/20 hover:shadow-xl hover:shadow-red-600/30 transition-all duration-300 hover:scale-[1.02] mt-4 no-underline hover:no-underline"
                     >
                       Book Free Consultation
                     </Button>
@@ -1230,14 +1166,6 @@ export default function HomePage() {
               <p className="text-gray-500 text-sm md:text-base max-w-sm mb-8 leading-relaxed text-left">
                 We connect small businesses with the financial providers who understand your industry and want to see you thrive.
               </p>
-              <div className="flex items-center gap-6 justify-start w-full">
-                <button
-                  onClick={handleGetStarted}
-                  className="bg-black text-white px-6 sm:px-7 py-3.5 rounded-full font-semibold hover:bg-gray-800 transition-all hover:scale-105 flex items-center justify-center gap-2 w-full sm:w-auto text-center"
-                >
-                  Find Your Next Financial Providers <span>→</span>
-                </button>
-              </div>
             </AnimatedElement>
 
             {/* Right: 3D visual + floating video card */}
@@ -1524,7 +1452,7 @@ export default function HomePage() {
               href="https://app.yeegoals.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 bg-gray-900 hover:bg-red-600 text-white font-semibold px-8 py-4 rounded-full transition-all duration-300 hover:scale-105 shadow-xl hover:shadow-red-600/10 active:scale-95 group text-sm sm:text-base"
+              className="inline-flex items-center gap-3 bg-gray-900 hover:bg-gray-700 text-white font-semibold px-8 py-4 rounded-full transition-all duration-300 hover:scale-105 shadow-xl active:scale-95 group text-sm sm:text-base"
             >
               Test Current Product
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -1575,22 +1503,19 @@ export default function HomePage() {
           </h3>
         </AnimatedElement>
 
-        <div className="gg-slider">
-          <div className="gg-slide-track">
-            <div className="gg-slide"><Image src="/images/hanmibank-logo.png" alt="Hanmi Bank" /></div>
-            <div className="gg-slide"><Image src="/images/TMC-logo.png" alt="TMC Community Capital" /></div>
-            <div className="gg-slide"><Image src="/images/EAGLE-logo.png" alt="Eagle Community Credit Union" /></div>
-            <div className="gg-slide"><Image src="/images/hanmibank-logo.png" alt="Hanmi Bank" /></div>
-            <div className="gg-slide"><Image src="/images/TMC-logo.png" alt="TMC Community Capital" /></div>
-            <div className="gg-slide"><Image src="/images/EAGLE-logo.png" alt="Eagle Community Credit Union" /></div>
-            <div className="gg-slide"><Image src="/images/hanmibank-logo.png" alt="Hanmi Bank" /></div>
-            <div className="gg-slide"><Image src="/images/TMC-logo.png" alt="TMC Community Capital" /></div>
-            <div className="gg-slide"><Image src="/images/EAGLE-logo.png" alt="Eagle Community Credit Union" /></div>
-            <div className="gg-slide"><Image src="/images/hanmibank-logo.png" alt="Hanmi Bank" /></div>
-            <div className="gg-slide"><Image src="/images/TMC-logo.png" alt="TMC Community Capital" /></div>
-            <div className="gg-slide"><Image src="/images/EAGLE-logo.png" alt="Eagle Community Credit Union" /></div>
+        {providerLogos.length > 0 && (
+          <div className="gg-slider">
+            <div className="gg-slide-track">
+              {[...providerLogos, ...providerLogos, ...providerLogos, ...providerLogos].map((logo, i) => (
+                logo.image && (
+                  <div key={i} className="gg-slide">
+                    <Image src={logo.image} alt="Financial Provider" />
+                  </div>
+                )
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </section>
 
       {/* Why Gee Goals Section */}
@@ -1715,9 +1640,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* ── REVIEWS SECTION ─────────────────────────────────────────── */}
-      <ReviewsSection />
 
       {/* ── LATEST BLOG POSTS ─────────────────────────────────────────── */}
       <LatestBlogPosts />

@@ -39,6 +39,176 @@ function parseList(text?: string): string[] {
   return text.split('\n').map(s => s.trim()).filter(Boolean);
 }
 
+/* Wix CMS stores rich text as flat TEXT nodes with \n separators inside one PARAGRAPH.
+   This function groups them into visual blocks: bold-only lines → section headers, rest → bullet list. */
+function renderFlatParagraph(textNodes: any[]): React.ReactNode {
+  type Seg = { text: string; bold: boolean };
+  // Build lines by splitting on \n TEXT nodes
+  const lines: Seg[][] = [[]];
+  for (const node of textNodes) {
+    if (node.type !== 'TEXT') continue;
+    const text: string = node.textData?.text ?? '';
+    const bold = (node.textData?.decorations ?? []).some((d: any) => d.type === 'BOLD');
+    if (text === '\n') { lines.push([]); continue; }
+    if (text.includes('\n')) {
+      const parts = text.split('\n');
+      parts.forEach((p: string, i: number) => {
+        if (p) lines[lines.length - 1].push({ text: p, bold });
+        if (i < parts.length - 1) lines.push([]);
+      });
+    } else {
+      lines[lines.length - 1].push({ text, bold });
+    }
+  }
+  // Remove trailing empty lines
+  while (lines.length && lines[lines.length - 1].length === 0) lines.pop();
+
+  // Group by blank lines (empty line = section separator)
+  const blocks: Seg[][][] = [];
+  let cur: Seg[][] = [];
+  for (const line of lines) {
+    if (line.length === 0) { if (cur.length) { blocks.push(cur); cur = []; } }
+    else cur.push(line);
+  }
+  if (cur.length) blocks.push(cur);
+
+  return (
+    <>
+      {blocks.map((block, bi) => {
+        const first = block[0];
+        const isHeader = first.length > 0 && first.every(s => s.bold);
+        const items = isHeader ? block.slice(1) : block;
+        return (
+          <div key={bi} className={bi > 0 ? 'mt-4' : ''}>
+            {isHeader && (
+              <p className="text-[11px] font-bold uppercase tracking-widest text-gray-900 mb-2">
+                {first.map((s, i) => <span key={i}>{s.text}</span>)}
+              </p>
+            )}
+            {items.length > 0 && (
+              <ul className="space-y-1.5">
+                {items.map((line, li) => (
+                  <li key={li} className="flex items-start gap-2 text-sm text-gray-600">
+                    <span className="text-red-500 flex-shrink-0 mt-0.5 leading-tight">•</span>
+                    <span>
+                      {line.map((seg, si) =>
+                        seg.bold
+                          ? <strong key={si} className="text-gray-900">{seg.text}</strong>
+                          : <span key={si}>{seg.text}</span>
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        );
+      })}
+    </>
+  );
+}
+
+function renderRicosNode(node: any, key: number | string): React.ReactNode {
+  if (!node) return null;
+  const children: any[] = node.nodes || [];
+  switch (node.type) {
+    case 'TEXT': {
+      const { text = '', decorations = [] } = node.textData || {};
+      if (!text) return null;
+      let el: React.ReactNode = text;
+      decorations.forEach((dec: any, di: number) => {
+        switch (dec.type) {
+          case 'BOLD': el = <strong key={di}>{el}</strong>; break;
+          case 'ITALIC': el = <em key={di}>{el}</em>; break;
+          case 'UNDERLINE': el = <u key={di}>{el}</u>; break;
+          case 'LINK': {
+            const href = dec.linkData?.link?.url || '#';
+            el = <a key={di} href={href} className="text-red-600 hover:underline" target="_blank" rel="noopener noreferrer">{el}</a>;
+            break;
+          }
+        }
+      });
+      return <React.Fragment key={key}>{el}</React.Fragment>;
+    }
+    case 'PARAGRAPH': {
+      const allText = children.every(n => n.type === 'TEXT');
+      const hasNewlines = children.some(n => (n.textData?.text ?? '').includes('\n'));
+      if (allText && hasNewlines) {
+        return <div key={key}>{renderFlatParagraph(children)}</div>;
+      }
+      return (
+        <p key={key} className="mb-3 text-gray-700 leading-relaxed text-sm">
+          {children.map((c, i) => renderRicosNode(c, i))}
+        </p>
+      );
+    }
+    case 'HEADING': {
+      const level = node.headingData?.level ?? 2;
+      const Tag = `h${level}` as keyof JSX.IntrinsicElements;
+      const sizeClass = ({ 1: 'text-lg', 2: 'text-base', 3: 'text-sm', 4: 'text-sm', 5: 'text-xs', 6: 'text-xs' } as Record<number, string>)[level] ?? 'text-sm';
+      return (
+        <Tag key={key} className={`${sizeClass} font-bold text-gray-900 mt-5 mb-2 uppercase tracking-widest`}>
+          {children.map((c, i) => renderRicosNode(c, i))}
+        </Tag>
+      );
+    }
+    case 'ORDERED_LIST':
+      return (
+        <ol key={key} style={{ listStyleType: 'decimal', listStylePosition: 'outside', paddingLeft: '1.25rem' }} className="space-y-1.5 text-gray-700 text-sm mb-3">
+          {children.map((c, i) => renderRicosNode(c, i))}
+        </ol>
+      );
+    case 'UNORDERED_LIST':
+    case 'BULLETED_LIST':
+    case 'BULLET_LIST':
+      return (
+        <ul key={key} style={{ listStyleType: 'disc', listStylePosition: 'outside', paddingLeft: '1.25rem' }} className="space-y-1.5 text-gray-700 text-sm mb-3">
+          {children.map((c, i) => renderRicosNode(c, i))}
+        </ul>
+      );
+    case 'LIST_ITEM':
+      return (
+        <li key={key} style={{ lineHeight: '1.6' }}>
+          {children.map((child: any, i: number) =>
+            child?.type === 'PARAGRAPH'
+              ? <React.Fragment key={i}>{(child.nodes || []).map((c: any, j: number) => renderRicosNode(c, `${i}-${j}`))}</React.Fragment>
+              : renderRicosNode(child, i)
+          )}
+        </li>
+      );
+    case 'BLOCKQUOTE':
+      return (
+        <blockquote key={key} className="border-l-4 border-red-600 pl-4 italic text-gray-500 my-4 text-sm">
+          {children.map((c, i) => renderRicosNode(c, i))}
+        </blockquote>
+      );
+    case 'DIVIDER':
+      return <hr key={key} className="my-4 border-gray-100" />;
+    case 'IMAGE': {
+      const imgSrc = node.imageData?.image?.src;
+      const src = imgSrc?.url || (imgSrc?.id ? `https://static.wixstatic.com/media/${imgSrc.id}` : '') || node.imageData?.src || '';
+      return src ? (
+        <img key={key} src={src} alt={node.imageData?.altText || ''} className="w-full h-auto rounded-xl my-4" />
+      ) : null;
+    }
+    default:
+      return children.length > 0
+        ? <div key={key}>{children.map((c, i) => renderRicosNode(c, i))}</div>
+        : null;
+  }
+}
+
+function renderRichContent(content: any): React.ReactNode {
+  if (!content) return null;
+  if (typeof content === 'string') {
+    try { return renderRichContent(JSON.parse(content)); }
+    catch { return <div dangerouslySetInnerHTML={{ __html: content }} />; }
+  }
+  const nodes: any[] = content.nodes || content.document?.nodes || [];
+  if (nodes.length === 0) return null;
+  return <>{nodes.map((node, i) => renderRicosNode(node, i))}</>;
+}
+
 
 
 const CARD_GRADIENTS = [
@@ -58,6 +228,7 @@ export default function ServicesPage() {
   const [industryPrograms, setIndustryPrograms] = useState<IndustryAlignedPrograms[]>([]);
   const [loadingIndustry, setLoadingIndustry] = useState(true);
   const [heroReady, setHeroReady] = useState(false);
+  const [selectedProgram, setSelectedProgram] = useState<IndustryAlignedPrograms | null>(null);
 
   // Industry Programs Carousel
   const [activeIndustryIndex, setActiveIndustryIndex] = useState(0);
@@ -138,39 +309,61 @@ export default function ServicesPage() {
       <Header />
 
       {/* ── 1. HERO ──────────────────────────────────────────────────── */}
-      <section className="relative bg-[#0C0C0C] min-h-[90vh] flex items-center overflow-hidden">
-        {/* Background decoration */}
-        <div className="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none">
-          <div className="absolute top-20 right-20 w-96 h-96 rounded-full bg-red-600 blur-[120px]" />
-          <div className="absolute bottom-20 right-40 w-64 h-64 rounded-full bg-red-800 blur-[100px]" />
+      <section className="relative bg-[#0C0C0C] min-h-screen flex items-center overflow-hidden">
+        {/* Background glows */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-1/4 right-0 w-[700px] h-[700px] rounded-full bg-red-600/20 blur-[140px]" />
+          <div className="absolute -bottom-20 right-1/3 w-[500px] h-[500px] rounded-full bg-red-900/20 blur-[120px]" />
+          <div className="absolute top-0 left-0 w-[300px] h-[300px] rounded-full bg-red-800/10 blur-[100px]" />
+          {/* Subtle grid */}
+          <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px)', backgroundSize: '60px 60px' }} />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-6 py-20 md:py-28 lg:py-32">
-          <div className="max-w-3xl">
+        <div className="relative max-w-7xl mx-auto px-6 py-24 md:py-32 w-full">
+          <div className="max-w-4xl">
+
+            {/* Badge */}
             <div style={heroItem(0)}>
-              <span className="inline-block text-red-500 text-xs font-bold uppercase tracking-widest border border-red-500/30 px-4 py-1.5 rounded-full mb-8">
-                GeeGoals Services
-              </span>
+              <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 mb-10">
+                <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
+                <span className="text-white/60 text-sm tracking-widest uppercase">GeeGoals Services</span>
+              </div>
             </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-[1.05] mb-8" style={heroItem(120)}>
-              Become a Business<br />
-              <span className="text-white/40">Banks Want to</span><br />
-              <span className="text-red-500">Lend To</span>
+
+            {/* H1 */}
+            <h1 className="font-black text-white leading-[1.02] mb-8" style={heroItem(120)}>
+              <span className="block text-4xl sm:text-5xl md:text-6xl lg:text-[5rem] xl:text-[6rem]">
+                Helping Businesses
+              </span>
+              <span className="block text-4xl sm:text-5xl md:text-6xl lg:text-[5rem] xl:text-[6rem] mt-1">
+                Unlock{' '}
+                <span className="text-red-500">
+                  Lendable Growth<sup className="text-xl sm:text-2xl md:text-3xl font-black align-super ml-1">™</sup>
+                </span>
+              </span>
             </h1>
-            <p className="text-white/60 text-base md:text-lg font-normal leading-relaxed max-w-2xl mb-10" style={heroItem(240)}>
-              Growth depends on structure, not just access to capital. Better structure creates better lending opportunities. That's why we believe small businesses deserve financial partners who understand their industry, operational realities, and long-term goals.
+
+            {/* Divider line */}
+            <div className="w-16 h-1 bg-red-600 rounded-full mb-8" style={heroItem(200)} />
+
+            {/* Subtitle */}
+            <p className="text-white/55 text-lg md:text-xl leading-relaxed max-w-2xl mb-10" style={heroItem(260)}>
+              Most businesses leave capital on the table not because they lack potential, but because their finances aren't structured the way lenders want to see them. We fix that.
             </p>
-            <div style={heroItem(360)}>
+
+            {/* CTAs */}
+            <div className="flex flex-wrap items-center gap-4" style={heroItem(360)}>
               <a
                 id="download-report"
                 href="/documents/lendability-report-sample.pdf"
                 download
-                className="inline-flex items-center gap-3 bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-full font-semibold text-base transition-all duration-300 hover:scale-105 shadow-xl shadow-red-600/25"
+                className="inline-flex items-center gap-3 bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-full font-bold text-base transition-all duration-300 hover:scale-105 shadow-xl shadow-red-600/30 group"
               >
                 <Download className="w-5 h-5" />
-                Download our Lendability Report™ sample
+                Download Lendability Report™
               </a>
             </div>
+
           </div>
         </div>
       </section>
@@ -186,64 +379,79 @@ export default function ServicesPage() {
           </AnimatedElement>
 
           <div className="grid md:grid-cols-3 gap-8 mb-16">
-            {/* Card 1  Improve Cash Flow */}
+
+            {/* Card 1 — Improve Cash Flow */}
             <AnimatedElement direction="up" delay={0} className="h-full">
-              <div className="bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-[2rem] p-10 h-full flex flex-col items-center text-center shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] hover:-translate-y-3 hover:scale-[1.01] hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] transition-all duration-500">
-                <div className="mb-6 mt-2">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-16 h-16 text-gray-900 mx-auto" fill="currentColor" aria-hidden="true">
+              <div className="relative bg-white rounded-3xl p-8 h-full flex flex-col gap-5 overflow-hidden shadow-[0_4px_24px_rgba(0,0,0,0.07)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.12)] hover:-translate-y-2 transition-all duration-300">
+                {/* Background icon */}
+                <div className="absolute -top-2 -right-2 text-red-500/10 pointer-events-none">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" className="w-36 h-36" fill="currentColor">
                     <path d="M384 160c-17.7 0-32-14.3-32-32s14.3-32 32-32l160 0c17.7 0 32 14.3 32 32l0 160c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-82.7L342.6 374.6c-12.5 12.5-32.8 12.5-45.3 0L192 269.3 54.6 406.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l160-160c12.5-12.5 32.8-12.5 45.3 0L320 306.7 466.7 160 384 160z" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">Improve Cash Flow</h3>
+                <h3 className="text-xl font-bold text-gray-900 leading-snug">Improve Cash Flow</h3>
                 <p className="text-gray-500 text-sm leading-relaxed">
-                  We identify and close the gaps in your cash cycle so lenders see a business that can confidently service debt  and so you can operate without the stress of unpredictable income.
+                  We identify and close the gaps in your cash cycle so lenders see a business that can confidently service debt — and so you can operate without the stress of unpredictable income.
                 </p>
+                <ul className="flex flex-col gap-2.5 mt-auto pt-2">
+                  {['Identify and close cash flow gaps', 'Reduce debt service stress', 'Build predictable income cycles'].map(b => (
+                    <li key={b} className="flex items-center gap-2.5 text-sm text-gray-600">
+                      <span className="w-2 h-2 rounded-full bg-red-500 flex-shrink-0" />
+                      {b}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </AnimatedElement>
 
-            {/* Card 2  Increase Lending Capacity */}
+            {/* Card 2 — Increase Lending Capacity */}
             <AnimatedElement direction="up" delay={120} className="h-full">
-              <div className="bg-gradient-to-br from-[#EF4444] to-[#C81E1E] border border-red-500/20 border-b-[5px] border-b-[#991B1B] rounded-[2rem] p-10 h-full flex flex-col items-center text-center shadow-[0_20px_40px_rgba(220,38,38,0.22),_inset_0_2px_4px_rgba(255,255,255,0.3)] hover:-translate-y-3 hover:scale-[1.01] hover:shadow-[0_35px_70px_rgba(220,38,38,0.38),_inset_0_2px_4px_rgba(255,255,255,0.4)] transition-all duration-500 text-white">
-                <div className="mb-6 mt-2">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" className="w-16 h-16 text-white mx-auto" fill="currentColor" aria-hidden="true">
+              <div className="relative bg-red-600 rounded-3xl p-8 h-full flex flex-col gap-5 overflow-hidden shadow-[0_4px_24px_rgba(220,38,38,0.3)] hover:shadow-[0_12px_40px_rgba(220,38,38,0.45)] hover:-translate-y-2 transition-all duration-300">
+                <div className="absolute -top-2 -right-2 text-white/30 pointer-events-none">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" className="w-36 h-36" fill="currentColor">
                     <path d="M271.9 20.2c-9.8-5.6-21.9-5.6-31.8 0l-224 128c-12.6 7.2-18.8 22-15.1 36S17.5 208 32 208l32 0 0 208 0 0-51.2 38.4C4.7 460.4 0 469.9 0 480 0 497.7 14.3 512 32 512l448 0c17.7 0 32-14.3 32-32 0-10.1-4.7-19.6-12.8-25.6l-51.2-38.4 0-208 32 0c14.5 0 27.2-9.8 30.9-23.8s-2.5-28.8-15.1-36l-224-128zM400 208l0 208-64 0 0-208 64 0zm-112 0l0 208-64 0 0-208 64 0zm-112 0l0 208-64 0 0-208 64 0zM256 96a32 32 0 1 1 0 64 32 32 0 1 1 0-64z" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-bold text-white mb-3">Increase Lending Capacity</h3>
-                <p className="text-white/70 text-sm leading-relaxed">
-                  We restructure your financials and documentation to qualify for higher loan amounts, better rates, and more favorable terms  giving you leverage that scales with your ambition.
+                <h3 className="text-xl font-bold text-white leading-snug">Increase Lending Capacity</h3>
+                <p className="text-white text-sm leading-relaxed">
+                  We restructure your financials and documentation to qualify for higher loan amounts, better rates, and more favorable terms — giving you leverage that scales with your ambition.
                 </p>
+                <ul className="flex flex-col gap-2.5 mt-auto pt-2">
+                  {['Qualify for higher loan amounts', 'Secure better interest rates', 'Negotiate favorable lending terms'].map(b => (
+                    <li key={b} className="flex items-center gap-2.5 text-sm text-white">
+                      <span className="w-2 h-2 rounded-full bg-white flex-shrink-0" />
+                      {b}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </AnimatedElement>
 
-            {/* Card 3  Strengthen Operations */}
+            {/* Card 3 — Strengthen Operations */}
             <AnimatedElement direction="up" delay={240} className="h-full">
-              <div className="bg-gradient-to-br from-white to-[#FAFAFA] border border-gray-200/60 border-b-[5px] border-b-gray-300/80 rounded-[2rem] p-10 h-full flex flex-col items-center text-center shadow-[0_20px_40px_rgba(0,0,0,0.07),_0_1px_3px_rgba(0,0,0,0.04)] hover:-translate-y-3 hover:scale-[1.01] hover:shadow-[0_35px_70px_rgba(0,0,0,0.13),_0_10px_20px_rgba(0,0,0,0.06)] transition-all duration-500">
-                <div className="mb-6 mt-2">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" className="w-16 h-16 text-gray-900 mx-auto" fill="currentColor" aria-hidden="true">
+              <div className="relative bg-white rounded-3xl p-8 h-full flex flex-col gap-5 overflow-hidden shadow-[0_4px_24px_rgba(0,0,0,0.07)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.12)] hover:-translate-y-2 transition-all duration-300">
+                <div className="absolute -top-2 -right-2 text-red-500/10 pointer-events-none">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" className="w-36 h-36" fill="currentColor">
                     <path d="M495.9 166.6c3.2 8.7 .5 18.4-6.4 24.6l-43.3 39.4c1.1 8.3 1.7 16.8 1.7 25.4s-.6 17.1-1.7 25.4l43.3 39.4c6.9 6.2 9.6 15.9 6.4 24.6c-4.4 11.9-9.7 23.3-15.8 34.3l-4.7 8.1c-6.6 11-14 21.4-22.1 31.2c-5.9 7.2-15.7 9.6-24.5 6.8l-55.7-17.7c-13.4 10.3-28.2 18.9-44 25.4l-12.5 57.1c-2 9.1-9 16.3-18.2 17.8c-13.8 2.3-28 3.5-42.5 3.5s-28.7-1.2-42.5-3.5c-9.2-1.5-16.2-8.7-18.2-17.8l-12.5-57.1c-15.8-6.5-30.6-15.1-44-25.4L83.1 425.9c-8.8 2.8-18.6 .3-24.5-6.8c-8.1-9.8-15.5-20.2-22.1-31.2l-4.7-8.1c-6.1-11-11.4-22.4-15.8-34.3c-3.2-8.7-.5-18.4 6.4-24.6l43.3-39.4C64.6 273.1 64 264.6 64 256s.6-17.1 1.7-25.4L22.4 191.2c-6.9-6.2-9.6-15.9-6.4-24.6c4.4-11.9 9.7-23.3 15.8-34.3l4.7-8.1c6.6-11 14-21.4 22.1-31.2c5.9-7.2 15.7-9.6 24.5-6.8l55.7 17.7c13.4-10.3 28.2-18.9 44-25.4l12.5-57.1c2-9.1 9-16.3 18.2-17.8C227.3 1.2 241.5 0 256 0s28.7 1.2 42.5 3.5c9.2 1.5 16.2 8.7 18.2 17.8l12.5 57.1c15.8 6.5 30.6 15.1 44 25.4l55.7-17.7c8.8-2.8 18.6-.3 24.5 6.8c8.1 9.8 15.5 20.2 22.1 31.2l4.7 8.1c6.1 11 11.4 22.4 15.8 34.3zM256 336a80 80 0 1 0 0-160 80 80 0 1 0 0 160z" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">Strengthen Business Operations</h3>
+                <h3 className="text-xl font-bold text-gray-900 leading-snug">Strengthen Business Operations</h3>
                 <p className="text-gray-500 text-sm leading-relaxed">
-                  We align your operational structure with what lenders actually look for  from expense management to revenue diversification  making your business more bankable and more resilient.
+                  We align your operational structure with what lenders actually look for — from expense management to revenue diversification — making your business more bankable and more resilient.
                 </p>
+                <ul className="flex flex-col gap-2.5 mt-auto pt-2">
+                  {['Optimize expense management', 'Diversify revenue streams', 'Build a bankable financial structure'].map(b => (
+                    <li key={b} className="flex items-center gap-2.5 text-sm text-gray-600">
+                      <span className="w-2 h-2 rounded-full bg-red-500 flex-shrink-0" />
+                      {b}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </AnimatedElement>
 
-
           </div>
 
-          {/* CTA */}
-          <AnimatedElement className="flex justify-center">
-            <a
-              href="#"
-              className="inline-flex items-center gap-3 bg-gray-900 text-white px-8 py-4 rounded-full font-semibold text-base transition-all duration-300 hover:scale-105"
-            >
-              Book a Strategic Lending Consultation
-              <ArrowRight className="w-5 h-5" />
-            </a>
-          </AnimatedElement>
         </div>
       </section>
 
@@ -252,22 +460,23 @@ export default function ServicesPage() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center">
             <AnimatedElement>
-              <span className="inline-block text-white/60 text-xs font-bold uppercase tracking-widest border border-white/20 px-4 py-1.5 rounded-full mb-6">
-                GeeGoals Platform
+              <span className="inline-flex items-center gap-2 text-white text-xs font-bold uppercase tracking-widest border border-white/40 px-4 py-1.5 rounded-full mb-6">
+                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                GeeGoals Platform — Coming Soon
               </span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight mb-6">
                 Need a Faster Lending Solution?
               </h2>
-              <p className="text-white/70 text-lg leading-relaxed mb-10">
-                Join the GeeGoals platform to connect with industry-specific financial providers rated by small business owners. Get matched with the right lender  fast.
+              <p className="text-white/80 text-lg leading-relaxed mb-10">
+                A smarter way to get funded is coming. Our MVP is live and <span className="text-white font-semibold">free to use</span> and try it today and be part of what we're building.
               </p>
               <a
-                href="https://app.geegoals.com"
+                href="https://app.yeegoals.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 bg-white text-gray-900 hover:bg-gray-100 px-8 py-4 rounded-full font-semibold text-base transition-all duration-300 hover:scale-105 shadow-xl"
               >
-                Sign Up Now <ArrowRight className="w-5 h-5" />
+                Try the Platform — It's Free <ArrowRight className="w-5 h-5" />
               </a>
             </AnimatedElement>
           </div>
@@ -316,7 +525,7 @@ export default function ServicesPage() {
                     href="https://calendly.com/geegoals"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-7 w-full text-center bg-gray-900 hover:bg-red-600 text-white py-3.5 rounded-2xl font-semibold text-sm transition-colors duration-300"
+                    className="mt-7 w-full text-center bg-gray-900 hover:bg-gray-700 text-white py-3.5 rounded-2xl font-semibold text-sm transition-colors duration-300"
                   >
                     Book Now
                   </a>
@@ -355,7 +564,7 @@ export default function ServicesPage() {
                     href="https://calendly.com/geegoals"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-7 w-full text-center bg-gray-900 hover:bg-red-600 text-white py-3.5 rounded-2xl font-semibold text-sm transition-colors duration-300"
+                    className="mt-7 w-full text-center bg-gray-900 hover:bg-gray-700 text-white py-3.5 rounded-2xl font-semibold text-sm transition-colors duration-300"
                   >
                     Book Now
                   </a>
@@ -440,16 +649,12 @@ export default function ServicesPage() {
                           <p className="text-xs font-bold uppercase tracking-wider text-red-600 mb-0.5">{program.subtitle || program.category || 'Program'}</p>
                           <p className="text-gray-900 font-bold text-sm mb-3 leading-snug">{program.programTitle || program.title}</p>
                         </div>
-                        {program.callToActionUrl && program.callToActionText && (
-                          <a
-                            href={program.callToActionUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="w-full flex items-center justify-center gap-2 bg-gray-900 hover:bg-red-600 text-white text-xs font-semibold py-2.5 rounded-full transition-all duration-300"
-                          >
-                            {program.callToActionText} <ArrowRight className="w-3.5 h-3.5" />
-                          </a>
-                        )}
+                        <button
+                          onClick={() => setSelectedProgram(program)}
+                          className="w-full flex items-center justify-center gap-2 bg-gray-900 hover:bg-gray-700 text-white text-xs font-semibold py-2.5 rounded-full transition-all duration-300"
+                        >
+                          {program.callToActionText} <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
                       </div>
                     </div>
                   </div>
@@ -478,6 +683,83 @@ export default function ServicesPage() {
       </section>
 
       <Footer />
+
+      {/* ── PROGRAM MODAL ─────────────────────────────────────────────── */}
+      {selectedProgram && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+          onClick={() => setSelectedProgram(null)}
+        >
+          <div
+            className="relative bg-white rounded-3xl shadow-2xl w-full max-w-md max-h-[90vh] overflow-y-auto"
+            onClick={e => e.stopPropagation()}
+          >
+            {/* Close */}
+            <button
+              onClick={() => setSelectedProgram(null)}
+              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-500 transition-colors z-10"
+            >
+              ×
+            </button>
+
+            <div className="p-7">
+              {/* Header */}
+              <p className="text-red-600 text-xs font-bold uppercase tracking-widest mb-1">
+                {selectedProgram.subtitle || selectedProgram.category}
+              </p>
+              <h2 className="text-xl font-bold text-gray-900 mb-6 pr-8">
+                {selectedProgram.programTitle || selectedProgram.title}
+              </h2>
+
+              {/* Rich content */}
+              {selectedProgram.richcontent ? (
+                <div className="text-gray-600">
+                  {renderRichContent(selectedProgram.richcontent)}
+                </div>
+              ) : (
+                <p className="text-gray-400 text-sm italic">No content available.</p>
+              )}
+
+              {/* Financial Institution info */}
+              {selectedProgram.financialInstitution && (
+                <>
+                  <div className="mt-6 rounded-2xl border border-gray-100 bg-gray-50 px-5 py-4">
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1">Financial Institution</p>
+                    <p className="text-sm font-bold text-gray-900">{selectedProgram.financialInstitution}</p>
+                  </div>
+                  <hr className="my-5 border-gray-100" />
+                  <p className="text-sm text-gray-500 leading-relaxed">
+                    Need help navigating your options? Our lending specialists will guide you through the application process.
+                  </p>
+                </>
+              )}
+
+              {/* CTA button */}
+              {selectedProgram.callToActionUrl ? (
+                <a
+                  href={selectedProgram.callToActionUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setSelectedProgram(null)}
+                  className="mt-8 w-full block text-center bg-gray-900 hover:bg-gray-700 text-white font-semibold py-3.5 rounded-2xl transition-all duration-300 text-sm"
+                >
+                  {selectedProgram.buttonTextModal}
+                </a>
+              ) : (
+                <button
+                  onClick={() => {
+                    setSelectedProgram(null);
+                    document.getElementById('consultation')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="mt-8 w-full bg-gray-900 hover:bg-gray-700 text-white font-semibold py-3.5 rounded-2xl transition-all duration-300 text-sm"
+                >
+                  {selectedProgram.buttonTextModal}
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

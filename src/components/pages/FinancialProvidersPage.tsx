@@ -1,5 +1,8 @@
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
+import { Image } from '@/components/ui/image';
+import { BaseCrudService } from '@/integrations';
+import { FinancialProvidersLogos } from '@/entities';
 import { ArrowRight, Check } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
 
@@ -81,6 +84,13 @@ export default function FinancialProvidersPage() {
   const [heroReady, setHeroReady] = useState(false);
   const [activeBenefit, setActiveBenefit] = useState(0);
   const [benefitZoom, setBenefitZoom] = useState(true);
+  const [logos, setLogos] = useState<FinancialProvidersLogos[]>([]);
+
+  useEffect(() => {
+    BaseCrudService.getAll<FinancialProvidersLogos>('FinancialprovidersLogos')
+      .then(r => { console.log('logos result:', r); setLogos(r.items || []); })
+      .catch(e => console.error('Error loading provider logos:', e));
+  }, []);
   const [formData, setFormData] = useState({
     firstName: '', lastName: '', email: '', phone: '',
     bestDate: '', bestTime: '', institutionType: '', message: '',
@@ -242,6 +252,24 @@ export default function FinancialProvidersPage() {
 
 
 
+      {/* ── 3. OUR FINANCIAL PROVIDERS LOGOS ──────────────────────────────── */}
+      {logos.length > 0 && (
+        <section className="py-12 md:py-16 bg-gray-50 border-y border-gray-100">
+          <div className="max-w-7xl mx-auto px-6">
+            <AnimatedElement className="text-center mb-10">
+              <span className="text-red-600 text-xs font-bold uppercase tracking-widest">Our Financial Providers</span>
+            </AnimatedElement>
+            <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12">
+              {logos.map(logo => logo.image && (
+                <div key={logo._id} className="grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-300">
+                  <Image src={logo.image} alt="Financial Provider" width={120} height={48} className="h-10 w-auto object-contain" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ── 4. PLATFORM VIDEO ──────────────────────────────────────────────── */}
       <section className="py-16 md:py-24 lg:py-28 bg-white">
         <div className="max-w-5xl mx-auto px-6">
@@ -393,7 +421,7 @@ export default function FinancialProvidersPage() {
 
                     <button
                       type="submit"
-                      className="w-full bg-gray-900 hover:bg-red-600 text-white font-semibold py-4 rounded-xl transition-all duration-300 text-sm tracking-wide mt-2"
+                      className="w-full bg-gray-900 hover:bg-gray-700 text-white font-semibold py-4 rounded-xl transition-all duration-300 text-sm tracking-wide mt-2"
                     >
                       Submit Application
                     </button>
