@@ -1269,7 +1269,7 @@ export default function HomePage() {
                     >
                       75%
                     </text>
-                    <text x="80" y="96" textAnchor="middle" fontSize="12" fill="#9CA3AF">Growth Rate</text>
+                    <text x="80" y="96" textAnchor="middle" fontSize="12" fill="#9CA3AF">Growth RateRR</text>
                   </svg>
                 </div>
 
