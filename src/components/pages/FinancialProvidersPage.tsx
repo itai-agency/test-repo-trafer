@@ -254,16 +254,47 @@ export default function FinancialProvidersPage() {
 
       {/* ── 3. OUR FINANCIAL PROVIDERS LOGOS ──────────────────────────────── */}
       {logos.length > 0 && (
-        <section className="py-12 md:py-16 bg-gray-50 border-y border-gray-100">
-          <div className="max-w-7xl mx-auto px-6">
-            <AnimatedElement className="text-center mb-10">
-              <span className="text-red-600 text-xs font-bold uppercase tracking-widest">Our Financial Providers</span>
+        <section className="relative py-20 md:py-28 bg-[#0C0C0C] overflow-hidden">
+          {/* Grid texture */}
+          <div className="absolute inset-0 opacity-[0.03]" style={{
+            backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)',
+            backgroundSize: '60px 60px',
+          }} />
+          {/* Red glow */}
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] rounded-full bg-red-600/10 blur-[100px] pointer-events-none" />
+
+          <div className="relative max-w-7xl mx-auto px-6">
+            <AnimatedElement className="text-center mb-14">
+              <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 mb-6">
+                <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
+                <span className="text-white/60 text-xs tracking-widest uppercase font-semibold">Our Financial Providers</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white leading-tight">
+                Trusted by Leading<br />
+                <span className="text-white/30 font-normal">Financial Institutions</span>
+              </h2>
             </AnimatedElement>
-            <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12">
-              {logos.map(logo => logo.image && (
-                <div key={logo._id} className="grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-300">
-                  <Image src={logo.image} alt="Financial Provider" width={120} height={48} className="h-10 w-auto object-contain" />
-                </div>
+
+            {/* Divider lines */}
+            <div className="flex items-center gap-6 mb-12">
+              <div className="flex-1 h-px bg-gradient-to-r from-transparent to-white/10" />
+              <div className="w-1.5 h-1.5 rounded-full bg-red-600" />
+              <div className="flex-1 h-px bg-gradient-to-l from-transparent to-white/10" />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-4 md:gap-6">
+              {logos.map((logo, i) => logo.image && (
+                <AnimatedElement key={logo._id} delay={i * 80}>
+                  <div className="group bg-white rounded-2xl px-8 py-5 shadow-[0_8px_32px_rgba(0,0,0,0.4)] hover:shadow-[0_12px_40px_rgba(220,38,38,0.2)] hover:scale-105 transition-all duration-300 cursor-default">
+                    <Image
+                      src={logo.image}
+                      alt="Financial Provider"
+                      width={140}
+                      height={56}
+                      className="h-20 w-auto object-contain grayscale group-hover:grayscale-0 opacity-70 group-hover:opacity-100 transition-all duration-300"
+                    />
+                  </div>
+                </AnimatedElement>
               ))}
             </div>
           </div>

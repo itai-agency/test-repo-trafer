@@ -306,6 +306,10 @@ export default function BlogPage() {
 
             {/* Text */}
             <AnimatedElement direction="left" className="flex-1 min-w-0">
+              <div className="inline-flex items-center gap-2 bg-gray-900 border border-gray-800 rounded-full px-4 py-1.5 mb-6">
+                <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
+                <span className="text-white/70 text-xs tracking-widest uppercase font-semibold">Lending Insights</span>
+              </div>
               <h1 className="text-5xl sm:text-5xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
                 Lending<br />
                 <span className="text-gray-400 font-normal">Educational Articles.</span>
